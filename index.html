@@ -187,10 +187,10 @@ select, select option {
         </div>
     </header>
 
-    <!-- VIEW 1: START SCREEN (تم التحديث لتقتصر على المرحلة، الصف، والدخول) -->
+<!-- VIEW 1: START SCREEN (الشاشة الرئيسية للبداية الأصلية والمنضبطة) -->
 <div id="view-start" class="bg-white rounded-3xl p-6 sm:p-12 shadow-xl border border-slate-200 text-center space-y-8 relative overflow-hidden">
     
-    <!-- الصور التوضيحية (كما هي) -->
+    <!-- الصور التوضيحية -->
     <div class="flex justify-between items-center px-4">
         <div id="start-mid-img-container-1" class="hidden"><img id="start-mid-img-1" src="" alt="صورة اليمين" class="max-h-24 rounded-2xl object-contain"></div>
         <div id="start-mid-img-container-2" class="hidden"><img id="start-mid-img-2" src="" alt="صورة اليسار" class="max-h-24 rounded-2xl object-contain"></div>
@@ -200,13 +200,13 @@ select, select option {
         <div id="start-bottom-img-container-left" class="hidden"><img id="start-bottom-img-left" src="" alt="صورة أسفل اليسار" class="max-h-20 rounded-xl object-contain"></div>
     </div>
 
-    <!-- 1. العنوان (يظهر في الأعلى) -->
+    <!-- 1. العنوان -->
     <div class="space-y-4 my-2">
         <h2 id="start-exam-title" class="text-3xl sm:text-5xl font-black text-sky-950 tracking-tight leading-snug">أَنْتَ فِي طَرِيقِكَ لِلتَّفَوُّقِ فِي اللُّغَةِ العَرَبِيَّةِ</h2>
         <p id="start-exam-subtitle" class="text-slate-700 text-lg sm:text-xl font-black pt-1">اخْتَبِرْ مَعْلُومَاتِكَ، وَقِسْ قُدْرَاتِكَ، وَحَقِّقْ أَعْلَى الدَّرَجَاتِ!</p>
     </div>
 
-    <!-- 2. القوائم المنسدلة (المرحلة والصف فقط) -->
+    <!-- 2. القوائم المنسدلة (المرحلة والالصف) -->
     <div class="flex justify-between items-center border-b border-slate-100 pb-8">
         <div id="start-logo-right-container" class="hidden"><img id="start-logo-right" src="" alt="" class="h-16 w-auto object-contain"></div>
         
@@ -953,8 +953,9 @@ select, select option {
             </div>
         </div>
     </div>
-<!-- 6. صفحة بنك الأسئلة المستقلة -->
-    <div id="view-admin-questions" class="admin-section-view hidden flex-col min-h-screen bg-slate-50 p-4 sm:p-8 w-full fixed inset-0 z-50 overflow-y-auto">
+
+<!-- 6. صفحة بنك الأسئلة المستقلة (النظام المجمع مع أداة الدفعة الذكية) -->
+<div id="view-admin-questions" class="admin-section-view hidden flex-col min-h-screen bg-slate-50 p-4 sm:p-8 w-full fixed inset-0 z-50 overflow-y-auto">
     <div class="max-w-6xl mx-auto w-full space-y-6">
         <!-- شريط الأزرار الثابت العلوي للقسم -->
         <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-slate-200 flex flex-wrap justify-between items-center gap-4">
@@ -974,63 +975,50 @@ select, select option {
             </div>
         </div>
             
-            <!-- محتوى بنك الأسئلة الأصلي كاملاً كما أرسلته تماماً -->
-            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-md border-2 border-slate-200 space-y-5">
-                <div class="flex justify-between items-center">
-                    <h3 class="font-bold text-slate-800 text-sm">إدارة بنك الأسئلة</h3>
-                    <button type="button" onclick="saveQuestionsState()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-xl cursor-pointer shadow transition"><i class="fa-solid fa-floppy-disk ml-1"></i> حفظ الأسئلة فقط</button>
-                </div>
+        <!-- محتوى بنك الأسئلة -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-md border-2 border-slate-200 space-y-5">
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-slate-800 text-sm">إدارة بنك الأسئلة</h3>
+                <button type="button" onclick="saveQuestionsState()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-xl cursor-pointer shadow transition"><i class="fa-solid fa-floppy-disk ml-1"></i> حفظ الأسئلة فقط</button>
+            </div>
 
-                <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200 space-y-3">
-                    <h3 class="font-black text-sky-950 text-sm flex items-center gap-2"><i class="fa-solid fa-filter text-sky-600"></i> تصفية وعرض الأسئلة:</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-                        <div><label class="block text-xs font-bold text-slate-700 mb-1">المرحلة:</label><select id="filter-q-stage" onchange="filterQuestionsByStage()" class="w-full p-2 rounded-xl border text-xs bg-white"></select></div>
-                        <div><label class="block text-xs font-bold text-slate-700 mb-1">الصف:</label><select id="filter-q-grade" onchange="filterQuestionsByGrade()" class="w-full p-2 rounded-xl border text-xs bg-white"></select></div>
-                        <div><label class="block text-xs font-bold text-slate-700 mb-1">الفرع:</label><select id="filter-q-branch" onchange="filterQuestionsByBranch()" class="w-full p-2 rounded-xl border text-xs bg-white"></select></div>
-                        <div><label class="block text-xs font-bold text-slate-700 mb-1">الموضوع:</label><select id="filter-q-topic" onchange="renderAdminQuestionsList()" class="w-full p-2 rounded-xl border text-xs bg-white font-bold text-sky-900"></select></div>
-                    </div>
+            <!-- فلاتر التصفية -->
+            <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200 space-y-3">
+                <h3 class="font-black text-sky-950 text-sm flex items-center gap-2"><i class="fa-solid fa-filter text-sky-600"></i> تصفية وعرض الأسئلة:</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                    <div><label class="block text-xs font-bold text-slate-700 mb-1">المرحلة:</label><select id="filter-q-stage" onchange="filterQuestionsByStage()" class="w-full p-2 rounded-xl border text-xs bg-white"></select></div>
+                    <div><label class="block text-xs font-bold text-slate-700 mb-1">الصف:</label><select id="filter-q-grade" onchange="filterQuestionsByGrade()" class="w-full p-2 rounded-xl border text-xs bg-white"></select></div>
+                    <div><label class="block text-xs font-bold text-slate-700 mb-1">الفرع:</label><select id="filter-q-branch" onchange="filterQuestionsByBranch()" class="w-full p-2 rounded-xl border text-xs bg-white"></select></div>
+                    <div><label class="block text-xs font-bold text-slate-700 mb-1">الموضوع:</label><select id="filter-q-topic" onchange="renderAdminQuestionsList()" class="w-full p-2 rounded-xl border text-xs bg-white font-bold text-sky-900"></select></div>
                 </div>
+            </div>
 
-                <div class="bg-indigo-50/70 p-4 rounded-2xl border-2 border-indigo-200 space-y-3">
-                    <h3 class="font-black text-indigo-950 text-sm flex items-center gap-2"><i class="fa-solid fa-file-import text-indigo-600"></i> إضافة دفعة أسئلة ذكية</h3>
-                    <div class="flex items-center gap-2 mb-1">
-                        <label class="text-xs font-black text-slate-700">الصعوبة الافتراضية للدفعة:</label>
-                        <select id="batch-default-difficulty" class="p-1.5 rounded-lg border text-xs bg-white font-bold">
-                            <option value="" selected>بدون تصنيف</option>
-                            <option value="سهل">سهل</option>
-                            <option value="متوسط">متوسط</option>
-                            <option value="صعب">صعب</option>
-                            <option value="صعب جدا">صعب جداً</option>
-                        </select>
-                    </div>
-                    <textarea id="direct-batch-input" rows="5" placeholder='[
+            <!-- إضافة دفعة أسئلة ذكية (منظمة بداخل الحاوية بدون ترحيل) -->
+            <div class="bg-indigo-50/70 p-4 rounded-2xl border-2 border-indigo-200 space-y-3">
+                <h3 class="font-black text-indigo-950 text-sm flex items-center gap-2"><i class="fa-solid fa-file-import text-indigo-600"></i> إضافة دفعة أسئلة ذكية</h3>
+                <div class="flex items-center gap-2 mb-1">
+                    <label class="text-xs font-black text-slate-700">الصعوبة الافتراضية للدفعة:</label>
+                    <select id="batch-default-difficulty" class="p-1.5 rounded-lg border text-xs bg-white font-bold">
+                        <option value="" selected>بدون تصنيف</option>
+                        <option value="سهل">سهل</option>
+                        <option value="متوسط">متوسط</option>
+                        <option value="صعب">صعب</option>
+                        <option value="صعب جدا">صعب جداً</option>
+                    </select>
+                </div>
+                <textarea id="direct-batch-input" rows="4" placeholder='[
   { "q": "سؤال اختيار من متعدد؟", "opts": ["خيار أ", "خيار ب"], "ans": "خيار أ", "exp": "شرح الاختيار" },
   { "q": "سؤال مقالي؟", "type": "essay", "modelAnswers": ["الإجابة الأولى", "إجابة ثانية مقبولة"], "exp": "التعليل أو الشرح" }
 ]' class="w-full p-3 font-mono text-xs rounded-xl border border-indigo-300 bg-white dir-ltr text-left focus:outline-none"></textarea>
-<div class="flex justify-end"><button type="button" onclick="saveDirectBatchQuestions()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-5 py-2 rounded-xl text-xs transition cursor-pointer shadow"><i class="fa-solid fa-circle-plus ml-1"></i> إضافة الدفعة</button></div>
-</div>
-
-                <div class="flex flex-wrap justify-between items-center pt-2 border-t border-slate-200 gap-2">
-                    <div class="flex items-center gap-2">
-                        <h3 class="font-bold text-slate-800 text-sm">قائمة الأسئلة</h3>
-                        <button type="button" onclick="deleteSelectedQuestions()" class="bg-rose-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer">حذف المحددة</button>
-                    </div>
-                    <div class="flex gap-2 flex-wrap">
-                        <button type="button" onclick="exportTopicQuestionsJson()" class="bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-xl cursor-pointer shadow"><i class="fa-solid fa-download ml-1"></i> تصدير (JSON)</button>
-                        <label class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-3 py-2 rounded-xl cursor-pointer shadow transition"><i class="fa-solid fa-upload ml-1"></i> استيراد (JSON)<input type="file" id="import-questions-json-file" accept=".json" onchange="importQuestionsJsonFile(event)" class="hidden"></label>
-                        <button type="button" onclick="openQuestionModalForAdd()" class="bg-sky-600 text-white font-bold text-xs px-3 py-2 rounded-xl cursor-pointer"><i class="fa-solid fa-plus ml-1"></i> إضافة سؤال جديد</button>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-2 px-1 text-xs font-bold text-slate-700">
-                    <input type="checkbox" id="select-all-q-checkbox" onclick="toggleSelectAllQuestions(this)" class="w-4 h-4 text-sky-600 rounded cursor-pointer">
-                    <label for="select-all-q-checkbox" class="cursor-pointer">تحديد الكل للحذف</label>
-                </div>
-                <div id="admin-questions-list" class="space-y-3 max-h-[450px] overflow-y-auto pr-1"></div>
+                <div class="flex justify-end"><button type="button" onclick="saveDirectBatchQuestions()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-5 py-2 rounded-xl text-xs transition cursor-pointer shadow"><i class="fa-solid fa-circle-plus ml-1"></i> إضافة الدفعة</button></div>
             </div>
+
+            <!-- الحاوية الأساسية الموحدة التي تفرغ فيها دالة renderAdminQuestionsList محتواها المطوي -->
+            <div id="admin-questions-list" class="w-full"></div>
         </div>
     </div>
-                <!-- 7. صفحة إدارة الفقرات والأسئلة المقالية المستقلة -->
+</div>
+                           <!-- 7. صفحة إدارة الفقرات والأسئلة المقالية المستقلة -->
     <div id="view-admin-passages" class="admin-section-view hidden flex-col min-h-screen bg-slate-50 p-4 sm:p-8 w-full fixed inset-0 z-50 overflow-y-auto">
         <div class="max-w-6xl mx-auto w-full space-y-6">
             <!-- شريط الأزرار الثابت العلوي للقسم -->
@@ -2837,29 +2825,108 @@ function exportTopicPassagesJson() {
 function importPassagesJsonFile(event) {
     const file = event.target.files[0];
     if (!file) return;
+
     const reader = new FileReader();
     reader.onload = function(e) {
         try {
             const imported = JSON.parse(e.target.result);
-            if (Array.isArray(imported)) {
-                imported.forEach(newItem => {
-                    if (!passagesBank.some(p => p.id === newItem.id)) {
-                        passagesBank.push(newItem);
+            let passagesArray = Array.isArray(imported) ? imported : (imported.passages || imported.chunk || []);
+
+            if (Array.isArray(passagesArray) && passagesArray.length > 0) {
+                let addedCount = 0;
+                let targetGrade = null;
+                let targetTopic = null;
+                let targetStage = null;
+                let targetBranch = null;
+
+                passagesArray.forEach(newItem => {
+                    if (newItem && (newItem.content || newItem.prompt || newItem.text)) {
+                        if (!targetGrade && newItem.grade) targetGrade = newItem.grade;
+                        if (!targetTopic && newItem.topic) targetTopic = newItem.topic;
+                        if (!targetStage && newItem.stage) targetStage = newItem.stage;
+                        if (!targetBranch && newItem.branch) targetBranch = newItem.branch;
+
+                        if (!newItem.id) newItem.id = 'pass_' + Date.now() + Math.random().toString(36).substring(2);
+                        if (newItem.active === undefined) newItem.active = true;
+                        if (newItem.tashkeel === undefined) newItem.tashkeel = true;
+
+                        if (!passagesBank.some(p => p.id === newItem.id)) {
+                            passagesBank.push(newItem);
+                            addedCount++;
+                        }
                     }
                 });
-                localStorage.setItem('passagesBank', JSON.stringify(passagesBank));
-                renderPassagesTable();
-                alert("تم استيراد الفقرات والمقالي بنجاح!");
+
+                if (addedCount > 0) {
+                    // 1. حفظ البيانات في الذاكرة المحلية للمتصفح
+                    try {
+                        localStorage.setItem('passagesBank', JSON.stringify(passagesBank));
+                    } catch(err) { console.log(err); }
+
+                    // 2. حفظ التغييرات سحابياً بشكل آلي
+                    if (typeof savePassagesState === 'function') {
+                        savePassagesState();
+                    }
+
+                    // 3. ضبط وتحديث الفلاتر تلقائياً لتطابق الفقرات المستوردة لكي تظهر في الجدول فوراً
+                    if (targetStage) {
+                        const stageSel = document.getElementById('filter-pass-stage');
+                        if (stageSel) {
+                            stageSel.value = targetStage;
+                            if (typeof filterPassagesByStage === 'function') filterPassagesByStage();
+                        }
+                    }
+                    if (targetGrade) {
+                        const gradeSel = document.getElementById('filter-pass-grade');
+                        if (gradeSel) {
+                            if (!Array.from(gradeSel.options).some(o => o.value === targetGrade)) {
+                                const opt = document.createElement('option'); opt.value = targetGrade; opt.textContent = targetGrade; gradeSel.appendChild(opt);
+                            }
+                            gradeSel.value = targetGrade;
+                            if (typeof filterPassagesByGrade === 'function') filterPassagesByGrade();
+                        }
+                    }
+                    if (targetBranch) {
+                        const branchSel = document.getElementById('filter-pass-branch');
+                        if (branchSel) {
+                            if (!Array.from(branchSel.options).some(o => o.value === targetBranch)) {
+                                const opt = document.createElement('option'); opt.value = targetBranch; opt.textContent = targetBranch; branchSel.appendChild(opt);
+                            }
+                            branchSel.value = targetBranch;
+                            if (typeof filterPassagesByBranch === 'function') filterPassagesByBranch();
+                        }
+                    }
+                    if (targetTopic) {
+                        const topicSel = document.getElementById('filter-pass-topic');
+                        if (topicSel) {
+                            if (!Array.from(topicSel.options).some(o => o.value === targetTopic)) {
+                                const opt = document.createElement('option'); opt.value = targetTopic; opt.textContent = targetTopic; topicSel.appendChild(opt);
+                            }
+                            topicSel.value = targetTopic;
+                        }
+                    }
+
+                    // 4. إعادة رسم الجدول وتحديث العداد فورا
+                    currentAdminPassagesPage = 1;
+                    if (typeof renderPassagesTable === 'function') {
+                        renderPassagesTable();
+                    }
+
+                    alert(`تم استيراد وإضافة (${addedCount}) فقرة ومقالي بنجاح وعرضها في الجدول مباشرة!`);
+                } else {
+                    alert("هذه الفقرات موجودة مسبقاً أو أن الملف لا يحتوي على عناصر صالحة للاستيراد.");
+                }
             } else {
-                alert("ملف الـ JSON غير صالح.");
+                alert("ملف الـ JSON غير صالح أو لا يحتوي على بنية فقرات صحيحة.");
             }
         } catch (err) {
-            alert("حدث خطأ أثناء قراءة الملف.");
+            console.error(err);
+            alert("حدث خطأ أثناء قراءة أو تحليل ملف الـ JSON.");
         }
+        event.target.value = "";
     };
     reader.readAsText(file);
 }
-
 // دالة حماية اللوحة من أكواد XSS
 function escapeHTML(str) {
     if (!str) return '';
@@ -6450,715 +6517,695 @@ async function confirmAndSaveAdminSection(sectionType) {
         let currentAdminQuestionsPage = 1;
         const adminItemsPerPage = 20;
 
-        // دالة عرض الأسئلة المحدثة بنظام الصفحات الحقيقي (النسخة النهائية النظيفة)
-        function renderAdminQuestionsList() {
-            const container = document.getElementById('admin-questions-list'); if (!container) return; 
-            const fStage = document.getElementById('filter-q-stage')?.value || ''; 
-            const fGrade = document.getElementById('filter-q-grade')?.value || ''; 
-            const fBranch = document.getElementById('filter-q-branch')?.value || ''; 
-            const fTopic = document.getElementById('filter-q-topic')?.value || '';
-            
-            const filtered = questionBank.map((q, idx) => ({...q, originalIdx: idx})).filter(q => {
-                if (fStage && q.stage !== fStage) return false; 
-                if (fGrade && q.grade !== fGrade) return false;
-                if (fBranch && q.branch !== fBranch) return false; 
-                if (fTopic && q.topic !== fTopic) return false; 
-                return true;
-            });
+      // ==========================================
+// النظام الموحد المسرع لبنك الأسئلة (بدون أي بطء أو تداخل)
+// ==========================================
 
-            if (filtered.length === 0) { 
-                container.innerHTML = '<p class="text-slate-500 text-xs text-center p-4">لا توجد أسئلة مطابقة.</p>'; 
-                return; 
-            }
-            
-            const totalPages = Math.ceil(filtered.length / adminItemsPerPage) || 1;
-            if (currentAdminQuestionsPage > totalPages) currentAdminQuestionsPage = totalPages;
-            if (currentAdminQuestionsPage < 1) currentAdminQuestionsPage = 1;
-
-            const startIndex = (currentAdminQuestionsPage - 1) * adminItemsPerPage;
-            const endIndex = Math.min(startIndex + adminItemsPerPage, filtered.length);
-            const pageItems = filtered.slice(startIndex, endIndex);
-
-            let htmlString = '';
-            pageItems.forEach((q, loopIdx) => {
-                const globalIdx = q.originalIdx; 
-                const absoluteNum = startIndex + loopIdx + 1; 
-                const isActive = q.active !== false; 
-                const isTashkeel = q.tashkeel !== false;
-                let gradeTopicBadge = `<span class="bg-sky-50 text-sky-900 px-2 py-0.5 rounded-md font-bold text-[11px] border border-sky-200 mt-1.5 w-fit">${q.stage} ➔ ${q.grade} ➔ ${q.branch} ➔ ${q.topic}</span>`;
-                
-                let paraBadge = '';
-                if (q.paragraphId) {
-                    let linkedPara = paragraphs.find(p => p.id === q.paragraphId);
-                    if (linkedPara) {
-                        let snippet = linkedPara.text.substring(0, 40) + '...';
-                        paraBadge = `<span class="bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded-md font-bold text-[11px] border border-indigo-200 flex items-center gap-1 w-fit mt-1.5"><i class="fa-solid fa-link"></i> ${escapeHTML(linkedPara.name || linkedPara.title)}: <span class="font-normal truncate max-w-[150px] inline-block align-bottom">${escapeHTML(snippet)}</span></span>`;
-                    }
-                }
-
-                htmlString += `<div class="bg-white p-3.5 rounded-xl border space-y-2 text-xs shadow-2xs mb-2">
-                    <div class="flex justify-between items-start flex-wrap gap-2">
-                        <div class="flex flex-col gap-1">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <input type="checkbox" value="${globalIdx}" class="q-select-checkbox w-4 h-4 text-sky-600 rounded shrink-0">
-                                <button type="button" onclick="toggleQuestionActivation(${globalIdx})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isActive ? 'مفعل' : 'مخفي'}</button>
-                                <button type="button" onclick="toggleQuestionTashkeel(${globalIdx})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isTashkeel ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-600'}">${isTashkeel ? 'تشكيل' : 'بدون تشكيل'}</button>
-                                <span class="font-black text-sky-950 text-sm leading-relaxed">س${absoluteNum}: ${escapeHTML(q.q)}</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5">${gradeTopicBadge}${paraBadge}</div>
-                        </div>
-                        <div class="flex gap-1 items-center flex-wrap justify-end shrink-0 pt-1">
-<button type="button" onclick="moveQuestionFiltered(${globalIdx}, -1, '${fStage}', '${fGrade}', '${fBranch}', '${fTopic}')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded text-xs cursor-pointer" title="تحريك لأعلى"><i class="fa-solid fa-arrow-up"></i></button>
-<button type="button" onclick="moveQuestionFiltered(${globalIdx}, 1, '${fStage}', '${fGrade}', '${fBranch}', '${fTopic}')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded text-xs cursor-pointer" title="تحريك لأسفل"><i class="fa-solid fa-arrow-down"></i></button>
-                            <button type="button" onclick="previewSingleQuestion(${globalIdx})" class="bg-sky-500 text-white px-2.5 py-1 rounded text-xs"><i class="fa-solid fa-eye"></i></button>
-                            <button type="button" onclick="duplicateQuestion(${globalIdx})" class="bg-indigo-500 text-white px-2.5 py-1 rounded text-xs"><i class="fa-solid fa-copy"></i></button>
-                            <button type="button" onclick="openEditQuestionModal(${globalIdx})" class="bg-amber-500 text-white px-2.5 py-1 rounded text-xs"><i class="fa-solid fa-pen"></i> تعديل</button>
-                            <button type="button" onclick="deleteSingleQuestion(${globalIdx})" class="bg-rose-500 text-white px-2.5 py-1 rounded text-xs"><i class="fa-solid fa-trash"></i> حذف</button>
-                        </div>
-                    </div>
-                </div>`;
-            });
-
-            htmlString += renderPaginationHtml(filtered.length, adminItemsPerPage, currentAdminQuestionsPage, 'changeQuestionsPage');
-            container.innerHTML = htmlString; 
-        }
-
-        function changeQuestionsPage(dir) {
-            currentAdminQuestionsPage += dir;
-            renderAdminQuestionsList();
-        }
-        function toggleQuestionActivation(idx) { questionBank[idx].active = !questionBank[idx].active; saveState(); renderAdminQuestionsList(); }
-        function toggleQuestionTashkeel(idx) { questionBank[idx].tashkeel = !questionBank[idx].tashkeel; saveState(); renderAdminQuestionsList(); }
-        function deleteSingleQuestion(idx) { if(confirm("حذف السؤال؟")) { questionBank.splice(idx, 1); saveState(); renderAdminQuestionsList(); } }
-        function toggleSelectAllQuestions(masterCb) { document.querySelectorAll('.q-select-checkbox').forEach(cb => cb.checked = masterCb.checked); }
-        function deleteSelectedQuestions() { let selected = document.querySelectorAll('.q-select-checkbox:checked'); if (selected.length === 0) return; if (confirm(`حذف ${selected.length} سؤال؟`)) { let indices = Array.from(selected).map(cb => parseInt(cb.value)); questionBank = questionBank.filter((_, idx) => !indices.includes(idx)); saveState(); renderAdminQuestionsList(); } }
-        function duplicateQuestion(idx) { let copy = JSON.parse(JSON.stringify(questionBank[idx])); copy.q += " (نسخة)"; questionBank.push(copy); saveState(); renderAdminQuestionsList(); }
-
-// دالة تحريك بطاقات المعلومة السريعة صعوداً ونزولاً مع الحفاظ على الفلاتر
-        function moveQuickInfoFiltered(filteredIdx, dir, fStage, fGrade, fBranch, fTopic) {
-            let filtered = quickInfoList.map((qi, idx) => ({...qi, originalIdx: idx})).filter(qi => { 
-                if (fStage && qi.stage !== fStage) return false; 
-                if (fGrade && qi.grade !== fGrade) return false; 
-                if (fBranch && qi.branch !== fBranch) return false; 
-                if (fTopic && qi.topic !== fTopic) return false; 
-                return true; 
-            });
-            let target = filtered[filteredIdx]; 
-            let swap = filtered[filteredIdx + dir]; 
-            if (!target || !swap) return;
-            
-            let temp = quickInfoList[target.originalIdx]; 
-            quickInfoList[target.originalIdx] = quickInfoList[swap.originalIdx]; 
-            quickInfoList[swap.originalIdx] = temp; 
-            
-            saveState(); 
-            renderAdminQuickInfoList();
-        }
-
-        // دالة تحريك الأسئلة الموجودة لديك مسبقاً
-        function moveQuestionFiltered(filteredIdx, dir, fStage, fGrade, fBranch, fTopic) { 
-            let filtered = questionBank.map((q, idx) => ({...q, originalIdx: idx})).filter(q => { 
-                if (fStage && q.stage !== fStage) return false; 
-                if (fGrade && q.grade !== fGrade) return false; 
-                if (fBranch && q.branch !== fBranch) return false; 
-                if (fTopic && q.topic !== fTopic) return false; 
-                return true; 
-            }); 
-            let target = filtered[filteredIdx]; 
-            let swap = filtered[filteredIdx + dir]; 
-            if (!target || !swap) return; 
-            let temp = questionBank[target.originalIdx]; 
-            questionBank[target.originalIdx] = questionBank[swap.originalIdx]; 
-            questionBank[swap.originalIdx] = temp; 
-            saveState(); 
-            renderAdminQuestionsList(); 
-        }
-        function moveQuestionFiltered(filteredIdx, dir, fStage, fGrade, fBranch, fTopic) { let filtered = questionBank.map((q, idx) => ({...q, originalIdx: idx})).filter(q => { if (fStage && q.stage !== fStage) return false; if (fGrade && q.grade !== fGrade) return false; if (fBranch && q.branch !== fBranch) return false; if (fTopic && q.topic !== fTopic) return false; return true; }); let target = filtered[filteredIdx]; let swap = filtered[filteredIdx + dir]; if (!target || !swap) return; let temp = questionBank[target.originalIdx]; questionBank[target.originalIdx] = questionBank[swap.originalIdx]; questionBank[swap.originalIdx] = temp; saveState(); renderAdminQuestionsList(); }
-        function previewSingleQuestion(idx) { let q = questionBank[idx]; let optsHtml = ''; q.opts.forEach(opt => { let isAns = opt === q.ans; optsHtml += `<div class="p-3 rounded-xl border ${isAns ? 'bg-emerald-100 border-emerald-400 text-emerald-950 font-black' : 'bg-white text-slate-700'}">• ${formatText(opt, q.tashkeel)}</div>`; }); document.getElementById('preview-single-q-body').innerHTML = `<div class="text-[11px] font-bold text-sky-700 bg-sky-50 p-2 rounded mb-3">${q.stage} ➔ ${q.grade} ➔ ${q.branch} ➔ ${q.topic}</div><p class="font-black text-sky-950 text-lg mb-3">${formatText(q.q, q.tashkeel)}</p><div class="space-y-2 my-3">${optsHtml}</div>${q.exp ? `<div class="p-4 bg-sky-50 rounded-2xl border text-sm text-sky-950 mt-3 font-bold"><strong>التعليل:</strong> ${formatText(q.exp, q.tashkeel)}</div>` : ''}`; document.getElementById('modal-preview-single-q').classList.remove('hidden'); document.getElementById('modal-preview-single-q').classList.add('flex'); }
-        function populateModalStages() { const sel = document.getElementById('modal-q-stage'); sel.innerHTML = '<option value="">اختر</option>'; Object.keys(stagesData).forEach(s => { if(gradeStatus[`stage_active_${s}`] !== false) sel.innerHTML += `<option value="${s}">${s}</option>`; }); }
-        function populateModalGrades() { const st = document.getElementById('modal-q-stage').value; const sel = document.getElementById('modal-q-grade'); sel.innerHTML = '<option value="">اختر</option>'; if (st && stagesData[st]) stagesData[st].forEach(g => { if(gradeStatus[`${st}_${g}`] !== false) sel.innerHTML += `<option value="${g}">${g}</option>`; }); }
-        function populateModalBranches() { const st = document.getElementById('modal-q-stage').value; const gr = document.getElementById('modal-q-grade').value; const sel = document.getElementById('modal-q-branch'); sel.innerHTML = '<option value="">اختر</option>'; if (st && gr) branchesData.filter(b => b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage===st && tg.grade===gr)).forEach(b => sel.innerHTML += `<option value="${b.branch}">${b.branch}</option>`); }
-        function populateModalTopics() { const st = document.getElementById('modal-q-stage').value; const gr = document.getElementById('modal-q-grade').value; const br = document.getElementById('modal-q-branch').value; const sel = document.getElementById('modal-q-topic'); sel.innerHTML = '<option value="">اختر</option>'; if (st && gr && br) topicsData.filter(t => t.active !== false && t.targetBranches && t.targetBranches.some(tb => tb.stage===st && tb.grade===gr && tb.branch===br)).forEach(t => sel.innerHTML += `<option value="${t.topic}">${t.topic}</option>`); populateModalParagraphs(); }
-        function populateModalParagraphs() { const sel = document.getElementById('modal-q-paragraph'); if(!sel) return; sel.innerHTML = '<option value="">بدون فقرة</option>'; paragraphs.forEach(p => { if (p.active !== false) sel.innerHTML += `<option value="${p.id}">${p.name || p.title}</option>`; }); }
-function populateModalParagraphs() { const sel = document.getElementById('modal-q-paragraph'); if(!sel) return; sel.innerHTML = '<option value="">بدون فقرة</option>'; paragraphs.forEach(p => { if (p.active !== false) sel.innerHTML += `<option value="${p.id}">${p.name || p.title}</option>`; }); }
-
-        // دالة تصدير السؤال الحالي المفتوح في النموذج كملف JSON
-        function exportSingleQuestionJson() {
-            const editIndex = parseInt(document.getElementById('edit-q-index').value);
-            let qData = null;
-
-            if (editIndex >= 0 && questionBank[editIndex]) {
-                qData = questionBank[editIndex];
-            } else {
-                const stage = document.getElementById('modal-q-stage')?.value || "";
-                const grade = document.getElementById('modal-q-grade')?.value || "";
-                const branch = document.getElementById('modal-q-branch')?.value || "";
-                const topic = document.getElementById('modal-q-topic')?.value || "";
-                const type = document.getElementById('modal-q-type-select')?.value || "mcq";
-                const qText = document.getElementById('modal-q-text')?.value.trim() || "";
-                const diff = document.getElementById('modal-q-difficulty')?.value || "";
-                const exp = document.getElementById('modal-q-exp')?.value.trim() || "";
-
-                if (!qText) {
-                    alert("يرجى كتابة نص السؤال أولاً لتصديره.");
-                    return;
-                }
-
-                qData = { stage, grade, branch, topic, type, q: qText, difficulty: diff, exp, active: true, tashkeel: true };
-
-                if (type === 'essay') {
-                    const modelInputs = document.querySelectorAll('#bank-model-ans-container .model-ans-input');
-                    let modelArr = [];
-                    modelInputs.forEach(inp => { if(inp.value.trim()) modelArr.push(inp.value.trim()); });
-                    qData.ans = modelArr[0] || "";
-                    qData.modelAnswers = modelArr;
-                    qData.opts = [];
-                } else {
-                    const optInputs = document.querySelectorAll('.dynamic-opt-input');
-                    let optsArr = [];
-                    optInputs.forEach(inp => { if(inp.value.trim()) optsArr.push(inp.value.trim()); });
-                    qData.opts = optsArr;
-                    qData.ans = document.getElementById('modal-q-ans')?.value.trim() || "";
-                    qData.modelAnswers = [qData.ans];
-                }
-            }
-
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(qData, null, 2));
-            const downloadAnchor = document.createElement('a');
-            downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", `question_${Date.now()}.json`);
-            document.body.appendChild(downloadAnchor);
-            downloadAnchor.click();
-            downloadAnchor.remove();
-        }
-
-        // دالة استيراد سؤال فردي من ملف JSON ووضعه مباشرة في الحقول
-        function importSingleQuestionJson(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            
-            reader.onload = function(e) {
-                try {
-                    const q = JSON.parse(e.target.result);
-                    if (!q.q) {
-                        alert("ملف الـ JSON غير صالح (لا يوجد نص للسؤال).");
-                        return;
-                    }
-
-                    if(q.stage) document.getElementById('modal-q-stage').value = q.stage;
-                    if(typeof populateModalGrades === 'function') populateModalGrades();
-                    if(q.grade) document.getElementById('modal-q-grade').value = q.grade;
-                    if(typeof populateModalBranches === 'function') populateModalBranches();
-                    if(q.branch) document.getElementById('modal-q-branch').value = q.branch;
-                    if(typeof populateModalTopics === 'function') populateModalTopics();
-                    if(q.topic) document.getElementById('modal-q-topic').value = q.topic;
-
-                    const typeSelect = document.getElementById('modal-q-type-select');
-                    let qType = q.type || (q.opts && q.opts.length > 0 ? 'mcq' : 'essay');
-                    if(typeSelect) {
-                        typeSelect.value = qType;
-                        if(typeof toggleQuestionTypeModalFields === 'function') toggleQuestionTypeModalFields(qType);
-                    }
-
-                    document.getElementById('modal-q-text').value = q.q || "";
-                    document.getElementById('modal-q-difficulty').value = q.difficulty || "";
-                    document.getElementById('modal-q-exp').value = q.exp || "";
-
-                    if (qType === 'essay') {
-                        let modelAnsList = q.modelAnswers || (q.ans ? [q.ans] : [""]);
-                        const container = document.getElementById('bank-model-ans-container');
-                        if (container) {
-                            container.innerHTML = '';
-                            modelAnsList.forEach(ansVal => {
-                                addModelAnswerInput('bank-model-ans-container', ansVal);
-                            });
-                        }
-                    } else {
-                        const container = document.getElementById('dynamic-options-container');
-                        if (container && q.opts) {
-                            container.innerHTML = '';
-                            q.opts.forEach(optVal => {
-                                if(typeof addOptionInput === 'function') {
-                                    addOptionInput(optVal);
-                                }
-                            });
-                        }
-                        document.getElementById('modal-q-ans').value = q.ans || "";
-                    }
-
-                    alert("تم استيراد بيانات السؤال إلى الحقول بنجاح! يمكنك مراجعتها ثم الضغط على حفظ السؤال.");
-                } catch (err) {
-                    alert("حدث خطأ أثناء قراءة ملف الـ JSON.");
-                }
-                event.target.value = '';
-            };
-            reader.readAsText(file);
-        }
-        // دوال بناء خانات الخيارات ديناميكياً
-        function renderOptionsEditUI(opts) {
-            const container = document.getElementById('dynamic-options-container');
-            container.innerHTML = '';
-            // الافتراضي وضع 4 خانات فارغة لتسهيل العمل
-            if (!opts || opts.length === 0) opts = ['', '', '', '']; 
-            opts.forEach(optText => {
-                addOptionInput(optText);
-            });
-        }
-
-        function addOptionInput(val = '') {
-    const container = document.getElementById('dynamic-options-container');
+function renderAdminQuestionsList() {
+    const container = document.getElementById('admin-questions-list');
     if (!container) return;
+
+    const fStage = document.getElementById('filter-q-stage')?.value || '';
+    const fGrade = document.getElementById('filter-q-grade')?.value || '';
+    const fBranch = document.getElementById('filter-q-branch')?.value || '';
+    const fTopic = document.getElementById('filter-q-topic')?.value || '';
+
+    // 💡 الشرط الجديد: يجب اختيار "الصف" على الأقل لعرض وإدارة الأسئلة (لتسهيل التصدير والاستيراد للصف كاملًا)
+    if (!fGrade) {
+        container.innerHTML = `
+            <div class="bg-amber-50 p-8 rounded-3xl border-2 border-amber-300 text-center space-y-3 shadow-sm w-full">
+                <div class="text-amber-600 text-3xl"><i class="fa-solid fa-filter-circle-exclamation"></i></div>
+                <h4 class="font-black text-amber-950 text-base sm:text-lg">يرجى اختيار "المرحلة" و"الصف الدراسي" على الأقل</h4>
+                <p class="text-xs sm:text-sm font-bold text-slate-600">لتسريع التصفح، وتسهيل مهام (التصدير والاستيراد لصف كامل بكافة فروعه وموضوعاته)، يرجى تحديد الصف المطلوب أولاً.</p>
+            </div>
+        `;
+        return;
+    }
+
+    // تصفية الأسئلة بناءً على المحدد (الصف، أو الفرع، أو الموضوع بدقة)
+    const topicQuestions = questionBank.filter(q => {
+        if (!q) return false;
+        if (fStage && q.stage !== fStage) return false;
+        if (fGrade && q.grade !== fGrade) return false;
+        if (fBranch && q.branch !== fBranch) return false;
+        if (fTopic && q.topic !== fTopic) return false;
+        return true;
+    });
+
+    const questionsCount = topicQuestions.length;
+
+   container.innerHTML = `
+        <div class="bg-sky-50/90 p-5 sm:p-6 rounded-3xl border-3 border-sky-300 space-y-5 shadow-lg w-full">
+            <div class="flex justify-between items-center border-b-2 border-sky-200 pb-3 flex-wrap gap-3">
+                <div>
+                    <h3 class="font-black text-sky-950 text-lg sm:text-xl"><i class="fa-solid fa-list-check ml-2 text-sky-600"></i> إدارة بنك أسئلة النطاق المحدد (${fGrade}${fBranch ? ' ➔ ' + fBranch : ''}${fTopic ? ' ➔ ' + fTopic : ''})</h3>
+                    <p class="text-xs font-bold text-slate-600 mt-1">يتم عرض الأسئلة المطابقة لتحديدك الحالي. يمكنك الاستيراد والتصدير لهذا النطاق مباشرة.</p>
+                </div>
+                
+                <div class="flex gap-2 flex-wrap items-center">
+                    <!-- عداد الأسئلة المعروضة -->
+                    <div class="bg-white px-3.5 py-2.5 rounded-xl border-2 border-sky-200 font-black text-xs text-sky-900 shadow-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-calculator text-sky-600"></i>
+                        <span>الأسئلة المعروضة:</span>
+                        <span class="bg-sky-600 text-white px-2 py-0.5 rounded-lg">${questionsCount}</span>
+                    </div>
+
+                    <!-- أزرار الاستيراد والتصدير -->
+                    <button type="button" onclick="exportTopicQuestionsJson()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl cursor-pointer shadow transition flex items-center gap-1.5"><i class="fa-solid fa-download"></i> تصدير (JSON)</button>
+                    <label class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl cursor-pointer shadow transition flex items-center gap-1.5"><i class="fa-solid fa-upload"></i> استيراد (JSON)<input type="file" id="import-questions-json-file" accept=".json" onchange="importQuestionsJsonFile(event)" class="hidden"></label>
+
+                    <!-- زر حفظ تغييرات البنك -->
+                    <button type="button" onclick="saveAdminQuestionsDirectly()" class="bg-sky-800 hover:bg-sky-900 text-white font-black px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-floppy-disk"></i> حفظ تغييرات البنك
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-white p-3 rounded-2xl border-2 border-slate-200">
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" id="batch-select-all-cb" onclick="toggleSelectAllBatchRows(this)" class="w-4 h-4 text-sky-600 rounded cursor-pointer">
+                    <label for="batch-select-all-cb" class="text-xs font-black text-slate-700 cursor-pointer">تحديد الكل للحذف</label>
+                </div>
+                <button type="button" onclick="deleteSelectedBatchRows()" class="bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer shadow"><i class="fa-solid fa-trash-can ml-1"></i> حذف الأسئلة المحددة</button>
+            </div>
+
+            <div id="batch-rows-container" class="space-y-3 w-full"></div>
+        </div>
+    `;
+
+    const rowsContainer = document.getElementById('batch-rows-container');
+    if (rowsContainer) {
+        rowsContainer.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+
+        if (topicQuestions.length > 0) {
+            topicQuestions.forEach(qData => {
+                fragment.appendChild(createBatchQuestionRowElement(qData));
+            });
+        } else {
+            fragment.appendChild(createBatchQuestionRowElement(null));
+        }
+
+        rowsContainer.appendChild(fragment);
+        updateBatchRowNumbers();
+    }
+}
+
+// دالة استيراد أسئلة الدرس بصيغة JSON
+function importQuestionsJsonFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    // جلب القيم الحالية من الفلاتر العلوية للمنصة
+    const currentStage = document.getElementById('filter-q-stage')?.value || '';
+    const currentGrade = document.getElementById('filter-q-grade')?.value || '';
+    const currentBranch = document.getElementById('filter-q-branch')?.value || '';
+    const currentTopic = document.getElementById('filter-q-topic')?.value || '';
+
+    // التحقق من أن المستخدم قد حدد الموضوع والصف في الفلاتر أولاً
+    if (!currentGrade || !currentTopic) {
+        alert("تنبيه: يرجى تحديد 'الصف' و'الموضوع' من الفلاتر العلوية أولاً قبل تنفيذ الاستيراد لكي تُضاف الأسئلة إليه مباشرةً!");
+        event.target.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const imported = JSON.parse(e.target.result);
+            let questionsArray = Array.isArray(imported) ? imported : (imported.questions || imported.chunk || []);
+
+            if (Array.isArray(questionsArray) && questionsArray.length > 0) {
+                let addedCount = 0;
+
+                questionsArray.forEach(q => {
+                    if (q && (q.q || q.questionText || q.text)) {
+                        let newQ = {
+                            // إجبار السؤال على استخدام فلاتر الشاشة الحالية حصرياً وعدم جلب فروع أو عناوين جديدة
+                            stage: currentStage,
+                            grade: currentGrade,
+                            branch: currentBranch,
+                            topic: currentTopic,
+                            type: q.type || (q.opts || q.options ? 'mcq' : 'essay'),
+                            q: q.q || q.questionText || q.text,
+                            opts: q.opts || q.options || [],
+                            ans: q.ans || q.correctAnswer || '',
+                            modelAnswers: q.modelAnswers || (q.ans ? [q.ans] : []),
+                            exp: q.exp || q.explanation || '',
+                            difficulty: q.difficulty || '',
+                            active: q.active !== false,
+                            tashkeel: q.tashkeel !== false,
+                            disableCorrection: q.disableCorrection === true
+                        };
+                        questionBank.push(newQ);
+                        addedCount++;
+                    }
+                });
+
+                if (addedCount > 0) {
+                    // حفظ التغييرات فوراً محلياً وسحابياً
+                    try {
+                        localStorage.setItem('questionBank', JSON.stringify(questionBank));
+                    } catch(err) { console.log(err); }
+
+                    if (typeof saveQuestionsState === 'function') {
+                        saveQuestionsState();
+                    }
+
+                    // إعادة رسم القائمة لتظهر الأسئلة تحت الموضوع الحالي مباشرة
+                    if (typeof renderAdminQuestionsList === 'function') {
+                        renderAdminQuestionsList();
+                    }
+
+                    alert(`تم استيراد وإضافة (${addedCount}) سؤالاً بنجاح تحت الموضوع المحدد حالياً (${currentTopic})!`);
+                } else {
+                    alert("لم يتم العثور على أسئلة صالحة للاستيراد في هذا الملف.");
+                }
+            } else {
+                alert("ملف الـ JSON غير صالح أو لا يحتوي على بنية أسئلة صحيحة.");
+            }
+        } catch (err) {
+            console.error(err);
+            alert("حدث خطأ أثناء قراءة أو تحليل ملف الـ JSON.");
+        }
+        event.target.value = "";
+    };
+    reader.readAsText(file);
+}
+// دالة تصدير أسئلة الدرس بصيغة JSON
+function exportTopicQuestionsJson() {
+    const fStage = document.getElementById('filter-q-stage')?.value || '';
+    const fGrade = document.getElementById('filter-q-grade')?.value || '';
+    const fBranch = document.getElementById('filter-q-branch')?.value || '';
+    const fTopic = document.getElementById('filter-q-topic')?.value || '';
+
+    if (!fGrade) {
+        alert("يرجى اختيار الصف الدراسي أولاً لتحديد نطاق التصدير.");
+        return;
+    }
+
+    const dataToExport = questionBank.filter(q => {
+        if (!q) return false;
+        if (fStage && q.stage !== fStage) return false;
+        if (fGrade && q.grade !== fGrade) return false;
+        if (fBranch && q.branch !== fBranch) return false;
+        if (fTopic && q.topic !== fTopic) return false;
+        return true;
+    });
+
+    if (dataToExport.length === 0) { 
+        alert("لا توجد أسئلة مطابقة لهذا النطاق لتصديرها."); 
+        return; 
+    }
+
+    let fileNameTag = fTopic || fBranch || fGrade;
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dataToExport, null, 2));
+    const downloadAnchor = document.createElement('a');
+    downloadAnchor.setAttribute("href", dataStr);
+    downloadAnchor.setAttribute("download", `questions_${fileNameTag.replace(/\s+/g, '_')}.json`);
+    document.body.appendChild(downloadAnchor);
+    downloadAnchor.click();
+    downloadAnchor.remove();
+}
+
+// إنشاء عنصر السؤال المطوي والمدمج
+function createBatchQuestionRowElement(qData = null) {
+    const rowId = 'batch_q_row_' + Date.now() + Math.random().toString(36).substring(2);
+
+    const qType = qData ? (qData.type || 'mcq') : 'mcq';
+    const qText = qData ? (qData.q || '') : '';
+    const diff = qData ? (qData.difficulty || '') : '';
+    const exp = qData ? (qData.exp || '') : '';
+    const isActive = qData ? (qData.active !== false) : true;
+    const isTashkeel = qData ? (qData.tashkeel !== false) : true;
+    const isDisableCorr = qData ? (qData.disableCorrection === true) : false;
+    const qBranch = qData ? (qData.branch || '') : '';
+    const qTopic = qData ? (qData.topic || '') : '';
+
     const div = document.createElement('div');
-    div.className = "flex gap-2 items-center option-input-wrapper option-row-item";
+    div.className = 'bg-white rounded-2xl border-2 border-slate-300 shadow-sm batch-row-item w-full overflow-hidden';
+    div.id = rowId;
+
     div.innerHTML = `
-        <input type="text" class="q-dynamic-opt dynamic-opt-input w-full p-3.5 rounded-xl border-2 border-slate-200 bg-white text-sm font-bold focus:border-sky-500 focus:outline-none" placeholder="اكتب الخيار هنا..." value="${escapeHTML(val)}">
-        <button type="button" onclick="this.parentElement.remove()" class="bg-rose-100 hover:bg-rose-200 text-rose-700 px-3.5 py-3.5 rounded-xl transition shadow-sm cursor-pointer shrink-0" title="حذف الخيار">
-            <i class="fa-solid fa-trash"></i>
-        </button>
+        <div class="batch-header-bar flex justify-between items-center p-4 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none transition gap-4" onclick="toggleBatchRowBody('${rowId}')">
+            
+            <!-- القسم الأيمن: الشارات بالأعلى ونص السؤال بالأسفل -->
+            <div class="flex flex-col gap-2 overflow-hidden flex-grow text-right">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <input type="checkbox" class="batch-row-select-cb w-4 h-4 text-sky-600 rounded cursor-pointer shrink-0" onclick="event.stopPropagation()" title="تحديد للحذف">
+                    <span class="batch-num-badge bg-sky-600 text-white font-black px-3 py-1 rounded-xl text-xs shrink-0">سؤال</span>
+                    
+                    <!-- شارة الفرع -->
+                    ${qBranch ? `<span class="bg-indigo-100 text-indigo-900 font-bold px-3 py-1 rounded-xl text-xs shrink-0">${escapeHTML(qBranch)}</span>` : ''}
+                    
+                    <!-- شارة الموضوع (العنوان) -->
+                    ${qTopic ? `<span class="bg-emerald-100 text-emerald-900 font-bold px-3 py-1 rounded-xl text-xs shrink-0">${escapeHTML(qTopic)}</span>` : ''}
+                    
+                    <!-- شارة نوع السؤال (مقالي / اختيار من متعدد) -->
+                    <span class="text-xs font-bold px-3 py-1 rounded-xl bg-sky-100 text-sky-800 shrink-0">${qType === 'essay' ? 'مقالي' : 'اختيار من متعدد'}</span>
+                </div>
+
+                <!-- نص السؤال في السطر الأسفل -->
+                <div class="batch-summary-text font-black text-slate-900 text-sm sm:text-base leading-relaxed">
+                    ${qText ? escapeHTML(qText) : 'سؤال جديد (انقر للتوسيع والكتابة)...'}
+                </div>
+            </div>
+
+            <!-- القسم الأيسر: أزرار التحكم السريعة -->
+            <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
+                <button type="button" onclick="toggleBatchRowActiveState('${rowId}')" class="batch-quick-active-btn px-3 py-1.5 rounded-xl text-xs font-black transition ${isActive ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-rose-100 text-rose-800 border border-rose-300'}" title="تفعيل أو تعطيل">${isActive ? 'مفعل' : 'مخفي'}</button>
+                <button type="button" onclick="toggleBatchRowTashkeelState('${rowId}')" class="batch-quick-tashkeel-btn px-3 py-1.5 rounded-xl text-xs font-black transition ${isTashkeel ? 'bg-indigo-100 text-indigo-800 border border-indigo-300' : 'bg-slate-200 text-slate-600 border border-slate-300'}" title="التشكيل">${isTashkeel ? 'تشكيل' : 'بدون'}</button>
+                <button type="button" onclick="moveBatchRow('${rowId}', -1)" class="bg-white hover:bg-slate-100 text-slate-700 p-2 rounded-xl text-xs border shadow-xs" title="تحريك لأعلى"><i class="fa-solid fa-arrow-up"></i></button>
+                <button type="button" onclick="moveBatchRow('${rowId}', 1)" class="bg-white hover:bg-slate-100 text-slate-700 p-2 rounded-xl text-xs border shadow-xs" title="تحريك لأسفل"><i class="fa-solid fa-arrow-down"></i></button>
+                <button type="button" onclick="duplicateBatchRow('${rowId}')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold p-2 rounded-xl text-xs border border-indigo-200" title="تكرار السؤال"><i class="fa-solid fa-copy"></i></button>
+                <button type="button" onclick="document.getElementById('${rowId}').remove(); updateBatchRowNumbers();" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold p-2 rounded-xl text-xs border border-rose-200" title="حذف السؤال"><i class="fa-solid fa-trash-can"></i></button>
+                <span class="text-slate-400 px-1 font-bold toggle-icon"><i class="fa-solid fa-chevron-down"></i></span>
+            </div>
+        </div>
+
+        <!-- السطر المخفي للتفاصيل -->
+        <div class="batch-body-content p-4 sm:p-5 space-y-4 border-t border-slate-200 hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">نوع السؤال:</label>
+                    <select class="batch-q-type p-2.5 rounded-xl border-2 border-slate-300 text-xs font-black bg-slate-50 w-full" onchange="toggleBatchRowType(this)">
+                        <option value="mcq" ${qType === 'mcq' ? 'selected' : ''}>اختيار من متعدد</option>
+                        <option value="essay" ${qType === 'essay' ? 'selected' : ''}>سؤال مقالي</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">مستوى الصعوبة:</label>
+                    <select class="batch-q-diff p-2.5 rounded-xl border-2 border-slate-300 text-xs font-black bg-slate-50 w-full">
+                        <option value="" ${!diff ? 'selected' : ''}>بدون تصنيف</option>
+                        <option value="سهل" ${diff === 'سهل' ? 'selected' : ''}>سهل</option>
+                        <option value="متوسط" ${diff === 'متوسط' ? 'selected' : ''}>متوسط</option>
+                        <option value="صعب" ${diff === 'صعب' ? 'selected' : ''}>صعب</option>
+                        <option value="صعب جدا" ${diff === 'صعب جدا' ? 'selected' : ''}>صعب جداً</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">الفرع الدراسي:</label>
+                    <input type="text" class="batch-q-branch w-full p-2.5 rounded-xl border-2 border-slate-300 text-xs font-black bg-slate-50" value="${escapeHTML(qBranch)}" placeholder="أدخل الفرع...">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">الموضوع (الدرس):</label>
+                    <input type="text" class="batch-q-topic w-full p-2.5 rounded-xl border-2 border-slate-300 text-xs font-black bg-slate-50" value="${escapeHTML(qTopic)}" placeholder="أدخل الموضوع...">
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 bg-slate-50 p-2.5 rounded-xl border">
+                <label class="flex items-center gap-1.5 cursor-pointer font-bold text-xs text-slate-700">
+                    <input type="checkbox" class="batch-q-active-cb w-4 h-4 text-emerald-600 rounded" ${isActive ? 'checked' : ''} onchange="syncInternalCheckboxState('${rowId}')"> تفعيل داخل السطر
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer font-bold text-xs text-slate-700">
+                    <input type="checkbox" class="batch-q-tashkeel-cb w-4 h-4 text-indigo-600 rounded" ${isTashkeel ? 'checked' : ''} onchange="syncInternalCheckboxState('${rowId}')"> تشكيل داخل السطر
+                </label>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">نص السؤال:</label>
+                <textarea placeholder="اكتب نص السؤال هنا..." class="batch-q-text w-full p-3 rounded-xl border-2 border-slate-300 font-bold text-sm bg-white focus:border-sky-500 focus:outline-none" rows="2" oninput="updateBatchSummaryText(this)">${escapeHTML(qText)}</textarea>
+            </div>
+            
+            <div class="batch-mcq-area space-y-3 bg-slate-50 p-3.5 rounded-2xl border-2 border-slate-200 ${qType === 'essay' ? 'hidden' : ''}">
+                <div class="flex justify-between items-center">
+                    <label class="text-xs font-black text-slate-800"><i class="fa-solid fa-list-check ml-1 text-sky-600"></i> خيارات الإجابة:</label>
+                    <button type="button" onclick="addBatchOptionRow(this)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-xl cursor-pointer shadow"><i class="fa-solid fa-plus ml-1"></i> إضافة خيار</button>
+                </div>
+                <div class="batch-options-grid grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            </div>
+
+            <div class="batch-essay-area space-y-3 bg-emerald-50/70 p-3.5 rounded-2xl border-2 border-emerald-200 ${qType === 'essay' ? '' : 'hidden'}">
+                <div class="flex justify-between items-center">
+                    <label class="text-xs font-black text-emerald-950"><i class="fa-solid fa-check-double ml-1"></i> الإجابات النموذجية المقبولة:</label>
+                    <button type="button" onclick="addBatchEssayModelAnswer(this)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-xl cursor-pointer shadow"><i class="fa-solid fa-plus ml-1"></i> إضافة إجابة أخرى</button>
+                </div>
+                <div class="batch-essay-models-container space-y-2"></div>
+                <div class="flex items-center gap-2 pt-2 border-t border-emerald-200 mt-2">
+                    <input type="checkbox" class="batch-essay-corr-cb w-4 h-4 text-amber-600 rounded cursor-pointer" ${!isDisableCorr ? 'checked' : ''}>
+                    <label class="text-xs font-black text-amber-950 cursor-pointer">تفعيل معالجة الأخطاء الإملائية والتشكيلية الذكية</label>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">التعليل أو الشرح (اختياري):</label>
+                <input type="text" placeholder="اكتب سبب صحة الإجابة أو الشرح هنا..." class="batch-q-exp w-full p-2.5 rounded-xl border-2 border-amber-300 bg-amber-50/50 text-xs font-bold" value="${escapeHTML(exp)}">
+            </div>
+        </div>
+    `;
+
+    if (qType === 'essay') {
+        const modelsContainer = div.querySelector('.batch-essay-models-container');
+        let modelsList = (qData && Array.isArray(qData.modelAnswers) && qData.modelAnswers.length > 0) ? qData.modelAnswers : (qData && qData.ans ? [qData.ans] : ['']);
+        modelsList.forEach((mVal) => { addBatchEssayModelAnswerRow(modelsContainer, mVal); });
+    } else {
+        const optsGrid = div.querySelector('.batch-options-grid');
+        let optsList = (qData && Array.isArray(qData.opts) && qData.opts.length > 0) ? qData.opts : ['', '', '', ''];
+        let correctAns = qData ? qData.ans : optsList[0];
+        optsList.forEach((optVal) => { addBatchOptionRowToGrid(optsGrid, optVal, optVal === correctAns); });
+    }
+
+    return div;
+}
+
+// دوال مساعدة لتبديل حالة التفعيل والتشكيل من الخارج ومزامنتها بالداخل
+function toggleBatchRowActiveState(rowId) {
+    const row = document.getElementById(rowId);
+    if (!row) return;
+    const cb = row.querySelector('.batch-q-active-cb');
+    const btn = row.querySelector('.batch-quick-active-btn');
+    if (cb && btn) {
+        cb.checked = !cb.checked;
+        if (cb.checked) {
+            btn.className = "batch-quick-active-btn px-2.5 py-1 rounded-lg text-xs font-black transition bg-emerald-100 text-emerald-800 border border-emerald-300";
+            btn.textContent = "مفعل";
+        } else {
+            btn.className = "batch-quick-active-btn px-2.5 py-1 rounded-lg text-xs font-black transition bg-rose-100 text-rose-800 border border-rose-300";
+            btn.textContent = "مخفي";
+        }
+    }
+}
+
+function toggleBatchRowTashkeelState(rowId) {
+    const row = document.getElementById(rowId);
+    if (!row) return;
+    const cb = row.querySelector('.batch-q-tashkeel-cb');
+    const btn = row.querySelector('.batch-quick-tashkeel-btn');
+    if (cb && btn) {
+        cb.checked = !cb.checked;
+        if (cb.checked) {
+            btn.className = "batch-quick-tashkeel-btn px-2.5 py-1 rounded-lg text-xs font-black transition bg-indigo-100 text-indigo-800 border border-indigo-300";
+            btn.textContent = "تشكيل";
+        } else {
+            btn.className = "batch-quick-tashkeel-btn px-2.5 py-1 rounded-lg text-xs font-black transition bg-slate-200 text-slate-600 border border-slate-300";
+            btn.textContent = "بدون";
+        }
+    }
+}
+
+// إضافة سؤال جديد للأعلى فوراً
+function addNewQuestionRowToTop() {
+    const container = document.getElementById('admin-questions-list');
+    if (!container) return;
+    let rowsContainer = container.querySelector('.space-y-3');
+    if (!rowsContainer) return;
+
+    const newRow = createBatchQuestionRowElement(null);
+    if (rowsContainer.firstChild) {
+        rowsContainer.insertBefore(newRow, rowsContainer.firstChild);
+    } else {
+        rowsContainer.appendChild(newRow);
+    }
+    updateBatchRowNumbers();
+    toggleBatchRowBody(newRow.id);
+}
+
+function toggleBatchRowBody(rowId) {
+    const row = document.getElementById(rowId);
+    if (!row) return;
+    const body = row.querySelector('.batch-body-content');
+    const icon = row.querySelector('.toggle-icon i');
+    if (body.classList.contains('hidden')) {
+        body.classList.remove('hidden');
+        icon.className = "fa-solid fa-chevron-up";
+    } else {
+        body.classList.add('hidden');
+        icon.className = "fa-solid fa-chevron-down";
+    }
+}
+
+function updateBatchRowNumbers() {
+    const rows = document.querySelectorAll('.batch-row-item');
+    rows.forEach((row, idx) => {
+        const badge = row.querySelector('.batch-num-badge');
+        if (badge) badge.textContent = `سؤال (${idx + 1})`;
+    });
+}
+
+function toggleSelectAllBatchRows(masterCb) {
+    document.querySelectorAll('.batch-row-select-cb').forEach(cb => {
+        cb.checked = masterCb.checked;
+    });
+}
+
+function deleteSelectedBatchRows() {
+    const checkboxes = document.querySelectorAll('.batch-row-select-cb:checked');
+    if (checkboxes.length === 0) {
+        alert("يرجى تحديد سؤال واحد على الأقل للحذف.");
+        return;
+    }
+
+    if (!confirm(`هل أنت متأكد من حذف (${checkboxes.length}) من الأسئلة المحددة نهائياً؟`)) {
+        return;
+    }
+
+    // تجميع الصفوف المحددة
+    const rowsToDelete = Array.from(checkboxes).map(cb => cb.closest('.batch-row-item'));
+    
+    rowsToDelete.forEach(row => {
+        if (!row) return;
+        
+        // استخراج نص السؤال والموضوع والصف بدقة لحذفه من المصفوفة الأصلية
+        const qTextEl = row.querySelector('.batch-q-text') || row.querySelector('.batch-summary-text');
+        const qText = qTextEl ? (qTextEl.value || qTextEl.textContent || "").trim() : "";
+
+        if (qText) {
+            // البحث عن العنصر في مصفوفة questionBank وحذفه نهائياً
+            const index = questionBank.findIndex(q => q && (q.q || "").trim() === qText);
+            if (index !== -1) {
+                questionBank.splice(index, 1);
+            }
+        }
+        // إزالة السطر من الواجهة
+        row.remove();
+    });
+
+    // 💡 الحفظ الفوري المباشر في الذاكرة المحلية (LocalStorage) والسحابة لتثبيت الحذف
+    try {
+        localStorage.setItem('questionBank', JSON.stringify(questionBank));
+    } catch(err) { console.log(err); }
+
+    // استدعاء دالة الحفظ السحابي إن وجدت لتحديث السحابة فوراً
+    if (typeof saveQuestionsState === 'function') {
+        saveQuestionsState();
+    }
+
+    // تحديث الأرقام والعداد وإعادة الرسم
+    updateBatchRowNumbers();
+    if (typeof renderAdminQuestionsList === 'function') {
+        renderAdminQuestionsList();
+    }
+
+    alert("تم حذف الأسئلة المحددة نهائياً وحفظ التغييرات بنجاح ولن تعود مجدداً!");
+}
+
+function duplicateBatchRow(rowId) {
+    const sourceRow = document.getElementById(rowId);
+    if (!sourceRow) return;
+
+    const qType = sourceRow.querySelector('.batch-q-type').value;
+    const difficulty = sourceRow.querySelector('.batch-q-diff').value;
+    const qText = sourceRow.querySelector('.batch-q-text').value.trim() + " (نسخة)";
+    const exp = sourceRow.querySelector('.batch-q-exp').value.trim();
+    const isActive = sourceRow.querySelector('.batch-q-active-cb').checked;
+    const isTashkeel = sourceRow.querySelector('.batch-q-tashkeel-cb').checked;
+    const isDisableCorr = !sourceRow.querySelector('.batch-essay-corr-cb')?.checked;
+
+    let qData = { type: qType, q: qText, difficulty, exp, active: isActive, tashkeel: isTashkeel, disableCorrection: isDisableCorr };
+
+    if (qType === 'essay') {
+        qData.modelAnswers = [];
+        sourceRow.querySelectorAll('.batch-essay-model-input').forEach(inp => {
+            if (inp.value.trim()) qData.modelAnswers.push(inp.value.trim());
+        });
+    } else {
+        qData.opts = [];
+        sourceRow.querySelectorAll('.batch-opt-row').forEach(optRow => {
+            const t = optRow.querySelector('.batch-opt-input').value.trim();
+            if (t) {
+                qData.opts.push(t);
+                if (optRow.querySelector('.batch-opt-radio').checked) qData.ans = t;
+            }
+        });
+        if (!qData.ans && qData.opts.length > 0) qData.ans = qData.opts[0];
+    }
+
+    const newRow = createBatchQuestionRowElement(qData);
+    sourceRow.parentNode.insertBefore(newRow, sourceRow.nextSibling);
+    updateBatchRowNumbers();
+}
+
+function addBatchOptionRow(btn) {
+    const grid = btn.closest('.batch-mcq-area').querySelector('.batch-options-grid');
+    addBatchOptionRowToGrid(grid, "", false);
+}
+
+function addBatchOptionRowToGrid(gridContainer, val = "", isChecked = false) {
+    const div = document.createElement('div');
+    div.className = 'flex items-center gap-2 bg-white p-2 rounded-xl border-2 border-slate-200 shadow-xs batch-opt-row';
+    div.innerHTML = `
+        <input type="radio" name="correct_radio_${gridContainer.closest('.batch-row-item').id}" class="batch-opt-radio w-4 h-4 text-emerald-600 cursor-pointer" ${isChecked ? 'checked' : ''} title="حدد كإجابة صحيحة">
+        <input type="text" placeholder="نص الخيار..." class="batch-opt-input w-full p-2 rounded-lg border border-slate-200 font-bold text-xs bg-white focus:outline-none focus:border-sky-500" value="${escapeHTML(val)}">
+        <button type="button" onclick="this.closest('.batch-opt-row').remove()" class="text-rose-500 hover:text-rose-700 p-1 cursor-pointer" title="حذف الخيار"><i class="fa-solid fa-xmark"></i></button>
+    `;
+    gridContainer.appendChild(div);
+}
+
+function addBatchEssayModelAnswer(btn) {
+    const container = btn.closest('.batch-essay-area').querySelector('.batch-essay-models-container');
+    addBatchEssayModelAnswerRow(container, "");
+}
+
+function addBatchEssayModelAnswerRow(container, val = "") {
+    const div = document.createElement('div');
+    div.className = 'flex items-center gap-2 batch-essay-row';
+    div.innerHTML = `
+        <input type="text" placeholder="اكتب إجابة نموذجية صحيحة..." class="batch-essay-model-input w-full p-2.5 rounded-xl border-2 border-emerald-300 bg-white font-black text-emerald-950 text-xs" value="${escapeHTML(val)}">
+        <button type="button" onclick="this.closest('.batch-essay-row').remove()" class="text-rose-500 hover:text-rose-700 p-2 cursor-pointer bg-white rounded-xl border" title="حذف الخانة"><i class="fa-solid fa-xmark"></i></button>
     `;
     container.appendChild(div);
 }
 
-        function removeOptionInput(btn) {
-            const container = document.getElementById('dynamic-options-container');
-            // منع الحذف إذا لم يتبق سوى خيارين (لأن السؤال يحتاج خيارين على الأقل)
-            if (container.querySelectorAll('.option-input-wrapper').length <= 2) {
-                alert("لا يمكن الحذف! يجب أن يحتوي السؤال على خيارين كحد أدنى.");
-                return;
-            }
-            btn.closest('.option-input-wrapper').remove();
-        }
-
-        function openQuestionModalForAdd() { 
-    document.getElementById('edit-q-index').value = "-1"; 
-    if (document.getElementById('question-view-title')) {
-        document.getElementById('question-view-title').innerHTML = '<i class="fa-solid fa-circle-plus text-sky-600"></i> إِضَافَةُ سُؤَالٍ جَدِيدٍ لِلْبَنْكِ';
+function moveBatchRow(rowId, direction) {
+    const row = document.getElementById(rowId);
+    if (!row) return;
+    if (direction === -1 && row.previousElementSibling) {
+        row.parentNode.insertBefore(row, row.previousElementSibling);
+    } else if (direction === 1 && row.nextElementSibling) {
+        row.parentNode.insertBefore(row.nextElementSibling, row);
     }
-
-    populateModalStages(); 
-    
-    // التقاط الفلاتر الحالية من صفحة بنك الأسئلة لتسهيل الإضافة السريعة
-    const fStage = document.getElementById('filter-q-stage')?.value;
-    const fGrade = document.getElementById('filter-q-grade')?.value;
-    const fBranch = document.getElementById('filter-q-branch')?.value;
-    const fTopic = document.getElementById('filter-q-topic')?.value;
-
-    if (fStage) { document.getElementById('modal-q-stage').value = fStage; populateModalGrades(); }
-    if (fGrade) { document.getElementById('modal-q-grade').value = fGrade; populateModalBranches(); }
-    if (fBranch) { document.getElementById('modal-q-branch').value = fBranch; populateModalTopics(); }
-    if (fTopic) { document.getElementById('modal-q-topic').value = fTopic; if (typeof populateModalParagraphs === 'function') populateModalParagraphs(); }
-
-    // ضبط نوع السؤال افتراضياً على اختيار من متعدد وإظهار حقوله
-    const typeSel = document.getElementById('modal-q-type-select');
-    if (typeSel) {
-        typeSel.value = 'mcq';
-        toggleQuestionTypeModalFields('mcq');
-    }
-
-    document.getElementById('modal-q-text').value = "";
-    if (document.getElementById('modal-q-difficulty')) document.getElementById('modal-q-difficulty').value = "";
-    document.getElementById('modal-q-ans').value = "";
-    document.getElementById('modal-q-exp').value = "";
-    if (document.getElementById('modal-q-active')) document.getElementById('modal-q-active').checked = true;
-    if (document.getElementById('modal-q-tashkeel')) document.getElementById('modal-q-tashkeel').checked = true;
-    if (document.getElementById('modal-q-correction')) document.getElementById('modal-q-correction').checked = true;
-
-    // عرض 4 خانات فارغة كبداية لسؤال الاختيار من متعدد
-    const optsContainer = document.getElementById('dynamic-options-container');
-    if (optsContainer) {
-        optsContainer.innerHTML = '';
-        for (let i = 0; i < 4; i++) addOptionInput('');
-    }
-
-    // تهيئة خانة واحدة فارغة للإجابة النموذجية للسؤال المقالي
-    const essayContainer = document.getElementById('bank-model-ans-container');
-    if (essayContainer) {
-        essayContainer.innerHTML = '';
-        addModelAnswerInput('bank-model-ans-container', '');
-    }
-    
-    // فتح الصفحة الجديدة المستقلة للسؤال
-    openAdminSectionPage('view-admin-question-edit'); 
+    updateBatchRowNumbers();
 }
 
-function toggleQuestionTypeModalFields(qType) {
-    const essayContainer = document.getElementById('bank-essay-model-container');
-    const mcqOptsWrapper = document.getElementById('mcq-options-wrapper');
-    const mcqAnsWrapper = document.getElementById('mcq-answer-wrapper');
-
-    if (qType === 'essay') {
-        if (essayContainer) essayContainer.classList.remove('hidden');
-        if (mcqOptsWrapper) mcqOptsWrapper.classList.add('hidden');
-        if (mcqAnsWrapper) mcqAnsWrapper.classList.add('hidden');
-        
-        // ضمان وجود خانة إجابة نموذجية واحدة على الأقل عند التحويل لمقالي
-        const ansList = document.getElementById('bank-model-ans-container');
-        if (ansList && ansList.querySelectorAll('input').length === 0) {
-            addModelAnswerInput('bank-model-ans-container', '');
-        }
+function toggleBatchRowType(selectEl) {
+    const row = selectEl.closest('.batch-row-item');
+    const badgeType = row.querySelector('.batch-header-bar span:nth-child(4)');
+    const mcqArea = row.querySelector('.batch-mcq-area');
+    const essayArea = row.querySelector('.batch-essay-area');
+    
+    if (selectEl.value === 'essay') {
+        mcqArea.classList.add('hidden');
+        essayArea.classList.remove('hidden');
+        if (badgeType) badgeType.textContent = 'مقالي';
     } else {
-        if (essayContainer) essayContainer.classList.add('hidden');
-        if (mcqOptsWrapper) mcqOptsWrapper.classList.remove('hidden');
-        if (mcqAnsWrapper) mcqAnsWrapper.classList.remove('hidden');
-
-        // ضمان وجود خيارين على الأقل عند التحويل لاختيار من متعدد
-        const optsList = document.getElementById('dynamic-options-container');
-        if (optsList && optsList.querySelectorAll('input').length === 0) {
-            addOptionInput('');
-            addOptionInput('');
-        }
+        mcqArea.classList.remove('hidden');
+        essayArea.classList.add('hidden');
+        if (badgeType) badgeType.textContent = 'اختيار من متعدد';
     }
 }
-        // تأمين دالة الفقرات القديمة لكي لا تتسبب في تعطيل القوائم المنسدلة عند اختيار الموضوع
-function populateModalParagraphs() {
-    const paraSel = document.getElementById('modal-q-para');
-    if (!paraSel) return; // حماية تامة لأن الحقل لم يعد موجوداً في الواجهة الحديثة
-}
 
-// تأمين دالة رسم الخيارات لضمان توافق جميع الكلاسات
-function renderOptionsEditUI(optsArray) {
-    const container = document.getElementById('dynamic-options-container');
-    if (!container) return;
-    container.innerHTML = '';
-    const list = (Array.isArray(optsArray) && optsArray.length > 0) ? optsArray : ['', '', '', ''];
-    list.forEach(opt => addOptionInput(opt));
-}
+// حفظ أسئلة البنك نهائياً
+function saveAdminQuestionsDirectly() {
+    const fStage = document.getElementById('filter-q-stage')?.value || '';
+    const fGrade = document.getElementById('filter-q-grade')?.value || '';
+    const fBranch = document.getElementById('filter-q-branch')?.value || '';
+    const fTopic = document.getElementById('filter-q-topic')?.value || '';
 
-function openEditQuestionModal(idx) {  
-    const q = questionBank[idx];  
-    if (!q) return;
-
-    document.getElementById('edit-q-index').value = idx;  
-    populateModalStages();  
-    document.getElementById('modal-q-stage').value = q.stage || "";  
-    populateModalGrades();  
-    document.getElementById('modal-q-grade').value = q.grade || "";  
-    populateModalBranches();  
-    document.getElementById('modal-q-branch').value = q.branch || "";  
-    populateModalTopics();  
-    document.getElementById('modal-q-topic').value = q.topic || "";  
-    
-    // ضبط نوع السؤال (اختيار من متعدد أو مقالي) وإجاباته
-    const qType = q.type || 'mcq';
-    const typeSelect = document.getElementById('modal-q-type-select');
-    if (typeSelect) {
-        typeSelect.value = qType;
-        toggleQuestionTypeModalFields(qType);
+    // إزالة الشرط الصارم للموضوع لكي يتمكن المعلم من حفظ الأسئلة حتى لو كانت في صف كامل أو نطاق مرن
+    if (!fGrade) {
+        alert("يرجى اختيار الصف الدراسي من الفلاتر أولاً.");
+        return;
     }
 
-    if (qType === 'essay') {
-        let modelAnswersList = (Array.isArray(q.modelAnswers) && q.modelAnswers.length > 0) ? q.modelAnswers : (q.ans ? [q.ans] : [""]);
-        const container = document.getElementById('bank-model-ans-container');
-        if (container) {
-            container.innerHTML = '';
-            modelAnswersList.forEach(ansVal => {
-                addModelAnswerInput('bank-model-ans-container', ansVal);
+    const rows = document.querySelectorAll('.batch-row-item');
+    if (rows.length === 0) {
+        alert("يرجى إضافة سؤال واحد على الأقل.");
+        return;
+    }
+
+    // تصفية الأسئلة القديمة التابعة لهذا النطاق المحدد
+    questionBank = questionBank.filter(q => {
+        if (!q) return false;
+        if (q.stage !== fStage) return true;
+        if (q.grade !== fGrade) return true;
+        if (fBranch && q.branch !== fBranch) return true;
+        if (fTopic && q.topic !== fTopic) return true;
+        return false;
+    });
+
+    let savedCount = 0;
+    rows.forEach(row => {
+        const qType = row.querySelector('.batch-q-type').value;
+        const difficulty = row.querySelector('.batch-q-diff').value;
+        const qText = row.querySelector('.batch-q-text').value.trim();
+        const exp = row.querySelector('.batch-q-exp').value.trim();
+        const isActive = row.querySelector('.batch-q-active-cb').checked;
+        const isTashkeel = row.querySelector('.batch-q-tashkeel-cb').checked;
+        
+        // 💡 التقاط الفرع والموضوع المكتوبين داخل حقول السطر المخفي لكل سؤال على حدة
+        const rowBranch = row.querySelector('.batch-q-branch')?.value.trim() || fBranch;
+        const rowTopic = row.querySelector('.batch-q-topic')?.value.trim() || fTopic;
+
+        if (!qText) return;
+
+        let qObj = {
+            stage: fStage,
+            grade: fGrade,
+            branch: rowBranch,
+            topic: rowTopic,
+            type: qType,
+            q: qText,
+            difficulty,
+            exp,
+            active: isActive,
+            tashkeel: isTashkeel
+        };
+
+        if (qType === 'essay') {
+            const inputs = row.querySelectorAll('.batch-essay-model-input');
+            let modelAnswersArr = [];
+            inputs.forEach(inp => {
+                let v = inp.value.trim();
+                if (v) modelAnswersArr.push(v);
             });
-        }
-        renderOptionsEditUI(['', '', '', '']);
-        document.getElementById('modal-q-ans').value = "";
-    } else {
-        renderOptionsEditUI(q.opts);  
-        document.getElementById('modal-q-ans').value = q.ans || "";  
-        const container = document.getElementById('bank-model-ans-container');
-        if (container) {
-            container.innerHTML = '';
-            addModelAnswerInput('bank-model-ans-container', '');
-        }
-    }
 
-    if (document.getElementById('modal-q-difficulty')) document.getElementById('modal-q-difficulty').value = q.difficulty || "";  
-    if (document.getElementById('modal-q-active')) document.getElementById('modal-q-active').checked = q.active !== false;  
-    if (document.getElementById('modal-q-tashkeel')) document.getElementById('modal-q-tashkeel').checked = q.tashkeel !== false;  
-    if (document.getElementById('modal-q-correction')) document.getElementById('modal-q-correction').checked = q.disableCorrection !== true;
-      
-    document.getElementById('modal-q-text').value = q.q || "";  
-    document.getElementById('modal-q-exp').value = q.exp || "";  
-      
-    openAdminSectionPage('view-admin-question-edit');  
-}
+            if (modelAnswersArr.length === 0) return;
 
-function saveQuestionFromModal() {    
-    const idx = parseInt(document.getElementById('edit-q-index').value);    
-    
-    // قراءة القوائم الأربعة مع تعويض ذكي من فلاتر صفحة البنك إذا نسي المعلم اختيار أحدها
-    const stage = document.getElementById('modal-q-stage')?.value || document.getElementById('filter-q-stage')?.value || "";    
-    const grade = document.getElementById('modal-q-grade')?.value || document.getElementById('filter-q-grade')?.value || "";    
-    const branch = document.getElementById('modal-q-branch')?.value || document.getElementById('filter-q-branch')?.value || "";    
-    const topic = document.getElementById('modal-q-topic')?.value || document.getElementById('filter-q-topic')?.value || "";    
-    
-    const qText = document.getElementById('modal-q-text')?.value.trim() || "";    
-    const exp = document.getElementById('modal-q-exp')?.value.trim() || "";    
-    const difficulty = document.getElementById('modal-q-difficulty') ? document.getElementById('modal-q-difficulty').value : "";    
-    const active = document.getElementById('modal-q-active') ? document.getElementById('modal-q-active').checked : true;    
-    const tashkeel = document.getElementById('modal-q-tashkeel') ? document.getElementById('modal-q-tashkeel').checked : true;    
-    const qType = document.getElementById('modal-q-type-select') ? document.getElementById('modal-q-type-select').value : 'mcq';
-
-    const correctionCb = document.getElementById('modal-q-correction');
-    const disableCorrection = correctionCb ? !correctionCb.checked : false;
-
-    // 1. فحص المسار الدراسي أولاً برسالة واضحة ومستقلة
-    if (!stage || !grade || !branch || !topic) {
-        alert("تنبيه: يرجى التأكد من اختيار المسار الدراسي كاملاً أعلى الصفحة (المرحلة، الصف، الفرع، والموضوع).");
-        return;
-    }
-
-    // 2. فحص نص السؤال
-    if (!qText) {
-        alert("تنبيه: يرجى كتابة نص السؤال.");
-        document.getElementById('modal-q-text')?.focus();
-        return;
-    }
-
-    let opts = [];
-    let ans = "";
-    let modelAnswersArr = [];
-
-    if (qType === 'essay') {
-        // جمع كافة الإجابات النموذجية للسؤال المقالي من جميع حقول الإدخال داخل الحاوية
-        const modelAnsInputs = document.querySelectorAll('#bank-model-ans-container input');
-        modelAnsInputs.forEach(input => {
-            let val = input.value.trim();
-            if (val !== "") modelAnswersArr.push(val);
-        });
-
-        if (modelAnswersArr.length === 0) {    
-            alert("يرجى إدخال إجابة نموذجية واحدة صحيحة على الأقل للسؤال المقالي.");    
-            return;    
-        }
-        ans = modelAnswersArr[0];
-    } else {
-        // جمع خيارات الاختيار من متعدد من كافة حقول الإدخال داخل الحاوية
-        const optInputs = document.querySelectorAll('#dynamic-options-container input');
-        optInputs.forEach(input => {
-            let val = input.value.trim();
-            if (val !== "") opts.push(val);
-        });
-
-        ans = document.getElementById('modal-q-ans')?.value.trim() || "";
-
-        if (opts.length < 2 || !ans) {    
-            alert("يرجى إكمال البيانات (إدخال خيارين على الأقل، وكتابة الإجابة الصحيحة).");    
-            return;    
-        }    
-        
-        // مطابقة ذكية تتجاوز اختلاف المسافات غير المقصودة أو التشكيل الزائد عند اللصق
-        const normalizeStr = (s) => s.replace(/\s+/g, ' ').trim();
-        const matchedOpt = opts.find(o => normalizeStr(o) === normalizeStr(ans));
-        
-        if (!matchedOpt) {
-            alert("تنبيه: الإجابة الصحيحة المكتوبة غير مطابقة لأي من الخيارات التي أدخلتها. يرجى نسخ الإجابة الصحيحة من أحد الخيارات ولصقها تماماً.");
-            return;
-        }
-        ans = matchedOpt; // اعتماد النص المطابق تماماً للخيار
-    }
-
-    const obj = { 
-        stage, 
-        grade, 
-        branch, 
-        topic, 
-        q: qText, 
-        type: qType,
-        opts: qType === 'essay' ? [] : opts, 
-        ans, 
-        modelAnswers: qType === 'essay' ? modelAnswersArr : [ans],
-        exp, 
-        difficulty, 
-        active, 
-        tashkeel,
-        disableCorrection
-    };    
-    
-    if (idx === -1 || isNaN(idx)) questionBank.push(obj);    
-    else questionBank[idx] = obj;    
-    
-    // تحديث الفلاتر في صفحة البنك لتعرض نفس موضوع السؤال المضاف فوراً
-    if (document.getElementById('filter-q-stage')) {
-        document.getElementById('filter-q-stage').value = stage;
-        filterQuestionsByStage();
-        document.getElementById('filter-q-grade').value = grade;
-        filterQuestionsByGrade();
-        document.getElementById('filter-q-branch').value = branch;
-        filterQuestionsByBranch();
-        document.getElementById('filter-q-topic').value = topic;
-    }
-
-    renderAdminQuestionsList();    
-    openAdminSectionPage('view-admin-questions');    
-    
-    // حفظ محلي وسحابي صامت
-    saveState(false);    
-    alert("تم حفظ السؤال بنجاح!");    
-}
-
-// دالة المعاينة المستقلة المحدثة (تدعم الاختيار من متعدد والمقالي المنفرد)
-function previewSingleQuestion(idx) { 
-    let q = questionBank[idx]; 
-    if (!q) return;
-
-    let answerSectionHtml = ''; 
-    if (q.type === 'essay') {
-        let models = (Array.isArray(q.modelAnswers) && q.modelAnswers.length > 0) ? q.modelAnswers : [q.ans];
-        answerSectionHtml = `
-            <div class="p-5 bg-emerald-50 rounded-2xl border-2 border-emerald-300 text-emerald-950 space-y-2 mb-6">
-                <div class="font-black text-sm text-emerald-800"><i class="fa-solid fa-pen-nib ml-1"></i> نوع السؤال: مقالي (الإجابات النموذجية المعتمدة):</div>
-                <div class="flex flex-wrap gap-2 pt-1">
-                    ${models.map(m => `<span class="bg-white px-4 py-2 rounded-xl border border-emerald-300 font-black text-base shadow-xs">${formatText(m, q.tashkeel)}</span>`).join('')}
-                </div>
-            </div>
-        `;
-    } else {
-        let optsHtml = '';
-        (q.opts || []).forEach(opt => { 
-            let isAns = opt === q.ans; 
-            optsHtml += `<div class="p-4 rounded-xl border-2 ${isAns ? 'bg-emerald-50 border-emerald-400 text-emerald-950 font-black shadow-sm' : 'bg-white border-slate-200 text-slate-700 font-bold'}">• ${formatText(opt, q.tashkeel)}</div>`; 
-        });
-        answerSectionHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">${optsHtml}</div>`;
-    }
-    
-    document.getElementById('preview-single-q-body-view').innerHTML = `
-        <div class="text-xs font-bold text-sky-800 bg-sky-50 p-3 rounded-xl border border-sky-200 mb-4 inline-block">
-            <i class="fa-solid fa-route"></i> ${q.stage} ➔ ${q.grade} ➔ ${q.branch} ➔ ${q.topic}
-        </div>
-        <p class="font-black text-sky-950 text-xl leading-relaxed mb-6">${formatText(q.q, q.tashkeel)}</p>
-        ${answerSectionHtml}
-        ${q.exp ? `<div class="p-5 bg-amber-50 rounded-2xl border-2 border-amber-200 text-base text-amber-950 mt-4 font-bold"><i class="fa-solid fa-circle-info text-amber-600 ml-1"></i> <strong>التعليل:</strong><p class="mt-2">${formatText(q.exp, q.tashkeel)}</p></div>` : ''}`; 
-    
-    openAdminSectionPage('view-admin-preview-single-q'); 
-}
-
-        function saveDirectBatchQuestions() {
-    const rawTxt = document.getElementById('direct-batch-input').value.trim();
-    const fStage = document.getElementById('filter-q-stage').value;
-    const fGrade = document.getElementById('filter-q-grade').value;
-    const fBranch = document.getElementById('filter-q-branch').value;
-    const fTopic = document.getElementById('filter-q-topic').value;
-    const defDiff = document.getElementById('batch-default-difficulty').value;
-
-    if (!fStage || !fGrade || !fBranch || !fTopic) {
-        alert("يرجى اختيار الفلاتر الأربعة (المرحلة، الصف، الفرع، الموضوع) في أعلى بنك الأسئلة أولاً.");
-        return;
-    }
-    if (!rawTxt) return;
-
-    try {
-        let fixedTxt = rawTxt.replace(/[“”„‘’]/g, '"').replace(/,\s*([\]}])/g, '$1').trim();
-        if (!fixedTxt.startsWith('[') && !fixedTxt.startsWith('{')) fixedTxt = '[' + fixedTxt + ']';
-        else if (fixedTxt.startsWith('{') && !fixedTxt.endsWith(']')) fixedTxt = '[' + fixedTxt + ']';
-        fixedTxt = fixedTxt.replace(/}\s*{/g, "},{");
-        
-        let parsed = eval("(" + fixedTxt + ")");
-        if (!Array.isArray(parsed)) parsed = [parsed];
-        
-        let count = 0;
-        parsed.forEach(item => {
-            if (!item.q) return;
-
-            let qType = item.type || (item.opts && item.opts.length > 0 ? 'mcq' : 'essay');
-            let qObject = {
-                stage: fStage,
-                grade: fGrade,
-                branch: fBranch,
-                topic: fTopic,
-                active: true,
-                tashkeel: true,
-                paragraphId: item.paragraphId || "",
-                q: item.q.trim(),
-                difficulty: item.difficulty || defDiff || "",
-                exp: item.exp ? item.exp.trim() : ""
-            };
-
-            if (qType === 'essay') {
-                let modelAnswers = [];
-                if (Array.isArray(item.modelAnswers)) {
-                    modelAnswers = item.modelAnswers.map(a => String(a).trim()).filter(Boolean);
-                } else if (item.ans) {
-                    modelAnswers = String(item.ans).split(/[\u060C,;|/]| أو /).map(a => a.trim()).filter(Boolean);
-                }
-                if (modelAnswers.length === 0) modelAnswers = ["إجابة نموذجية"];
-
-                qObject.type = 'essay';
-                qObject.opts = [];
-                qObject.ans = modelAnswers[0];
-                qObject.modelAnswers = modelAnswers;
-                count++;
-            } else {
-                let opts = Array.isArray(item.opts) ? item.opts.map(o => String(o).trim()).filter(Boolean) : [];
-                let ans = item.ans ? String(item.ans).trim() : "";
-
-                if (opts.length >= 2 && ans) {
-                    qObject.type = 'mcq';
-                    qObject.opts = opts;
-                    qObject.ans = ans;
-                    qObject.modelAnswers = [ans];
-                    count++;
-                } else {
-                    return;
-                }
-            }
-
-            questionBank.push(qObject);
-        });
-
-        if (count > 0) {
-            saveState();
-            renderAdminQuestionsList();
-            document.getElementById('direct-batch-input').value = '';
-            alert(`تمت إضافة ${count} سؤالاً بنجاح إلى بنك الأسئلة!`);
+            const corrCb = row.querySelector('.batch-essay-corr-cb');
+            qObj.opts = [];
+            qObj.ans = modelAnswersArr[0];
+            qObj.modelAnswers = modelAnswersArr;
+            qObj.disableCorrection = corrCb ? !corrCb.checked : false;
         } else {
-            alert("لم يتم إضافة أي سؤال، تأكد من صحة الصياغة والخصائص المدخلة.");
+            const optRows = row.querySelectorAll('.batch-opt-row');
+            let opts = [];
+            let correctAns = "";
+
+            optRows.forEach(optRow => {
+                const optText = optRow.querySelector('.batch-opt-input').value.trim();
+                const isRadioChecked = optRow.querySelector('.batch-opt-radio').checked;
+                if (optText) {
+                    opts.push(optText);
+                    if (isRadioChecked) correctAns = optText;
+                }
+            });
+
+            if (opts.length < 2 || !correctAns) return;
+
+            qObj.opts = opts;
+            qObj.ans = correctAns;
+            qObj.modelAnswers = [correctAns];
         }
-    } catch(e) {
-        alert("خطأ في تنسيق الكود: " + e.message);
+
+        questionBank.push(qObj);
+        savedCount++;
+    });
+
+    if (savedCount === 0) {
+        alert("لم يتم الحفظ لعدم اكتمال بيانات الحقول أو الخيارات.");
+        return;
     }
-}
 
-function exportTopicQuestionsJson() { 
-    const fTopic = document.getElementById('filter-q-topic').value; 
-    if (!fTopic) return; 
-    let tq = questionBank.filter(q => q.topic === fTopic); 
-    let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(tq, null, 2)); 
-    let a = document.createElement('a'); 
-    a.href = dataStr; 
-    a.download = `${fTopic}_questions.json`; 
-    a.click(); 
-}
+    saveState(false);
+    
+    // حفظ التغييرات في السحابة إن وجدت دالة الحفظ السحابي
+    if (typeof saveQuestionsState === 'function') {
+        saveQuestionsState();
+    }
 
-function importQuestionsJsonFile(event) { 
-    let file = event.target.files[0]; 
-    if (!file) return; 
-    let reader = new FileReader(); 
-    reader.onload = function(e) { 
-        try { 
-            let imp = JSON.parse(e.target.result); 
-            if (Array.isArray(imp)) { 
-                const fStage = document.getElementById('filter-q-stage').value; 
-                const fGrade = document.getElementById('filter-q-grade').value; 
-                const fBranch = document.getElementById('filter-q-branch').value; 
-                const fTopic = document.getElementById('filter-q-topic').value; 
-                imp.forEach(q => { 
-                    if (fStage) q.stage = fStage; 
-                    if (fGrade) q.grade = fGrade; 
-                    if (fBranch) q.branch = fBranch; 
-                    if (fTopic) q.topic = fTopic; 
-                    q.active = true; 
-                    q.tashkeel = q.tashkeel !== false; 
-                    questionBank.push(q); 
-                }); 
-                saveState(); 
-                renderAdminQuestionsList(); 
-                alert("تم الاستيراد بنجاح"); 
-            } 
-        } catch(err) { 
-            alert("خطأ"); 
-        } 
-        event.target.value = ''; 
-    }; 
-    reader.readAsText(file); 
+    renderAdminQuestionsList();
+    alert(`تم حفظ وتحديث (${savedCount}) سؤالاً بنجاح في البنك!`);
 }
-
         // --- PARAGRAPHS (WITH MOVE/ORDER BUTTONS) ---
         function populateParaAdminFilters() {
             const stageSel = document.getElementById('filter-para-stage'); if (!stageSel) return;
