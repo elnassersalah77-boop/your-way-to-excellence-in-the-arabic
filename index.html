@@ -3522,7 +3522,10 @@ function planItemWrite(name, item, force) {
         split.payload = window._answerVault[vaultKey(name, docId)];
     }
     const cleaned = deepCleanForFirestore(split.pub);
-    const hash = shortFingerprint(JSON.stringify(cleaned));
+    // بصمة قانونية بترتيب مفاتيح ثابت: بصمة JSON.stringify الخام كانت
+    // تتغير باختلاف ترتيب مفاتيح الكائن بين الذاكرة ومستند Firestore
+    // المسترجع، فيبدو كل عنصر «متغيراً» ويُعاد كتابة البنك كله كل حفظ.
+    const hash = shortFingerprint(canonicalStringify(cleaned));
     const present = (window._cloudItemPresent[name] || {})[docId] === true;
     const storedHash = (window._cloudItemHash[name] || {})[docId];
     const pubChanged = !!force || !present || storedHash !== hash;
@@ -3658,7 +3661,7 @@ async function itemDocsLoadCollection(name) {
         const item = deepRestoreFromFirestore(data.item);
         item._docId = d.id;
         window._cloudItemPresent[name][d.id] = true;
-        window._cloudItemHash[name][d.id] = shortFingerprint(JSON.stringify(deepCleanForFirestore(item)));
+        window._cloudItemHash[name][d.id] = shortFingerprint(canonicalStringify(deepCleanForFirestore(item)));
         window._cloudItemUpdatedAt[name][d.id] = parseFloat(data.updatedAt) || 0;
         items.push(item);
     });
@@ -3832,6 +3835,7 @@ async function deleteLegacyChunkDocs() {
         await cloudDeleteDocs(ids);
         window._cloudMeta[name] = null;
         delete window._cloudCollectionHash[name];
+        delete window._cloudLegacyPartFp[name];
     }
     finishPlatformProgress('حُذفت الصيغة القديمة');
     showPlatformToast('حُذفت مستندات الصيغة المجزأة القديمة لكل الأقسام، والمنصة تقرأ الآن من مستندات العناصر المستقلة. أعد فتح المنصة للتحقق من ظهور كل البيانات.');
@@ -3853,43 +3857,112 @@ function countChangedItemPlans(name, items) {
     (items || []).forEach(item => { try { if (planItemWrite(name, item, false).needsWrite) n++; } catch (e) {} });
     return n;
 }
+// ---------- التمثيل القانوني للحفظ: أساس بصمات واحد للتحميل والحفظ ----------
+// كان أساس بصمة القسم عند التحميل يُحسب من العناصر كما استُرجعت (بإجاباتها
+// ودون حقول داخلية)، وعند الحفظ من عناصر الذاكرة (بعد فصل الإجابات إلى
+// الخزنة وإضافة hasAnswers و_docId واختلاف ترتيب المفاتيح)، فلا تتطابق
+// البصمة أبداً ويُعاد كتابة القسم كله في كل حفظ وكل تنقّل. التمثيل
+// القانوني يوحد الأساس: إجابات مكتملة من الخزنة عند غيابها، وبلا
+// hasAnswers ولا _docId (هوية العنصر في مستنده المستقل لا في الصيغة
+// المجزأة)، وببصمة قانونية مرتبة المفاتيح لا تتأثر بترتيب الحقول.
+window._cloudLegacyPartFp = window._cloudLegacyPartFp || {};
+function fillMissingAnswers(name, item, payload) {
+    if (!item || !payload) return;
+    const fill = (holder, p) => {
+        if (!holder || !p) return;
+        ['ans', 'modelAnswers', 'exp'].forEach(k => { if (holder[k] === undefined && p[k] !== undefined) holder[k] = p[k]; });
+    };
+    if (name === 'questions') fill(item, payload);
+    else if (name === 'passages') (item.questions || []).forEach((sub, i) => fill(sub, (payload.subs || [])[i]));
+    else if (name === 'monthlyExams') (item.sections || []).forEach((sec, si) => (sec.questions || []).forEach((q, qi) => fill(q, ((payload.secs || [])[si] || [])[qi])));
+}
+function canonicalSaveItem(name, item) {
+    let it = item;
+    if (name === 'students' && it && typeof it === 'object') it = studentCloudCopy(it);
+    if (ANSWER_SECTIONS[name] && it && typeof it === 'object') {
+        it = cloneJson(it);
+        const docId = ensureItemDocId(name, it);
+        const payload = window._answerVault[vaultKey(name, docId)];
+        if (payload) fillMissingAnswers(name, it, payload);
+        delete it.hasAnswers;
+    }
+    const cleaned = deepCleanForFirestore(it);
+    if (cleaned && typeof cleaned === 'object' && !Array.isArray(cleaned)) delete cleaned._docId;
+    return cleaned;
+}
+function legacyPartFps(parts) {
+    return (parts || []).map(part => shortFingerprint(canonicalStringify(part)));
+}
 async function cloudSaveCollectionNow(name, items, onProgress) {
     // حسابات الطلاب تُكتب سحابياً بتجزئة مملحة فقط (الصيغتان القديمة والعناصر معاً)
     const sourceItems = name === 'students' ? (items || []).map(studentCloudCopy) : items;
-    const cleaned = (sourceItems || []).map(item => deepCleanForFirestore(item));
-    const wholeJson = JSON.stringify(cleaned);
-    const wholeFp = await shortFingerprintAsync(wholeJson);
+    const cleaned = (sourceItems || []).map(item => canonicalSaveItem(name, item));
+    const wholeFp = await shortFingerprintAsync(canonicalStringify(cleaned));
     if (window._cloudCollectionHash[name] === wholeFp) {
-        // حتى مع ثبات الصيغة القديمة، تُستكمل كتابة مستندات العناصر المتغيّرة فقط
-        try { await itemDocsWriteCollection(name, sourceItems, false, onProgress); } catch (e) { console.warn('item dual-write (unchanged)', name, e); }
+        // لا تغيير في القسم: صفر كتابات سحابية — إلا عمليات عناصر معلّقة
+        // صريحة في قائمة الانتظار (كتابة فشلت مؤقتاً قبلاً) تُستكمل وحدها.
+        // كان هذا المسار يعيد تخطيط كل عنصر ومقارنة بصمته في كل حفظ وكل
+        // تنقّل، وهو عمل محلي ثقيل على بنك كبير بلا أي داعٍ ما دام محتوى
+        // القسم كله مطابقاً لما في السحابة ببصمته القانونية.
+        const hasQueuedWrites = (typeof _itemOpsQueue !== 'undefined' ? _itemOpsQueue : []).some(o => o && o.section === name && o.kind === 'write');
+        if (hasQueuedWrites) {
+            try { await itemDocsWriteCollection(name, sourceItems, false, onProgress); } catch (e) { console.warn('item dual-write (unchanged)', name, e); }
+        }
         return { cloud: true, skipped: true, parts: (window._cloudMeta[name] || {}).totalParts || 0 };
     }
     if (!cloudAvailable()) return { cloud: false, skipped: false, parts: 0 };
     const parts = chunkItemsByBytes(cleaned);
-    const generation = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     const oldMeta = window._cloudMeta[name] || null;
-    // تقدم صادق: الوحدات هي أجزاء الصيغة القديمة + العناصر المتغيرة فقط،
-    // وتُكتب الأجزاء بتوازٍ محدود بدل التسلسل جزءاً وراء جزء.
+    // تفاضلي فعلاً في الصيغة المجزأة أيضاً: يبقى جيل القسم كما هو فتبقى
+    // معرفات أجزائه ثابتة، ولا يُكتب إلا الجزء الذي تغيّرت بصمته فعلاً
+    // (تعديل سؤال واحد = جزء واحد غالباً لا البنك كله)، وبيانات الاعتماد
+    // تُكتب مرة أخيرة صغيرة فقط عند تغيّر شيء. أول حفظ لقسم بلا صيغة
+    // قديمة يكتب كل الأجزاء مرة واحدة بجيل جديد كما كان.
+    const generation = oldMeta && oldMeta.generation
+        ? oldMeta.generation
+        : Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const newPartFps = legacyPartFps(parts);
+    const oldPartFps = oldMeta ? (window._cloudLegacyPartFp[name] || null) : null;
+    const changedIdx = [];
+    parts.forEach((part, i) => { if (!oldPartFps || oldPartFps[i] !== newPartFps[i]) changedIdx.push(i); });
+    // تقدم صادق: الوحدات هي الأجزاء المتغيرة فقط + العناصر المتغيرة فقط.
     let itemTotal = 0;
     try { itemTotal = countChangedItemPlans(name, sourceItems); } catch (e) {}
     let legacyDone = 0;
-    const totalUnits = parts.length + itemTotal;
+    const totalUnits = changedIdx.length + itemTotal;
     const report = itemDone => { if (onProgress) onProgress(legacyDone + (itemDone || 0), totalUnits); };
-    const partTasks = parts.map((part, i) => async () => {
-        const docId = name + '_g' + generation + '_part_' + i;
-        await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, 'platformData', docId), part);
-        legacyDone++;
-        report(0);
-    });
-    const partResults = await runPool(partTasks, 4);
-    const partFailure = partResults.find(r => r && r.error);
-    if (partFailure) throw partFailure.error; // لا اعتماد لجيل ناقص أبداً
-    // الاعتماد أخيراً: لا يتغير ما يقرأه الزوار إلا بعد اكتمال كل الأجزاء
-    const meta = { totalParts: parts.length, totalCount: cleaned.length, format: PLATFORM_FORMAT_VERSION, generation, updatedAt: Date.now() };
-    await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, 'platformData', name + '_meta'), meta);
-    window._cloudMeta[name] = meta;
+    if (changedIdx.length) {
+        const partTasks = changedIdx.map(i => async () => {
+            const docId = name + '_g' + generation + '_part_' + i;
+            await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, 'platformData', docId), parts[i]);
+            legacyDone++;
+            report(0);
+        });
+        const partResults = await runPool(partTasks, 4);
+        const partFailure = partResults.find(r => r && r.error);
+        if (partFailure) throw partFailure.error; // لا اعتماد لصيغة ناقصة أبداً
+    }
+    const metaChanged = !oldMeta || oldMeta.generation !== generation ||
+        oldMeta.totalParts !== parts.length || oldMeta.totalCount !== cleaned.length || changedIdx.length > 0;
+    if (metaChanged) {
+        // الاعتماد أخيراً: لا يتغير ما يقرأه الزوار إلا بعد اكتمال الأجزاء المتغيرة
+        const meta = { totalParts: parts.length, totalCount: cleaned.length, format: PLATFORM_FORMAT_VERSION, generation, updatedAt: Date.now() };
+        await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, 'platformData', name + '_meta'), meta);
+        window._cloudMeta[name] = meta;
+    }
+    window._cloudLegacyPartFp[name] = newPartFps;
     window._cloudCollectionHash[name] = wholeFp;
-    if (oldMeta) await cloudDeleteDocs(partDocIds(name, oldMeta));
+    if (oldMeta && oldMeta.generation && oldMeta.generation !== generation) {
+        await cloudDeleteDocs(partDocIds(name, oldMeta));
+    } else if (oldMeta && !oldMeta.generation && oldMeta.totalParts) {
+        // صيغة قديمة جداً بمعرفات أجزاء بلا جيل: تُنظَّف بعد اعتماد الجيل الجديد
+        await cloudDeleteDocs(partDocIds(name, oldMeta));
+    } else if (oldMeta && oldMeta.generation === generation && (oldMeta.totalParts || 0) > parts.length) {
+        // القسم انكمش: تُحذف الأجزاء الزائدة عن العدد الجديد من الجيل نفسه
+        const surplus = [];
+        for (let i = parts.length; i < (oldMeta.totalParts || 0); i++) surplus.push(name + '_g' + generation + '_part_' + i);
+        await cloudDeleteDocs(surplus);
+    }
     // كتابة مزدوجة (المرحلة الثانية): مستند مستقل لكل عنصر متغيّر بعد نجاح
     // الصيغة القديمة؛ فشلها لا يُفشل الحفظ، وتُعاد محاولتها من قائمة الانتظار.
     try { await itemDocsWriteCollection(name, sourceItems, false, d => report(d)); } catch (e) { console.warn('item dual-write', name, e); }
@@ -3973,7 +4046,12 @@ async function cloudLoadLegacyCollection(name) {
         }
     });
     window._cloudMeta[name] = meta;
-    window._cloudCollectionHash[name] = await shortFingerprintAsync(JSON.stringify(items.map(item => deepCleanForFirestore(item))));
+    // أساس البصمة هو التمثيل القانوني نفسه المستخدم عند الحفظ، وبصمات
+    // الأجزاء تُبنى من الأجزاء المعاد تجميعها من العناصر نفسها، فيعرف
+    // الحفظ التالي أي جزء تغيّر فعلاً ولا يعيد كتابة القسم كله.
+    const canonLoaded = items.map(item => canonicalSaveItem(name, item));
+    window._cloudCollectionHash[name] = await shortFingerprintAsync(canonicalStringify(canonLoaded));
+    try { window._cloudLegacyPartFp[name] = legacyPartFps(chunkItemsByBytes(canonLoaded)); } catch (e) { console.warn('legacy part fps', name, e); }
     return items;
 }
 // قراءة مزدوجة (المرحلة الثانية): مستندات العناصر المستقلة أولاً،
@@ -4016,13 +4094,20 @@ async function cloudLoadCollection(name) {
         return legacyList;
     }
     const merged = mergeRes.merged;
-    window._cloudCollectionHash[name] = await shortFingerprintAsync(JSON.stringify(merged.map(item => deepCleanForFirestore(item))));
+    // بصمة القسم بعد الدمج: إن وُجدت الصيغة القديمة فأساسها المحسوب عند
+    // قراءتها (بالتمثيل القانوني) هو الصحيح ويبقى؛ كان يُستبدل هنا بأساس
+    // من العناصر المدموجة بعد فصل إجاباتها إلى الخزنة، فلا يطابق أساس
+    // الحفظ أبداً ويُعاد كتابة القسم كله في كل حفظ لاحق. عند غياب الصيغة
+    // القديمة وحدها (مستندات عناصر فقط) يُبنى الأساس من المدموج قانونياً.
+    if (!legacyList) {
+        try { window._cloudCollectionHash[name] = await shortFingerprintAsync(canonicalStringify(merged.map(item => canonicalSaveItem(name, item)))); } catch (e) { console.warn('merged hash', name, e); }
+    }
     return merged;
 }
 async function cloudSaveSettingsNow(settingsObj) {
     const cleaned = deepCleanForFirestore(sanitizedSettingsObject(settingsObj || {}));
     const json = JSON.stringify(cleaned);
-    const settingsFp = await shortFingerprintAsync(json);
+    const settingsFp = await shortFingerprintAsync(canonicalStringify(cleaned));
     if (window._cloudCollectionHash['settings'] === settingsFp) return { cloud: true, skipped: true };
     if (!cloudAvailable()) return { cloud: false, skipped: false };
     const oldSettingsMeta = window._cloudMeta['settings'] || null;
@@ -4055,7 +4140,7 @@ async function cloudLoadSettings() {
     if (!data.jsonSliced) {
         window._cloudMeta['settings'] = null;
         const restored = deepRestoreFromFirestore(data);
-        window._cloudCollectionHash['settings'] = await shortFingerprintAsync(JSON.stringify(deepCleanForFirestore(restored)));
+        window._cloudCollectionHash['settings'] = await shortFingerprintAsync(canonicalStringify(deepCleanForFirestore(restored)));
         return restored;
     }
     const ids = [];
@@ -4080,7 +4165,7 @@ async function cloudLoadSettings() {
             result = deepRestoreFromFirestore(d.chunk[0]);
         }
     });
-    if (result) window._cloudCollectionHash['settings'] = await shortFingerprintAsync(JSON.stringify(deepCleanForFirestore(result)));
+    if (result) window._cloudCollectionHash['settings'] = await shortFingerprintAsync(canonicalStringify(deepCleanForFirestore(result)));
     return result;
 }
 function cloudErrorMessage(e, sectionLabel) {
@@ -12330,27 +12415,36 @@ function printReportTextPDF(reportHtml, filename, onDone) {
     document.body.appendChild(hint);
 
     let cleaned = false;
-    const cleanup = () => {
+    let safetyTimer = null;
+    // الإغلاق مضمون من ثلاثة مصادر: حدث afterprint، وزر الإغلاق، ومؤقّت
+    // أمان أخير — ففي عارضات لا يصل فيها afterprint أبداً (نوافذ مدمجة
+    // تمنع الطباعة) كانت الشارة تبقى وأزرار التصدير معلّقة على
+    // «جاري التجهيز...» بلا نهاية. notify=false عند الانتقال للمسار
+    // الاحتياطي حتى لا تُستعاد أزرار التصدير قبل اكتمال إنشاء الملف.
+    const cleanup = notify => {
         if (cleaned) return;
         cleaned = true;
-        window.removeEventListener('afterprint', cleanup);
+        if (safetyTimer) clearTimeout(safetyTimer);
+        window.removeEventListener('afterprint', onAfterPrint);
         document.documentElement.classList.remove('printing-report');
         document.title = oldTitle;
         root.innerHTML = '';
         if (hint.parentNode) hint.parentNode.removeChild(hint);
-        finish();
+        if (notify !== false) finish();
     };
-    window.addEventListener('afterprint', cleanup);
-    hint.querySelector('[data-act="close"]').addEventListener('click', cleanup);
+    const onAfterPrint = () => cleanup(true);
+    window.addEventListener('afterprint', onAfterPrint);
+    safetyTimer = setTimeout(() => cleanup(true), 120000);
+    hint.querySelector('[data-act="close"]').addEventListener('click', () => cleanup(true));
     hint.querySelector('[data-act="img"]').addEventListener('click', () => {
-        cleanup();
-        exportReportImagePDF(reportHtml, filename, 'جاري تجهيز ملف PDF...', null);
+        cleanup(false);
+        exportReportImagePDF(reportHtml, filename, 'جاري تجهيز ملف PDF...', finish);
     });
     setTimeout(() => {
         try { window.print(); }
         catch (e) {
-            cleanup();
-            exportReportImagePDF(reportHtml, filename, 'جاري تجهيز ملف PDF...', null);
+            cleanup(false);
+            exportReportImagePDF(reportHtml, filename, 'جاري تجهيز ملف PDF...', finish);
         }
     }, 80);
 }
@@ -12359,11 +12453,15 @@ function printReportTextPDF(reportHtml, filename, onDone) {
 // الإدارة، تفاصيل الورقة، الشهادة): المسار الأساسي هو PDF النصي عبر
 // الطباعة، والمصوّر يبقى احتياطياً كاملاً عند تعذّر الطباعة.
 function exportReportHtmlToPDF(reportHtml, filename, overlayText, onDone) {
+    // اكتمال التصدير يُبلَّغ مرة واحدة فقط مهما تعددت مسارات الإغلاق،
+    // فتُستعاد أزرار التصدير دائماً ولا تبقى معلّقة على «جاري التجهيز...».
+    let doneCalled = false;
+    const finishOnce = () => { if (doneCalled) return; doneCalled = true; if (typeof onDone === 'function') onDone(); };
     try {
-        printReportTextPDF(reportHtml, filename, onDone);
+        printReportTextPDF(reportHtml, filename, finishOnce);
     } catch (e) {
         console.warn('text pdf print', e);
-        exportReportImagePDF(reportHtml, filename, overlayText, onDone);
+        exportReportImagePDF(reportHtml, filename, overlayText, finishOnce);
     }
 }
 
@@ -12372,104 +12470,126 @@ function exportReportHtmlToPDF(reportHtml, filename, overlayText, onDone) {
 // 10مم، ودون فرض windowWidth حتى لا يُقصّ المحتوى على الهواتف).
 // مكتبة html2pdf (وبداخلها html2canvas) تُحمّل كسولاً عند أول استخدام
 // فعلي لهذا المسار فقط، مع مؤشر التحميل الهادئ أثناء جلبها.
+// التنفيذ الموحّد الوحيد للتصدير المصوّر الاحتياطي (كل المواضع: نتيجة
+// الطالب، سجل الإدارة، تفاصيل الورقة، الشهادة). كان المسار من سجل
+// النتائج/ورقة الإجابة يعلق صامتاً أكثر من ١٧٠ ثانية: نافذة التجهيز لا
+// تظهر إلا بعد تحميل المكتبة، فلا زر إلغاء أثناء التحميل، واكتمال
+// التصدير لا يصل إلى أزرار «جاري التجهيز...» فيبقى الزر معلّقاً.
+// الآن: نافذة بزر إلغاء ظاهر من أول لحظة (تشمل تحميل المكتبة)، ومهلة
+// إجمالية واحدة ٦٠ ثانية من بدء الاستدعاء، وإلغاء بزر أو بمفتاح Escape،
+// وإغلاق مضمون مرة واحدة عند النجاح أو الخطأ أو الإلغاء أو المهلة،
+// واكتمال يُبلَّغ دائماً إلى المستدعي فتُستعاد أزراره.
+let _imagePdfActiveSession = null;
 function exportReportImagePDF(reportHtml, filename, overlayText, onDone) {
+    if (_imagePdfActiveSession) { try { _imagePdfActiveSession.cancel(true); } catch (e) {} }
     let finished = false;
     const finish = () => { if (finished) return; finished = true; if (typeof onDone === 'function') onDone(); };
-    if (typeof html2pdf !== 'undefined') { startImagePdf(); return; }
-    setPlatformProgress('جارٍ تحميل مكتبة إنشاء PDF…', 45, 60000);
-    // مهلة قصوى لتحميل المكتبة: لا انتظار مفتوحاً بعد الآن
-    const libTimeout = new Promise((_, reject) => setTimeout(() => reject(new Error('lib-timeout')), 25000));
-    Promise.race([ensureHtml2PdfLib(), libTimeout])
-        .then(() => { finishPlatformProgress('حُمّلت مكتبة إنشاء PDF'); startImagePdf(); })
-        .catch(() => {
-            finishPlatformProgress('تعذر تحميل مكتبة PDF');
-            showPlatformToast('تعذر تحميل مكتبة إنشاء PDF، تحقق من الاتصال ثم حاول مرة أخرى.', 'error');
-            finish();
-        });
-    function startImagePdf() {
 
-
-    const wrapper = document.createElement('div');
-    wrapper.style.position = 'absolute';
-    wrapper.style.top = '0';
-    wrapper.style.left = '0';
-    wrapper.style.width = '100%';
-    wrapper.style.backgroundColor = '#f1f5f9';
-    wrapper.style.zIndex = '99998';
-    wrapper.dir = 'rtl';
-
-    const printableArea = document.createElement('div');
-    printableArea.className = 'pdf-report-area';
-    printableArea.dir = 'rtl';
-    printableArea.style.width = '100%';
-    printableArea.style.maxWidth = '100%';
-    printableArea.style.boxSizing = 'border-box';
-    printableArea.style.margin = '0';
-    printableArea.style.padding = '8px';
-    printableArea.style.backgroundColor = '#ffffff';
-    printableArea.style.color = '#0f172a';
-    printableArea.style.fontFamily = "'IBM Plex Sans Arabic', sans-serif";
-    printableArea.innerHTML = reportHtml;
-
-    wrapper.appendChild(printableArea);
-    document.body.appendChild(wrapper);
-
-    const loadingOverlay = document.createElement('div');
-    loadingOverlay.style.position = 'fixed';
-    loadingOverlay.style.inset = '0';
-    loadingOverlay.style.backgroundColor = 'rgba(15, 23, 42, 0.95)';
-    loadingOverlay.style.display = 'flex';
-    loadingOverlay.style.alignItems = 'center';
-    loadingOverlay.style.justifyContent = 'center';
-    loadingOverlay.style.color = '#fff';
-    loadingOverlay.style.fontSize = '20px';
-    loadingOverlay.style.fontWeight = 'bold';
-    loadingOverlay.style.zIndex = '99999';
-    loadingOverlay.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:20px;">' +
-        '<div><i class="fa-solid fa-spinner fa-spin ml-3 text-3xl text-amber-400"></i> ' + overlayText + '</div>' +
+    const overlay = document.createElement('div');
+    overlay.setAttribute('data-image-pdf-overlay', '1');
+    overlay.setAttribute('dir', 'rtl');
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.95);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:bold;z-index:100003;font-family:\'IBM Plex Sans Arabic\',sans-serif;';
+    overlay.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:20px;">' +
+        '<div><i class="fa-solid fa-spinner fa-spin ml-3 text-3xl text-amber-400"></i> <span data-pdf-status></span></div>' +
         '<button type="button" data-pdf-cancel style="background:#e2e8f0;color:#0f172a;border:0;border-radius:12px;padding:10px 26px;min-height:44px;font-weight:900;font-size:14px;cursor:pointer;">إلغاء وإغلاق</button></div>';
-    document.body.appendChild(loadingOverlay);
+    document.body.appendChild(overlay);
+    const statusEl = overlay.querySelector('[data-pdf-status]');
+    const setStatus = t => { if (statusEl) statusEl.textContent = t; };
+    setStatus(overlayText || 'جاري تجهيز ملف PDF...');
 
-    // إغلاق مضمون مرة واحدة فقط: عند النجاح أو الخطأ أو الإلغاء أو تجاوز
-    // المهلة، فلا تبقى النافذة معلّقة أبداً كما كان يحدث بعد ٦٠ ثانية.
+    let wrapper = null;
     let settled = false;
     let watchdog = null;
     const cleanup = () => {
         if (settled) return;
         settled = true;
         if (watchdog) clearTimeout(watchdog);
-        if (wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
-        if (loadingOverlay.parentNode) loadingOverlay.parentNode.removeChild(loadingOverlay);
+        document.removeEventListener('keydown', onEscKey, true);
+        if (wrapper && wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
+        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        if (_imagePdfActiveSession && _imagePdfActiveSession.overlay === overlay) _imagePdfActiveSession = null;
         finish();
     };
-    const cancelBtn = loadingOverlay.querySelector('[data-pdf-cancel]');
-    if (cancelBtn) cancelBtn.addEventListener('click', () => {
-        showPlatformToast('أُلغي إنشاء ملف PDF الاحتياطي.', 'warn');
+    const cancel = silent => {
+        if (!silent) showPlatformToast('أُلغي إنشاء ملف PDF الاحتياطي.', 'warn');
         cleanup();
-    });
+    };
+    const onEscKey = e => { if (e && e.key === 'Escape') cancel(false); };
+    document.addEventListener('keydown', onEscKey, true);
+    const cancelBtn = overlay.querySelector('[data-pdf-cancel]');
+    if (cancelBtn) cancelBtn.addEventListener('click', () => cancel(false));
+    _imagePdfActiveSession = { overlay, cancel };
+    // مهلة إجمالية واحدة من بدء الاستدعاء تشمل تحميل المكتبة والتصوير معاً
     watchdog = setTimeout(() => {
-        showPlatformToast('تجاوز إنشاء ملف PDF الاحتياطي المهلة (٤٥ ثانية) فأُلغي تلقائياً. جرّب التصدير النصي الأساسي.', 'error');
+        showPlatformToast('تجاوز إنشاء ملف PDF الاحتياطي المهلة (٦٠ ثانية) فأُلغي تلقائياً. جرّب التصدير النصي الأساسي.', 'error');
         cleanup();
-    }, 45000);
+    }, 60000);
 
-    // تأخير بسيط لضمان رسم العناصر وتوليد أنماطها بالكامل قبل التصوير
-    setTimeout(() => {
+    const startImagePdf = () => {
         if (settled) return;
-        const opt = {
-            margin:       [10, 10, 10, 10],
-            filename:     filename,
-            image:        { type: 'jpeg', quality: 0.98 },
-            html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
-            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
-            pagebreak:    { mode: ['css', 'legacy'], avoid: '.break-inside-avoid' }
-        };
-        html2pdf().set(opt).from(printableArea).save().then(cleanup).catch(err => {
-            console.error(err);
-            showPlatformToast('حدث خطأ أثناء إنشاء ملف PDF، حاول مرة أخرى.', 'error');
+        setStatus(overlayText || 'جاري تجهيز ملف PDF...');
+        wrapper = document.createElement('div');
+        wrapper.style.position = 'absolute';
+        wrapper.style.top = '0';
+        wrapper.style.left = '0';
+        wrapper.style.width = '100%';
+        wrapper.style.backgroundColor = '#f1f5f9';
+        wrapper.style.zIndex = '99998';
+        wrapper.dir = 'rtl';
+
+        const printableArea = document.createElement('div');
+        printableArea.className = 'pdf-report-area';
+        printableArea.dir = 'rtl';
+        printableArea.style.width = '100%';
+        printableArea.style.maxWidth = '100%';
+        printableArea.style.boxSizing = 'border-box';
+        printableArea.style.margin = '0';
+        printableArea.style.padding = '8px';
+        printableArea.style.backgroundColor = '#ffffff';
+        printableArea.style.color = '#0f172a';
+        printableArea.style.fontFamily = "'IBM Plex Sans Arabic', sans-serif";
+        printableArea.innerHTML = reportHtml;
+
+        wrapper.appendChild(printableArea);
+        document.body.appendChild(wrapper);
+
+        // تأخير بسيط لضمان رسم العناصر وتوليد أنماطها بالكامل قبل التصوير
+        setTimeout(() => {
+            if (settled) return;
+            const opt = {
+                margin:       [10, 10, 10, 10],
+                filename:     filename,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
+                pagebreak:    { mode: ['css', 'legacy'], avoid: '.break-inside-avoid' }
+            };
+            try {
+                const saving = html2pdf().set(opt).from(printableArea).save();
+                Promise.resolve(saving).then(cleanup).catch(err => {
+                    console.error(err);
+                    showPlatformToast('حدث خطأ أثناء إنشاء ملف PDF، حاول مرة أخرى.', 'error');
+                    cleanup();
+                });
+            } catch (err) {
+                console.error(err);
+                showPlatformToast('حدث خطأ أثناء إنشاء ملف PDF، حاول مرة أخرى.', 'error');
+                cleanup();
+            }
+        }, 400);
+    };
+
+    if (typeof html2pdf !== 'undefined') { startImagePdf(); return; }
+    setStatus('جارٍ تحميل مكتبة إنشاء PDF…');
+    // مهلة قصوى لتحميل المكتبة وحدها، والمهلة الإجمالية أعلاه فوقها أيضاً
+    const libTimeout = new Promise((_, reject) => setTimeout(() => reject(new Error('lib-timeout')), 25000));
+    Promise.race([ensureHtml2PdfLib(), libTimeout])
+        .then(() => { if (!settled) startImagePdf(); })
+        .catch(() => {
+            if (settled) return;
+            showPlatformToast('تعذر تحميل مكتبة إنشاء PDF، تحقق من الاتصال ثم حاول مرة أخرى.', 'error');
             cleanup();
         });
-    }, 400);
-    }
 }
 
 // تصدير PDF من سجل نتائج المعلم في الإدارة: نفس تقرير سجل الطالب في بوابته
@@ -15663,6 +15783,56 @@ async function phase4RunSelfChecks() {
         const html = '<div class="pdf-report-area"><p>' + safe + ' ' + longText + '</p></div>';
         if (html.length < 2000) throw new Error('فشل تجهيز تقرير طويل للفحص');
         return 'دالتا التصدير موجودتان، وتهريب HTML يعمل، وتقرير طويل (' + html.length + ' حرفاً) يُجهَّز داخل منطقة PDF بعرض الصفحة الكامل';
+    });
+    run('حفظ تفاضلي فعلي: بصمة مستقرة وأجزاء متغيرة فقط', () => {
+        if (typeof canonicalSaveItem !== 'function' || typeof legacyPartFps !== 'function') throw new Error('دوال الحفظ التفاضلي غير موجودة');
+        const items = [];
+        for (let i = 0; i < 60; i++) items.push({ id: 'df_' + i, stage: 'ثانوية', grade: 'الصف الأول الثانوي', branch: 'النحو', topic: 'فحص تفاضلي', q: 'س'.repeat(20000) + i, opts: ['أ', 'ب'], ans: 'أ', exp: 'تعليل' });
+        const cleaned1 = items.map(it => canonicalSaveItem('questions', it));
+        // نسخة «مسترجعة من السحابة»: ترتيب مفاتيح معكوس وحقول داخلية زائدة
+        const restored = cleaned1.map(c => { const o = {}; Object.keys(c).reverse().forEach(k => { o[k] = c[k]; }); o._docId = 'df_x'; o.hasAnswers = true; return o; });
+        const cleaned2 = restored.map(it => canonicalSaveItem('questions', it));
+        if (canonicalStringify(cleaned1) !== canonicalStringify(cleaned2)) throw new Error('التمثيل القانوني يتغير بترتيب المفاتيح أو الحقول الداخلية، فسيُعاد كتابة القسم كله كل مرة');
+        // بصمة مستند العنصر لا تتأثر بترتيب مفاتيحه
+        const planA = planItemWrite('questions', Object.assign({}, items[0]));
+        const shuffled = {}; Object.keys(items[0]).reverse().forEach(k => { shuffled[k] = items[0][k]; });
+        const planB = planItemWrite('questions', shuffled);
+        if (planA.hash !== planB.hash) throw new Error('بصمة مستند العنصر تتأثر بترتيب المفاتيح');
+        // تعديل عنصر واحد بالطول نفسه: جزء واحد فقط من أجزاء الصيغة القديمة يتغير
+        const parts1 = chunkItemsByBytes(cleaned1);
+        if (parts1.length < 2) throw new Error('بيانات الفحص لم تتجزأ لأكثر من جزء (' + parts1.length + ')');
+        const fps1 = legacyPartFps(parts1);
+        const changed = cleaned1.slice();
+        changed[0] = Object.assign({}, changed[0], { q: 'ع'.repeat(20000) + '0' });
+        const fps2 = legacyPartFps(chunkItemsByBytes(changed));
+        if (fps2.length !== fps1.length) throw new Error('تغير عدد الأجزاء بتعديل عنصر واحد');
+        const diffCount = fps2.filter((f, i) => f !== fps1[i]).length;
+        if (diffCount !== 1) throw new Error('تعديل عنصر واحد غيّر ' + diffCount + ' أجزاء بدل جزء واحد');
+        const sameCount = legacyPartFps(chunkItemsByBytes(cleaned1)).filter((f, i) => f !== fps1[i]).length;
+        if (sameCount !== 0) throw new Error('حفظ بلا تغيير سيعيد كتابة ' + sameCount + ' أجزاء');
+        return 'التمثيل القانوني مستقر أمام ترتيب المفاتيح والحقول الداخلية، وبصمة العنصر كذلك، وحفظ بلا تغيير = صفر أجزاء، وتعديل عنصر واحد = جزء واحد من ' + parts1.length;
+    });
+    run('PDF الاحتياطي الموحّد: إلغاء وإغلاق يعملان', () => {
+        if (typeof exportReportImagePDF !== 'function') throw new Error('دالة PDF الاحتياطي غير موجودة');
+        const hadLib = typeof window.html2pdf !== 'undefined';
+        const prevLib = window.html2pdf;
+        window.html2pdf = function () { return { set() { return { from() { return { save() { return new Promise(() => {}); } }; } }; } }; };
+        let doneCalls = 0;
+        try {
+            exportReportImagePDF('<p>تقرير فحص الاحتياطي</p>', 'فحص.pdf', 'جاري تجهيز ملف PDF...', () => { doneCalls++; });
+            const overlay = document.querySelector('[data-image-pdf-overlay]');
+            if (!overlay) throw new Error('نافذة PDF الاحتياطي لم تظهر من أول لحظة');
+            const btn = overlay.querySelector('[data-pdf-cancel]');
+            if (!btn) throw new Error('زر الإلغاء غير ظاهر في نافذة PDF الاحتياطي');
+            btn.click();
+            if (document.querySelector('[data-image-pdf-overlay]')) throw new Error('النافذة لم تُغلق بعد الإلغاء');
+            if (doneCalls !== 1) throw new Error('اكتمال التصدير لم يُبلَّغ للمستدعي بعد الإلغاء (' + doneCalls + ')');
+        } finally {
+            if (hadLib) window.html2pdf = prevLib; else delete window.html2pdf;
+            const stray = document.querySelector('[data-image-pdf-overlay]');
+            if (stray && stray.parentNode) stray.parentNode.removeChild(stray);
+        }
+        return 'النافذة ظهرت بزر إلغاء من أول لحظة، والإلغاء أغلقها وبلّغ المستدعي مرة واحدة فتُستعاد أزرار التصدير';
     });
     setPlatformProgress('جارٍ تشغيل الفحص الذاتي…', 70);
     run('بيانات كبيرة: تجهيز تبويبات سريع وتجزئة آمنة', () => {
