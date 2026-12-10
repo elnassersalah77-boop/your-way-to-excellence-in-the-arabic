@@ -406,6 +406,26 @@ select, select option {
     #quick-info-top-btn{display:none !important;}
     body.dark-mode #view-start{background:linear-gradient(180deg,#FFFEF6 0%,#FBF7E7 55%,#F5EFDB 100%) !important;}
 </style>
+<!-- إصلاحات المراجعة الحية للإصدار 20 — الوضع المظلم: بطاقة البداية عاجية
+     في الوضعين، فتُفرض عليها نصوص داكنة مقروءة في الوضع المظلم بدل
+     عناوين بيضاء على عاجي، واسم الأستاذ وعبارة «طريق التفوق» بلون
+     ذهبي واحد في الوضعين. -->
+<style id="v20-live-review-dark-fixes">
+    body.dark-mode #header-teacher-name, body.dark-mode #header-branch-name { color: #fbbf24 !important; }
+    body.dark-mode #view-start { color: #0f172a !important; }
+    body.dark-mode #view-start h2, body.dark-mode #view-start h3, body.dark-mode #view-start h4, body.dark-mode #view-start h5 { color: #064E3B !important; }
+    body.dark-mode #view-start #start-exam-title { color: #064E3B !important; }
+    body.dark-mode #view-start #start-exam-subtitle { color: #3F6212 !important; }
+    body.dark-mode #view-start p, body.dark-mode #view-start span { color: #1e293b !important; }
+    body.dark-mode #view-start label { color: #334155 !important; }
+    body.dark-mode #view-start #name-error-msg { color: #e11d48 !important; }
+    body.dark-mode #view-start #start-mode-hint { color: #065F46 !important; }
+    body.dark-mode #view-start input[type="text"], body.dark-mode #view-start input[type="password"] { background-color: #FFFEF9 !important; color: #0F172A !important; border-color: #A7C4B5 !important; }
+    body.dark-mode #view-start ::placeholder { color: #64748b !important; opacity: 1; }
+    body.dark-mode #view-start .ei-mode-btn { background: #FFFEF9 !important; color: #065F46 !important; }
+    body.dark-mode #view-start .ei-mode-btn.active { background: linear-gradient(135deg,#047857,#065F46) !important; color: #FFFBEB !important; }
+    body.dark-mode #view-start .ei-reg-btn, body.dark-mode #view-start #start-form-container > button { color: #ffffff !important; }
+</style>
 <!-- VIEW 1: START SCREEN (الشاشة الرئيسية للبداية الأصلية والمنضبطة) -->
 <div id="view-start" class="bg-white rounded-3xl p-6 sm:p-12 shadow-xl border border-slate-200 text-center space-y-8 relative overflow-hidden">
     
@@ -456,7 +476,7 @@ select, select option {
         <div class="text-right">
             <label for="student-name-input" class="block text-sm font-black text-slate-800 mb-1.5 mr-1">اسْمُ الطَّالِبِ (الْمُسْتَخْدِمُ):</label>
             <input type="text" id="student-name-input" placeholder="اكْتُبِ اسْمَكَ هُنَا..." oninput="validateArabicName(this)" class="w-full px-5 py-4 rounded-2xl border-3 border-slate-300 focus:border-sky-600 focus:outline-none font-black text-slate-900 text-xl transition text-center shadow-inner">
-            <span id="name-error-msg" class="text-rose-600 text-xs font-bold hidden mt-1">يرجى كتابة الاسم بالحروف (عربية/إنجليزية) فقط بدون أرقام أو رموز.</span>
+            <span id="name-error-msg" class="text-rose-600 text-xs font-bold hidden mt-1">يرجى كتابة الاسم بالحروف (عربية/إنجليزية) والأرقام فقط بدون رموز.</span>
         </div>
 
         <div id="student-password-container" class="hidden text-right">
@@ -2295,7 +2315,10 @@ service firebase.storage {
                 </div>
                 <div>
                     <label class="block text-slate-700 mb-1">كلمة المرور الخاصة به:</label>
-                    <input type="text" id="modal-student-password" class="w-full p-2.5 rounded-xl border border-rose-200 font-mono" placeholder="مثال: 12345">
+                    <div class="relative">
+                        <input type="password" id="modal-student-password" class="w-full p-2.5 rounded-xl border border-rose-200 font-mono" placeholder="مثال: 12345" autocomplete="new-password">
+                        <button type="button" onclick="togglePasswordVisibility('modal-student-password', this)" aria-label="إظهار أو إخفاء كلمة المرور" class="absolute left-1.5 top-1 p-2 rounded-full text-slate-400 hover:text-rose-600 cursor-pointer z-10"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                    </div>
                 </div>
                 <div>
                     <label class="block text-slate-700 mb-1">تحديد الصف المسموح له:</label>
@@ -6804,7 +6827,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // حالة مستقلة لكل قسم: نجاح قسم لا يلغي استرجاع قسم آخر فشل تحميله،
     // والقسم الفاشل بلا نسخة محلية يبقى افتراضياً في العرض فقط ولا يُكتب
     // فوق نسخته السحابية الجيدة لا محلياً ولا سحابياً.
-    const totalSections = 7;
+    const totalSections = 6;
     let doneSections = 0;
     const attempt = async (name, loader) => {
         if (!cloudAvailable()) return { name, status: 'unavailable', value: null };
@@ -6824,14 +6847,18 @@ document.addEventListener("DOMContentLoaded", () => {
     // تُطلب عند الحاجة فقط (دخول محمي، إدارة، سجل الطالب).
     setSectionLoadState('students', 'deferred');
     setSectionLoadState('records', 'deferred');
+    // تخفيف حصة Firestore (مراجعة حية): رسائل «مساعدك الشخصي» لا تُقرأ
+    // عند كل فتح للمنصة؛ تُجلب عند الحاجة فقط (فتح لوحة المساعد أو قسم
+    // رسائل الإدارة أو الإرسال) عبر ensureAssistantMessagesLoaded،
+    // والمعروض حتى ذلك الحين هو النسخة المحلية لهذا الجهاز فقط.
+    setSectionLoadState('messages', 'deferred');
     const results = await Promise.all([
         attempt('settings', () => cloudLoadSettings()),
         attempt('questions', () => cloudLoadCollection('questions')),
         attempt('paragraphs', () => cloudLoadCollection('paragraphs')),
         attempt('passages', () => cloudLoadCollection('passages')),
         attempt('monthlyExams', () => cloudLoadCollection('monthlyExams')),
-        attempt('quickinfo', () => cloudLoadCollection('quickinfo')),
-        attempt('messages', () => cloudLoadCollection('messages'))
+        attempt('quickinfo', () => cloudLoadCollection('quickinfo'))
     ]);
     const byName = {};
     results.forEach(r => { byName[r.name] = r; });
@@ -6897,11 +6924,9 @@ document.addEventListener("DOMContentLoaded", () => {
     resolveCollection('quickinfo',
         v => { quickInfoList = normalizeQuickInfoList(v); },
         v => { quickInfoList = normalizeQuickInfoList(v); });
-    // رسائل «مساعدك الشخصي»: تُحمَّل مع الفتح حتى يرى الزائر والطالب ردود
-    // المعلم، وتُدمج مع نسخة هذا الجهاز حتى لا تضيع رسالة أُرسلت دون اتصال.
-    resolveCollection('messages',
-        v => { assistantMessages = mergeAssistantLists(v, loadLocalBackup('messages'), assistantMySentIdSet()); },
-        v => { assistantMessages = mergeAssistantLists(v, null); });
+    // رسائل «مساعدك الشخصي» مؤجلة التحميل (deferred): تبقى قائمة هذا
+    // الجهاز المحلية كما هي عند الفتح، وتُدمج مع السحابة عند أول طلب
+    // فعلي عبر ensureAssistantMessagesLoaded دون كسر أي بيانات.
     // الامتحانات الشهرية: دمج المحلي مع السحابي حتى لا تضيع امتحانات
     // أُنشئت دون اتصال ولم تُرفع بعد
     {
@@ -6951,6 +6976,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof updateQuickGradingBadge === 'function') updateQuickGradingBadge();
     if (typeof updateAssistantBadge === 'function') updateAssistantBadge();
     if (typeof updateAssistantFabBadge === 'function') updateAssistantFabBadge();
+    // أي رسائل عالقة في طابور الإرسال المحلي تُرسل الآن إن عاد الاتصال
+    if (typeof flushAssistantPendingQueue === 'function') flushAssistantPendingQueue();
     attachImageUploadHelpers();
     if (failedLabels.length) {
         // قسم «الفقرات النصية» محذوف من الواجهة والإدارة (الإصدار 20) فلا يُذكر في التنبيه، وبياناته القديمة تُقرأ للتوافق فقط.
@@ -7208,8 +7235,10 @@ async function saveStateNow(showLoading) {
 // ================== GENERAL, INIT & SETTINGS ==================
         function validateArabicName(inputEl) {
             let val = inputEl.value;
-            // السماح بالحروف العربية، الإنجليزية، والمسافات فقط (يمنع الأرقام والرموز)
-            let lettersOnly = val.replace(/[^\u0600-\u06FFa-zA-Z\s]/g, '');
+            // تحقق موحّد مع الإدارة: الحروف العربية والإنجليزية والأرقام
+            // والمسافات مسموحة (اسم سُجّل برقم في الإدارة يُقبل عند الدخول
+            // كما هو)، وتُمنع الرموز فقط.
+            let lettersOnly = val.replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g, '');
             if (val !== lettersOnly) {
                 inputEl.value = lettersOnly;
                 document.getElementById('name-error-msg').classList.remove('hidden');
@@ -7826,8 +7855,8 @@ async function studentLogin() {
     const grade = document.getElementById('start-grade-select').value;
 
     if (!name) { showPlatformToast("يرجى كتابة اسم الطالب أولاً!"); nameInput.focus(); return; }
-    const nameRegex = /^[\u0600-\u06FFa-zA-Z\s]+$/;
-    if (!nameRegex.test(name)) { showPlatformToast("يرجى كتابة الاسم بالحروف فقط بدون أرقام أو رموز."); nameInput.focus(); return; }
+    const nameRegex = /^[\u0600-\u06FFa-zA-Z0-9\s]+$/;
+    if (!nameRegex.test(name)) { showPlatformToast("يرجى كتابة الاسم بالحروف والأرقام فقط بدون رموز."); nameInput.focus(); return; }
     // تبويب الدخول (الإصدار 19): طريقة واحدة فقط للدخول — اسم
     // المستخدم وكلمة المرور المسجلان في سجل الطلاب — ولا اختيار
     // لمرحلة أو صف هنا إطلاقاً؛ المرحلة والصف يأتيان من حساب
@@ -7956,6 +7985,9 @@ function populatePortalBranches(type) {
     if (actionBtn) actionBtn.classList.add('hidden');
     if (type === 'exam') { const tb = document.getElementById('portal-train-btn'); if (tb) tb.classList.add('hidden'); }
     if (statsCard) statsCard.classList.add('hidden');
+    // إصلاح المراجعة الحية: ملخص/نص الدرس السابق لا يبقى عند إعادة تعبئة
+    // الفروع أو تبديلها في تبويب الشرح؛ يُمسح حتى اختيار درس جديد.
+    if (type === 'expl') { const sum0 = document.getElementById('portal-expl-summary'); if (sum0) { sum0.classList.add('hidden'); sum0.innerHTML = ''; } }
 
     const activeBranches = branchesData.filter(b => b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === stage && tg.grade === grade));
     
@@ -7987,6 +8019,8 @@ function populatePortalTopics(type, branch) {
     if (actionBtn) actionBtn.classList.add('hidden');
     if (type === 'exam') { const tb = document.getElementById('portal-train-btn'); if (tb) tb.classList.add('hidden'); }
     if (statsCard) statsCard.classList.add('hidden');
+    // تبديل الفرع يمسح ملخص الدرس السابق فوراً حتى لا يظهر درس فرع آخر
+    if (type === 'expl') { const sum1 = document.getElementById('portal-expl-summary'); if (sum1) { sum1.classList.add('hidden'); sum1.innerHTML = ''; } }
 
     const filteredTopics = topicsData.filter(t => t.active !== false && t.targetBranches && t.targetBranches.some(tb => tb.stage === stage && tb.grade === grade && (!branch || tb.branch === branch)));
     
@@ -8456,18 +8490,56 @@ async function startQuiz(mode) {
     renderPalette(); 
     startExamTimer();
 }
+// بطاقة كاملة بكل أقسامها (بلا ترقيم صفحات) حتى تُعرض كل البطاقات
+// المفعلة للدرس الواحد متتابعة ولا تضيع أقسام أي بطاقة خلف التنقل.
+function generateFullQuickInfoCardHtml(qi) {
+    const sections = qi.sections ? qi.sections.filter(sec => sec.active !== false) : [];
+    if (sections.length <= 1) return generateQuickInfoCardHtml(qi, 0);
+    const wrap = document.createElement('div');
+    wrap.innerHTML = generateQuickInfoCardHtml(qi, 0);
+    const cardEl = wrap.firstElementChild;
+    if (!cardEl) return wrap.innerHTML;
+    Array.from(cardEl.children).forEach(child => {
+        if (child.innerHTML && child.innerHTML.indexOf('changeQiPreviewPage') !== -1) child.remove();
+    });
+    const hosts = cardEl.querySelectorAll('div.space-y-6');
+    const host = hosts[hosts.length - 1];
+    if (host) {
+        let all = host.innerHTML;
+        for (let i = 1; i < sections.length; i++) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = generateQuickInfoCardHtml(qi, i);
+            const tHosts = tmp.querySelectorAll('div.space-y-6');
+            const tHost = tHosts[tHosts.length - 1];
+            if (tHost) all += tHost.innerHTML;
+        }
+        host.innerHTML = all;
+    }
+    activeQiDataObject = qi;
+    currentQiPageIndex = 0;
+    return cardEl.outerHTML;
+}
+
 // 11. عرض المعلومة السريعة
 function openQuickInfo() {
     const branchSel = document.getElementById('portal-expl-branch');
     const branch = (!branchSel.classList.contains('hidden')) ? branchSel.value : "";
     const topic = document.getElementById('portal-expl-topic').value; 
     
-    const qiData = quickInfoList.find(qi => qi.active !== false && (qi.topic === topic || (!qi.topic && qi.branch === branch)));
+    // إصلاح المراجعة الحية: كل البطاقات المفعلة المطابقة للدرس تُعرض
+    // جميعاً (كانت find تعرض أول بطاقة فقط فتختفي المكررة/المجزأة).
+    const qiCards = quickInfoList.filter(qi => qi.active !== false && (qi.topic === topic || (!qi.topic && qi.branch === branch)));
     
-    if (!qiData) { showPlatformToast("عذراً، لا توجد معلومات أو شرح مضاف لهذا الدرس حالياً."); return; }
+    if (!qiCards.length) { showPlatformToast("عذراً، لا توجد معلومات أو شرح مضاف لهذا الدرس حالياً."); return; }
             
     const container = document.getElementById('quick-info-content-container');
-    if (container) container.innerHTML = generateQuickInfoCardHtml(qiData);
+    if (container) {
+        container.innerHTML = qiCards.length === 1
+            ? generateQuickInfoCardHtml(qiCards[0])
+            : qiCards.map(qi => '<div class="qi-multi-card" style="margin-bottom:22px;">' + generateFullQuickInfoCardHtml(qi) + '</div>').join('');
+        activeQiDataObject = qiCards[0];
+        currentQiPageIndex = 0;
+    }
 
     const titleEl = document.getElementById('quick-info-dynamic-title');
     if (titleEl) titleEl.innerHTML = `<i class="fa-solid fa-book-open text-sky-600"></i> ${branch ? escapeHTML(branch) + ' ➔ ' : ''}${escapeHTML(topic)}`;
@@ -8577,6 +8649,7 @@ window.restartHome = async function() {
         function startExamTimer() {
             let timerSeconds = (appSettings.examDuration || 20) * 60;
             const display = document.getElementById('display-timer');
+            if (display) display.textContent = `${Math.floor(timerSeconds / 60).toString().padStart(2, '0')}:${(timerSeconds % 60).toString().padStart(2, '0')}`;
             
             // إيقاف أي عداد قديم لعدم تداخل التواقيت وتجنب التجمد
             if (quizState && quizState.timerInterval) {
@@ -8607,6 +8680,17 @@ window.restartHome = async function() {
         function renderQuestion() {
         const idx = quizState.currentIndex; 
         const q = quizState.questions[idx];
+        if (!q) {
+            // لا أسئلة: رسالة فقط بعدّاد صفر، ولا سؤال افتراضي/نائب أبداً
+            document.getElementById('display-q-idx').textContent = 0;
+            document.getElementById('display-total-q').textContent = 0;
+            document.getElementById('question-text').textContent = 'لا توجد أسئلة متاحة لهذا الموضوع حالياً.';
+            const emptyOpts = document.getElementById('options-container');
+            if (emptyOpts) emptyOpts.innerHTML = '';
+            const emptyRead = document.getElementById('readtext-box-container');
+            if (emptyRead) emptyRead.classList.add('hidden');
+            return;
+        }
         document.getElementById('display-q-idx').textContent = idx + 1; 
         document.getElementById('question-text').textContent = formatText(q.q, q.tashkeel);
         
@@ -11905,7 +11989,7 @@ async function importSingleQuickInfoJson(event) {
                         <input type="checkbox" value="${globalIdx}" class="student-select-checkbox w-4 h-4 text-sky-600 rounded shrink-0 cursor-pointer">
                         ${escapeHTML(st.name)}
                     </td>
-                    <td class="p-3 font-mono text-indigo-700">${escapeHTML(st.password || (st.passwordHash ? '•••••• (محفوظة بتجزئة)' : ''))}</td>
+                    <td class="p-3 font-mono text-indigo-700">${st.password ? '<span class="student-pwd-value">••••••••</span> <button type="button" onclick="toggleStudentPasswordReveal(this, ' + globalIdx + ')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded-lg text-[11px] font-black cursor-pointer border border-slate-300" title="إظهار كلمة المرور قصداً لهذا الطالب فقط"><i class="fa-solid fa-eye"></i> إظهار</button>' : (st.passwordHash ? '•••••• (محفوظة بتجزئة)' : '')}</td>
                     <td class="p-3 font-black text-sky-800">${stGrade}</td>
                     <td class="p-3 text-slate-500">${escapeHTML(st.date || '--')}</td>
                     <td class="p-3 whitespace-nowrap text-left">
@@ -11937,6 +12021,26 @@ async function importSingleQuickInfoJson(event) {
         function changeStudentsPage(dir) {
             currentAdminStudentsPage += dir;
             renderAdminStudentsList();
+        }
+
+        // كلمات مرور الطلاب مخفية دائماً بنقاط في جدول الحسابات؛ لا تظهر
+        // إلا بضغط زر «إظهار» قصداً لطالب واحد، وتعود نقاطاً بضغطة ثانية.
+        function toggleStudentPasswordReveal(btn, idx) {
+            const st = studentsAccounts[idx];
+            if (!st || !st.password) return;
+            const cell = btn.closest('td');
+            const span = cell ? cell.querySelector('.student-pwd-value') : null;
+            if (!span) return;
+            const shown = btn.getAttribute('data-shown') === '1';
+            if (shown) {
+                span.textContent = '••••••••';
+                btn.setAttribute('data-shown', '0');
+                btn.innerHTML = '<i class="fa-solid fa-eye"></i> إظهار';
+            } else {
+                span.textContent = st.password;
+                btn.setAttribute('data-shown', '1');
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> إخفاء';
+            }
         }
 
         function toggleSelectAllStudents(masterCb) {
@@ -11988,6 +12092,7 @@ async function importSingleQuickInfoJson(event) {
             document.getElementById('edit-student-index').value = "-1"; 
             document.getElementById('modal-student-name').value = ""; 
             document.getElementById('modal-student-password').value = ""; 
+            document.getElementById('modal-student-password').type = 'password';
             populateStudentModalGrades("");
             document.getElementById('modal-student-edit').classList.remove('hidden'); document.getElementById('modal-student-edit').classList.add('flex'); 
         }
@@ -11996,6 +12101,7 @@ async function importSingleQuickInfoJson(event) {
             document.getElementById('edit-student-index').value = idx; 
             document.getElementById('modal-student-name').value = st.name; 
             document.getElementById('modal-student-password').value = st.password || ""; 
+            document.getElementById('modal-student-password').type = 'password';
             populateStudentModalGrades(st.grade);
             document.getElementById('modal-student-edit').classList.remove('hidden'); document.getElementById('modal-student-edit').classList.add('flex'); 
         }
@@ -13677,10 +13783,13 @@ function renderStudentPersonalRecords() {
         }
 
         const pendingCount = r.pendingEssayCount !== undefined ? r.pendingEssayCount : (r.breakdown ? r.breakdown.filter(b => b.type === 'essay' && (b.essayGrade === undefined || b.essayGrade === null)).length : 0);
-        
+        // إصلاح المراجعة الحية: وسم المقالي لا يظهر إلا إن وُجدت أسئلة
+        // مقالية فعلاً في هذه المحاولة؛ محاولة بلا مقالي لا تُوسم
+        // «تم التصحيح» إطلاقاً.
+        const hasEssay = pendingCount > 0 || !!(r.breakdown && r.breakdown.some(b => b.type === 'essay'));
         let essayNoticeHtml = pendingCount > 0 
             ? `<span class="block text-[11px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md font-bold mt-1 border border-amber-200">⚠️ بانتظار تصحيح (${pendingCount}) مقالي</span>` 
-            : `<span class="block text-[11px] text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md font-bold mt-1 border border-indigo-100">✨ تم التصحيح</span>`;
+            : (hasEssay ? `<span class="block text-[11px] text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md font-bold mt-1 border border-indigo-100">✨ مقالي: تم التصحيح</span>` : '');
 
         let statusClass = "bg-emerald-100 text-emerald-800";
         if (r.status === "راسب") statusClass = "bg-rose-100 text-rose-800";
@@ -15234,6 +15343,19 @@ async function startStudentMonthlyExam(examId) {
     // نسخة جلسة فقط تُدمج فيها الإجابات من الخزنة المنفصلة لغرض التصحيح،
     // وتبقى نسخة البنك المعروضة بلا إجابات.
     const sessionExam = hydrateItemFromVault('monthlyExams', cloneJson(exam));
+    // إصلاح المراجعة الحية: أسئلة فارغة النص (سؤال افتراضي بلا نص) لا
+    // تُعرض للطالب إطلاقاً؛ وإن خلت كل الأقسام من أسئلة حقيقية تُعرض
+    // رسالة «لا توجد أسئلة» فقط ولا تُفتح شاشة الحل بعدّاد صفر.
+    if (Array.isArray(sessionExam.sections)) {
+        sessionExam.sections = sessionExam.sections.map(sec => Object.assign({}, sec, {
+            questions: (Array.isArray(sec.questions) ? sec.questions : []).filter(q => q && String(q.text || '').trim() !== '')
+        }));
+    }
+    const totalExamQuestions = (sessionExam.sections || []).reduce((n, sec) => n + (sec.questions ? sec.questions.length : 0), 0);
+    if (!totalExamQuestions) {
+        showPlatformToast("عذراً، لا توجد أسئلة في هذا الامتحان حالياً؛ أخبر معلمك ليضيف أسئلة الامتحان أولاً.", 'warn');
+        return;
+    }
     studentMonthlyExamState = {
         exam: sessionExam,
         currentSectionIndex: 0,
@@ -15543,29 +15665,44 @@ function navigateMonthlyExamSection(direction) {
 }
 
 function startStudentMonthlyExamTimer(durationMins) {
-    // عند الاستئناف يُستخدم الوقت المتبقي المحفوظ في المسودة لا المدة الكاملة
-    let timerSeconds = (typeof studentMonthlyExamState.remainingSecs === 'number' && studentMonthlyExamState.remainingSecs >= 0)
-        ? studentMonthlyExamState.remainingSecs : durationMins * 60;
-    const display = document.getElementById('student-mexam-timer');
-    if (studentMonthlyExamState.timerInterval) clearInterval(studentMonthlyExamState.timerInterval);
+    // إصلاح المراجعة الحية: كان المؤقت يبقى «--:--» ولا يعدّ؛ الآن يُرسم
+    // فوراً عند البدء ويُعاد جلب عنصر العرض كل نبضة (فلا يتعطل إن أُعيد
+    // رسم الشاشة)، ويُحسب من وقت انتهاء حقيقي فلا يتراكم انحراف، وأي
+    // خطأ في حفظ المسودة لا يوقف العدّ أبداً.
+    // عند الاستئناف يُستخدم الوقت المتبقي المحفوظ في المسودة لا المدة الكاملة.
+    const state = studentMonthlyExamState;
+    const totalSecs = (typeof state.remainingSecs === 'number' && state.remainingSecs >= 0)
+        ? Math.floor(state.remainingSecs)
+        : Math.max(0, Math.round((Number(durationMins) || 45) * 60));
+    if (state.timerInterval) clearInterval(state.timerInterval);
+    const endAt = Date.now() + totalSecs * 1000;
+    const paint = () => {
+        const left = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+        state.remainingSecs = left;
+        const el = document.getElementById('student-mexam-timer');
+        if (el) {
+            const mins = Math.floor(left / 60);
+            const secs = left % 60;
+            el.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        return left;
+    };
+    paint();
     let tickCount = 0;
-    studentMonthlyExamState.timerInterval = setInterval(() => {
-        if (timerSeconds <= 0) {
-            clearInterval(studentMonthlyExamState.timerInterval);
-            studentMonthlyExamState.remainingSecs = 0;
-            persistMonthlyExamDraft(true);
+    state.timerInterval = setInterval(() => {
+        let left = totalSecs;
+        try { left = paint(); } catch (e) { return; }
+        tickCount++;
+        if (tickCount % 30 === 0) { try { persistMonthlyExamDraft(true); } catch (e) {} }
+        if (left <= 0) {
+            clearInterval(state.timerInterval);
+            state.timerInterval = null;
+            state.remainingSecs = 0;
+            try { persistMonthlyExamDraft(true); } catch (e) {}
             showPlatformToast("انتهى وقت الامتحان!");
             submitStudentMonthlyExam(true);
-        } else {
-            let mins = Math.floor(timerSeconds / 60);
-            let secs = timerSeconds % 60;
-            if (display) display.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-            timerSeconds--;
-            studentMonthlyExamState.remainingSecs = timerSeconds;
-            tickCount++;
-            if (tickCount % 15 === 0) persistMonthlyExamDraft(true);
         }
-    }, 1000);
+    }, 250);
 }
 
 async function confirmExitStudentMonthlyExam() {
@@ -17084,7 +17221,7 @@ async function submitRegistrationRequest() {
     const name = ((document.getElementById('reg-name-input') || {}).value || '').trim();
     const contact = ((document.getElementById('reg-contact-input') || {}).value || '').trim();
     if (!name) { showPlatformToast('اكتب اسمك الكامل أولاً.', 'error'); return; }
-    if (!/^[\u0600-\u06FFa-zA-Z\s]+$/.test(name)) { showPlatformToast('يرجى كتابة الاسم بالحروف فقط بدون أرقام أو رموز.', 'error'); return; }
+    if (!/^[\u0600-\u06FFa-zA-Z0-9\s]+$/.test(name)) { showPlatformToast('يرجى كتابة الاسم بالحروف والأرقام فقط بدون رموز.', 'error'); return; }
     if (typeof assistantValidContact === 'function' && !assistantValidContact(contact)) { showPlatformToast('اترك رقم هاتف صحيحاً (٧ أرقام على الأقل) أو بريداً إلكترونياً صحيحاً حتى يردّ عليك المعلم ويُعلمك بالتفعيل.', 'error'); return; }
     const btn = document.getElementById('reg-submit-btn');
     if (btn) { btn.disabled = true; btn.style.opacity = '.6'; }
@@ -17103,13 +17240,14 @@ async function submitRegistrationRequest() {
         if (typeof assistantRecordSentId === 'function') assistantRecordSentId(msg.id);
         if (typeof assistantRecordSendLog === 'function') assistantRecordSendLog(senderKey);
         const res = await saveAssistantMessagesState();
+        if (!(res && res.cloud) && typeof assistantEnqueuePending === 'function') assistantEnqueuePending(msg);
         if (typeof assistantSaveGuestIdentity === 'function') assistantSaveGuestIdentity({ name, contact, contactKey: msg.contactKey, code: msg.trackCode });
         const success = document.getElementById('reg-success');
         const codeEl = document.getElementById('reg-track-code');
         if (success && codeEl) { codeEl.textContent = msg.trackCode; success.classList.remove('hidden'); }
         showPlatformToast(res && res.cloud
             ? 'وصل طلب التسجيل والتفعيل إلى المعلم مع مرحلتك وصفك. احتفظ برمز المتابعة الظاهر أمامك لعرض ردّه عند عودتك.'
-            : 'حُفظ طلبك على هذا الجهاز؛ أعد فتح المنصة عند توفر الاتصال للتأكد من وصوله إلى المعلم.', res && res.cloud ? undefined : 'warn');
+            : 'حُفظ طلبك في طابور الإرسال على هذا الجهاز وسيُرسل تلقائياً إلى المعلم فور عودة الاتصال، فلا داعي لإعادة إرساله.', res && res.cloud ? undefined : 'warn');
     } catch (e) {
         console.warn('registration request', e);
         showPlatformToast('تعذر إرسال طلب التسجيل الآن؛ حاول مجدداً بعد لحظات، أو تواصل عبر «مساعدك الشخصي».', 'error');
@@ -17446,6 +17584,55 @@ async function saveAssistantMessagesState() {
     updateAssistantBadge(); updateAssistantFabBadge();
     return res;
 }
+// ---------- طابور إرسال محلي لرسائل المساعد (إصلاح المراجعة الحية) ----------
+// عند تعذر السحابة (حصة مستنفدة/انقطاع) لا تضيع الرسالة ولا يُطلب من
+// المرسل إعادة كتابتها: تُحفظ كاملة في طابور على جهازه، وتُرسل
+// تلقائياً عند عودة الاتصال (حدث online، أو فتح المنصة/المساعد، أو
+// فحص دوري)، مع إشعار هادئ واحد للمرسل عند نجاح الإرسال المؤجل.
+const ASST_PENDING_KEY = 'assistantPendingQueue';
+function assistantPendingQueue() {
+    try { const q = safeLocalGetJSON(ASST_PENDING_KEY, []); return Array.isArray(q) ? q : []; } catch (e) { return []; }
+}
+function assistantSetPendingQueue(q) {
+    try { safeLocalSet(ASST_PENDING_KEY, JSON.stringify((q || []).slice(0, 50))); } catch (e) {}
+}
+function assistantEnqueuePending(msg) {
+    if (!msg || !msg.id) return;
+    const q = assistantPendingQueue();
+    if (!q.some(m => m && m.id === msg.id)) { q.push(msg); assistantSetPendingQueue(q); }
+}
+function assistantDequeuePending(ids) {
+    const set = new Set(ids || []);
+    assistantSetPendingQueue(assistantPendingQueue().filter(m => !set.has(m && m.id)));
+}
+let _asstFlushRunning = false;
+async function flushAssistantPendingQueue() {
+    if (_asstFlushRunning) return false;
+    const q = assistantPendingQueue();
+    if (!q.length) return false;
+    if (typeof cloudAvailable === 'function' && !cloudAvailable()) return false;
+    if (typeof cloudQuotaBlocked === 'function' && cloudQuotaBlocked()) return false;
+    _asstFlushRunning = true;
+    try {
+        const ok = await ensureAssistantMessagesLoaded();
+        if (!ok) return false;
+        q.forEach(m => {
+            const n = normalizeAssistantMessage(m);
+            if (n && !assistantMessages.some(x => x.id === n.id)) assistantMessages.push(n);
+        });
+        const res = await saveAssistantMessagesState();
+        if (res && res.cloud) {
+            assistantDequeuePending(q.map(m => m && m.id));
+            showPlatformToast('وصلت رسالتك المؤجلة إلى المعلم الآن بعد عودة الاتصال.');
+            if (typeof renderAssistantThread === 'function') renderAssistantThread();
+            return true;
+        }
+        return false;
+    } catch (e) { console.warn('assistant queue flush', e); return false; }
+    finally { _asstFlushRunning = false; }
+}
+window.addEventListener('online', () => { flushAssistantPendingQueue(); });
+setInterval(() => { if (assistantPendingQueue().length) flushAssistantPendingQueue(); }, 60000);
 </script>
 <script>
 // ---------- واجهة «مساعدك الشخصي»: الأيقونة العائمة واللوحة ----------
@@ -17463,6 +17650,15 @@ function assistantMyMessages() {
     if (idn.contactKey && idn.code) return filterGuestMessages(assistantMessages, idn.contactKey, idn.code);
     return [];
 }
+function assistantThreadStatusText(m) {
+    if (m.status === 'replied') return { t: 'تم الرد من المعلم', c: '#047857' };
+    try {
+        if (typeof assistantPendingQueue === 'function' && assistantPendingQueue().some(q => q && q.id === m.id)) {
+            return { t: 'في طابور الإرسال — ستُرسل تلقائياً عند عودة الاتصال', c: '#b45309' };
+        }
+    } catch (e) {}
+    return { t: 'بانتظار رد المعلم', c: '#b45309' };
+}
 function renderAssistantThread() {
     const box = document.getElementById('assistant-thread');
     if (!box) return;
@@ -17472,9 +17668,10 @@ function renderAssistantThread() {
         return;
     }
     box.innerHTML = mine.map(m => {
+        const stTxt = assistantThreadStatusText(m);
         let h = '<div class="asst-bubble-mine"><div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:900;color:#0f766e;"><span>' + escapeHTML(m.category || 'سؤال عام') + (m.subject ? ' — ' + escapeHTML(m.subject) : '') + '</span><span style="color:#94a3b8;white-space:nowrap;">' + escapeHTML(assistantFmtDate(m.createdAt)) + '</span></div>' +
             '<p style="font-size:14px;font-weight:700;color:#0f172a;line-height:1.9;white-space:pre-wrap;margin-top:4px;">' + escapeHTML(m.text) + '</p>' +
-            '<div style="font-size:11px;font-weight:900;margin-top:4px;color:' + (m.status === 'replied' ? '#047857' : '#b45309') + ';">' + (m.status === 'replied' ? 'تم الرد من المعلم' : 'بانتظار رد المعلم') + '</div></div>';
+            '<div style="font-size:11px;font-weight:900;margin-top:4px;color:' + stTxt.c + ';">' + stTxt.t + '</div></div>';
         if (m.reply) h += '<div class="asst-bubble-reply"><div style="font-size:11px;font-weight:900;color:#1d4ed8;">رد المعلم — ' + escapeHTML(assistantFmtDate(m.replyAt)) + '</div><p style="font-size:14px;font-weight:700;color:#0f172a;line-height:1.9;white-space:pre-wrap;margin-top:4px;">' + escapeHTML(m.reply) + '</p></div>';
         return h;
     }).join('');
@@ -17517,7 +17714,7 @@ function toggleAssistantPanel(force) {
     panel.classList.toggle('open', open);
     if (open) {
         renderAssistantPanel();
-        ensureAssistantMessagesLoaded().then(() => { renderAssistantPanel(); assistantMarkRepliesSeen(); }).catch(() => {});
+        ensureAssistantMessagesLoaded().then(() => { renderAssistantPanel(); assistantMarkRepliesSeen(); if (typeof flushAssistantPendingQueue === 'function') flushAssistantPendingQueue(); }).catch(() => {});
     }
 }
 function assistantMarkRepliesSeen() {
@@ -17585,8 +17782,12 @@ async function sendAssistantMessage(ev) {
         renderAssistantPanel();
         if (res && res.cloud) {
             showPlatformToast(isStudent ? 'وصلت رسالتك إلى المعلم؛ سيظهر رده هنا داخل المساعد.' : 'وصلت رسالتك إلى المعلم. احتفظ برمز المتابعة الظاهر أمامك لعرض الرد عند عودتك.');
-        } else if (res && res.blocked) {
-            showPlatformToast('حُفظت رسالتك على هذا الجهاز فقط لتعذر تحميل قسم الرسائل سحابياً؛ أعد فتح المنصة عند عودة الاتصال للتحقق من وصولها.', 'warn');
+        } else {
+            // السحابة متعذرة: الرسالة في طابور الإرسال المحلي وتُرسل
+            // تلقائياً فور عودة الاتصال دون أي إجراء من المرسل.
+            assistantEnqueuePending(msg);
+            renderAssistantPanel();
+            showPlatformToast('تعذر الوصول إلى السحابة الآن؛ حُفظت رسالتك في طابور الإرسال على هذا الجهاز وستُرسل تلقائياً فور عودة الاتصال، فلا داعي لإعادة كتابتها.', 'warn');
         }
     } catch (e) {
         console.warn('assistant send', e);
