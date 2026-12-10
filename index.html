@@ -433,7 +433,7 @@ select, select option {
          إلى الإدارة لتسجيله في سجل الطلاب. -->
     <div id="start-mode-switch" style="max-width:560px;margin:0 auto;">
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" id="start-mode-login-btn" class="ei-mode-btn active" onclick="setStartMode('login')"><i class="fa-solid fa-key" style="margin-left:6px;"></i>دُخُولُ طَالِبٍ / حِسَابٌ مُفَعَّلٌ</button>
+            <button type="button" id="start-mode-login-btn" class="ei-mode-btn active" onclick="setStartMode('login')"><i class="fa-solid fa-lock" style="margin-left:6px;"></i>دُخُولُ طَالِبٍ / حِسَابٌ مُفَعَّلٌ</button>
             <button type="button" id="start-mode-register-btn" class="ei-mode-btn" onclick="setStartMode('register')"><i class="fa-solid fa-user-plus" style="margin-left:6px;"></i>تَسْجِيلٌ جَدِيدٌ / طَلَبُ تَفْعِيلٍ</button>
         </div>
         <p id="start-mode-hint" style="font-size:13px;font-weight:800;color:#065F46;margin-top:10px;line-height:1.9;">إن كان لديك اسم مستخدم وكلمة مرور مفعّلة فاكتبهما بالأسفل وستنتقل مباشرة إلى مرحلتك وصفك المسجلين في حسابك، دون حاجة لاختيارهما.</p>
@@ -493,7 +493,7 @@ select, select option {
                     <input type="text" id="reg-contact-input" class="ei-reg-input" maxlength="80" placeholder="05xxxxxxxx أو name@mail.com">
                 </div>
                 <p style="font-size:12px;font-weight:700;color:#64748B;line-height:1.9;">عند التفعيل يحدد المعلم كلمة مرور حسابك ويُعلمك بها عبر وسيلة التواصل التي تركتها، فلا تكتب أي كلمة مرور هنا.</p>
-                <button type="button" id="reg-submit-btn" class="ei-reg-btn" onclick="submitRegistrationRequest()"><i class="fa-solid fa-paper-plane" style="margin-left:6px;"></i>إِرْسَالُ طَلَبِ التَّسْجِيلِ وَالتَّفْعِيلِ</button>
+                <button type="button" id="reg-submit-btn" class="ei-reg-btn" onclick="submitRegistrationRequest()"><i class="fa-solid fa-arrow-up-right-from-square" style="margin-left:6px;"></i>إِرْسَالُ طَلَبِ التَّسْجِيلِ وَالتَّفْعِيلِ</button>
                 <!-- الإصدار 19: حُذف زر «الدخول مباشرة بهذا الاسم والصف» نهائياً؛ لا دخول إلا بحساب مفعّل باسم مستخدم وكلمة مرور من سجل الطلاب. -->
             </div>
             <div id="reg-success" class="hidden" style="margin-top:14px;background:#ECFDF5;border:2px dashed #059669;border-radius:14px;padding:12px;text-align:center;">
@@ -543,13 +543,13 @@ select, select option {
             <span class="text-[11px] sm:text-xs font-bold opacity-75 leading-snug">اختر الفرع والموضوع واقرأ شرح الدرس</span>
     </button>
 
-    <!-- تبويب واحد: التدريبات والاختبارات كما كان سابقاً؛ داخله يختار
-         الطالب الفرع والموضوع ثم يبدأ التدريب (تصحيح فوري لا يُحفظ)
-         أو الاختبار (بزمن محدد ودرجة تُحفظ) من الصفحة نفسها. -->
+    <!-- تبويب واحد: «تدريب على موضوع محدد»؛ داخله يختار الطالب الفرع
+         والموضوع ثم يبدأ التدريب من زر واحد بخصائص الاختبار كاملة:
+         عدد أسئلة وزمن محددان ودرجة تُحفظ في سجل النتائج. -->
     <button onclick="showPortalTab('exam')" id="tab-btn-exam" class="portal-tab-btn py-4 px-3 rounded-2xl font-black text-lg sm:text-xl transition shadow-md bg-amber-50 text-amber-950 border-3 border-amber-400 hover:bg-amber-100 flex flex-col items-center gap-1.5 cursor-pointer">
         <i class="fa-solid fa-pen-nib text-2xl text-amber-600"></i>
-        <span>التَّدْرِيبَاتُ وَالِاخْتِبَارَاتُ</span>
-            <span class="text-[11px] sm:text-xs font-bold opacity-75 leading-snug">تدريب بتصحيح فوري لا يُحفظ، أو اختبار بزمن محدد درجته تُحفظ في سجلك</span>
+        <span>تَدْرِيبٌ عَلَى مَوْضُوعٍ مُحَدَّدٍ</span>
+            <span class="text-[11px] sm:text-xs font-bold opacity-75 leading-snug">اختر موضوعاً وتدرّب عليه بعدد أسئلة وزمن محددين، ودرجتك تُحفظ في سجل نتائجك</span>
     </button>
 
     <!-- 3. تبويب الامتحانات الشهرية والشاملة (الجديد - قبل السجل) -->
@@ -590,7 +590,7 @@ select, select option {
                 <button id="portal-expl-btn" onclick="openQuickInfo()" class="hidden w-full bg-sky-600 hover:bg-sky-700 text-white px-6 py-4 rounded-2xl shadow-xl transition font-black text-xl mt-6 cursor-pointer">عَرْضُ الشَّرْحِ <i class="fa-solid fa-eye mr-2"></i></button>
             </div>
 
-            <!-- تبويب الاختبارات -->
+            <!-- تبويب تدريب على موضوع محدد -->
             <div id="portal-tab-exam" class="portal-tab-content hidden space-y-6 max-w-2xl mx-auto text-center animate-fade-in">
                 <div class="grid grid-cols-2 gap-4 text-slate-800 font-black text-base mb-6">
                     <div class="bg-white p-4 rounded-2xl border-2 border-slate-200 flex flex-col items-center shadow-sm">
@@ -600,20 +600,19 @@ select, select option {
                     </div>
                     <div class="bg-white p-4 rounded-2xl border-2 border-slate-200 flex flex-col items-center shadow-sm">
                         <i class="fa-solid fa-clock text-amber-600 text-2xl mb-1.5"></i>
-                        <span class="text-xs text-slate-500 font-bold">زَمَنُ الِاخْتِبَارِ</span>
+                        <span class="text-xs text-slate-500 font-bold">زَمَنُ التَّدْرِيبِ</span>
                         <span id="portal-exam-time-desc" class="text-amber-950 font-black text-2xl">20 دَقِيقَةٌ</span>
                     </div>
                 </div>
-                <h3 class="text-xl font-black text-amber-950 mb-4"><i class="fa-solid fa-pen-ruler text-amber-600 ml-2"></i>اخْتَرْ مَوْضُوعَ التَّدْرِيبِ أَوِ الِاخْتِبَارِ</h3>
+                <h3 class="text-xl font-black text-amber-950 mb-4"><i class="fa-solid fa-pen-ruler text-amber-600 ml-2"></i>اخْتَرْ مَوْضُوعَ التَّدْرِيبِ</h3>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                     <select id="portal-exam-branch" onchange="onPortalBranchChange('exam')" class="flex-1 w-full bg-orange-50 text-orange-950 px-5 py-4 rounded-2xl border-3 border-orange-400 shadow-sm text-lg font-black transition text-center focus:outline-none focus:border-orange-600"><option value="">اختر الفرع</option></select>
                     <select id="portal-exam-topic" onchange="onPortalTopicChange('exam')" class="flex-1 w-full bg-rose-50 text-rose-950 px-5 py-4 rounded-2xl border-3 border-rose-400 shadow-sm text-lg font-black transition text-center focus:outline-none focus:border-rose-600 hidden"><option value="">اختر الموضوع</option></select>
                 </div>
                 <div id="portal-exam-progress-strip" class="hidden mt-4"></div>
                 <div id="portal-topic-bank-stats-card" class="hidden mt-6"></div>
-                <p class="bg-teal-50 border-2 border-teal-200 rounded-2xl px-4 py-3 font-bold text-teal-950 text-sm leading-relaxed mt-6">التدريب: ترى صحة إجابتك وتعليلها فور اختيارها، وتستطيع كشف الإجابة النموذجية في الأسئلة المقالية، والزمن مقترح فقط لا يوقفك، ونتيجته لا تُحفظ في سجل نتائجك. أما الاختبار فبزمن محدد ودرجته تُحفظ في سجلك.</p>
-                <button id="portal-train-btn" onclick="startQuiz('train')" class="hidden w-full bg-gradient-to-r from-teal-500 to-teal-700 hover:from-teal-600 hover:to-teal-800 text-white px-6 py-4 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5 font-black text-xl mt-6 cursor-pointer">ابْدَأِ التَّدْرِيبَ (تَصْحِيحٌ فَوْرِيٌّ) <i class="fa-solid fa-dumbbell mr-2"></i></button>
-                <button id="portal-exam-btn" onclick="startQuiz('exam')" class="hidden w-full bg-gradient-to-r from-emerald-500 to-emerald-700 hover:from-emerald-600 hover:to-emerald-800 text-white px-6 py-4 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5 font-black text-xl mt-4 cursor-pointer"><span id="portal-start-btn-text">ابْدَأِ الِاخْتِبَارِ الْآنَ</span> <i class="fa-solid fa-play mr-2"></i></button>
+                <p class="bg-teal-50 border-2 border-teal-200 rounded-2xl px-4 py-3 font-bold text-teal-950 text-sm leading-relaxed mt-6">التدريب: ترى صحة إجابتك وتعليلها فور اختيارها، وتستطيع كشف الإجابة النموذجية في الأسئلة المقالية، لكن الزمن محدد فإذا انتهى سُلّم التدريب تلقائياً، ودرجته تُحفظ في سجل نتائجك وتستطيع مراجعة إجاباتك وتصديرها PDF بعد الانتهاء.</p>
+                <button id="portal-train-btn" onclick="startQuiz('train')" class="hidden w-full text-white px-6 py-4 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5 font-black text-xl mt-6 cursor-pointer" style="background:linear-gradient(90deg,#0D9488,#115E59);color:#FFFFFF;">ابْدَأِ التَّدْرِيبَ (تَصْحِيحٌ فَوْرِيٌّ) <i class="fa-solid fa-gamepad mr-2"></i></button>
             </div>
 
 <!-- تبويب الامتحانات الشهرية والشاملة للطالب -->
@@ -886,16 +885,19 @@ select, select option {
      الإدارة، وهي طبقة فوق شاشة الحل نفسها؛ فتحها وإغلاقها لا يلمسان حالة المحاولة:
      إجابات الاختبار في quizState وإجابات الامتحان في مسودته، وعدّادا
      الوقت يستمران أثناء العرض، والعودة تكون للمحاولة نفسها. -->
-<div id="modal-exam-quick-info" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6" style="background:rgba(2,32,24,.72);backdrop-filter:blur(3px);">
-    <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden" style="border:3px solid #0B6B4F;">
-        <div class="flex justify-between items-center px-5 py-4" style="background:linear-gradient(90deg,#065F46,#047857);color:#FFFBEB;">
-            <h3 class="font-black text-lg sm:text-xl flex items-center gap-2"><i class="fa-solid fa-lightbulb"></i> <span id="exam-qi-title">المَعْلُومَاتُ السَّرِيعَةُ</span></h3>
-            <button type="button" onclick="closeExamQuickInfo()" class="font-black px-4 py-2 rounded-xl cursor-pointer" style="background:#FFFBEB;color:#065F46;border:0;"><i class="fa-solid fa-arrow-right" style="margin-left:5px;"></i>عَوْدَةٌ إِلَى مُحَاوَلَتِي</button>
+<div id="modal-exam-quick-info" class="hidden fixed inset-0 z-[95] flex items-center justify-center p-3 sm:p-6" style="background:rgba(2,32,24,.72);backdrop-filter:blur(3px);">
+    <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden" style="border:3px solid #0B6B4F;position:relative;z-index:96;">
+        <div class="flex justify-between items-center px-5 py-4" style="background:linear-gradient(90deg,#065F46,#047857);color:#FFFBEB;flex-wrap:wrap;gap:10px;position:relative;z-index:97;">
+            <h3 class="font-black text-lg sm:text-xl flex items-center gap-2" style="min-width:0;"><i class="fa-solid fa-lightbulb"></i> <span id="exam-qi-title">المَعْلُومَاتُ السَّرِيعَةُ</span></h3>
+            <button type="button" onclick="closeExamQuickInfo()" class="font-black px-4 py-2 rounded-xl cursor-pointer" style="background:#FFFBEB;color:#065F46;border:0;flex-shrink:0;white-space:nowrap;position:relative;z-index:98;box-shadow:0 2px 8px rgba(0,0,0,.3);"><i class="fa-solid fa-arrow-right" style="margin-left:5px;"></i>عَوْدَةٌ إِلَى مُحَاوَلَتِي</button>
         </div>
         <p style="font-size:12px;font-weight:800;color:#92400E;background:#FFFBEB;border-bottom:2px solid #FDE68A;padding:8px 20px;">تنبيه: عدّاد الوقت مستمر أثناء اطلاعك على المعلومات، وإجاباتك محفوظة كما هي؛ أغلق النافذة لتكمل من نفس السؤال.</p>
         <div class="overflow-y-auto p-4 sm:p-6 flex-grow" style="background:#FFFEF6;">
             <div id="exam-qi-list" class="space-y-3"></div>
             <div id="exam-qi-content" class="hidden"></div>
+        </div>
+        <div class="px-5 py-3 flex justify-center" style="background:#FFFBEB;border-top:2px solid #FDE68A;flex-shrink:0;position:relative;z-index:97;padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));">
+            <button type="button" onclick="closeExamQuickInfo()" class="font-black px-6 py-2.5 rounded-xl cursor-pointer" style="background:#065F46;color:#FFFBEB;border:0;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25);"><i class="fa-solid fa-arrow-right" style="margin-left:5px;"></i>عَوْدَةٌ إِلَى مُحَاوَلَتِي</button>
         </div>
     </div>
 </div>
@@ -936,7 +938,7 @@ select, select option {
     <div class="max-w-6xl mx-auto w-full space-y-6">
         <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-slate-200 flex flex-wrap justify-between items-center gap-4">
             <h2 class="text-2xl font-black text-slate-900 flex items-center gap-3">
-                <i class="fa-solid fa-headset text-teal-600"></i> رَسَائِلُ «مُسَاعِدِكَ الشَّخْصِيِّ»
+                <i class="fa-solid fa-user-gear text-teal-600"></i> رَسَائِلُ «مُسَاعِدِكَ الشَّخْصِيِّ»
             </h2>
             <div class="flex flex-wrap items-center gap-2">
                 <button type="button" onclick="confirmAndSaveAdminSection('messages')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-1.5 shadow cursor-pointer">
@@ -1010,7 +1012,7 @@ select, select option {
                     <button onclick="openAdminSectionPage('view-admin-quickinfo')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-lightbulb text-sky-600 ml-2"></i> المعلومة السريعة</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-students')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-users text-sky-600 ml-2"></i> حسابات الطلاب</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-records')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-chart-bar text-sky-600 ml-2"></i> سجلات النتائج</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
-            <button onclick="openAdminSectionPage('view-admin-messages')" class="p-6 bg-teal-50 rounded-2xl shadow border-2 border-teal-200 hover:border-teal-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-headset text-teal-600 ml-2"></i> رسائل «مساعدك الشخصي» <span id="admin-messages-badge" style="display:none;background:#dc2626;color:#fff;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:900;vertical-align:middle;">0</span></span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
+            <button onclick="openAdminSectionPage('view-admin-messages')" class="p-6 bg-teal-50 rounded-2xl shadow border-2 border-teal-200 hover:border-teal-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-user-gear text-teal-600 ml-2"></i> رسائل «مساعدك الشخصي» <span id="admin-messages-badge" style="display:none;background:#dc2626;color:#fff;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:900;vertical-align:middle;">0</span></span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <!-- زر التصحيح السريع الجديد -->
             <button onclick="openQuickGradingQueue()" class="p-6 bg-amber-50 rounded-2xl shadow border-2 border-amber-200 hover:border-amber-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer">
                 <span><i class="fa-solid fa-bolt text-amber-600 ml-2"></i> التصحيح السريع (المقالي)</span>
@@ -1042,7 +1044,7 @@ select, select option {
             
             <!-- ختم إصدار البناء: للتحقق اليقيني من النسخة المنشورة على الرابط -->
             <div class="bg-sky-50 p-4 rounded-3xl shadow-sm border-2 border-sky-200 flex flex-wrap items-center justify-between gap-2">
-                <span class="font-black text-sky-950 text-sm"><i class="fa-solid fa-fingerprint text-sky-600 ml-1"></i> ختم إصدار المنصة المنشورة</span>
+                <span class="font-black text-sky-950 text-sm"><i class="fa-solid fa-shield-halved text-sky-600 ml-1"></i> ختم إصدار المنصة المنشورة</span>
                 <span id="settings-build-stamp" class="font-black text-sky-900 text-sm bg-white border border-sky-200 rounded-xl px-3 py-1.5">الإصدار 20 — بُني بتاريخ 2026-12-11</span>
             </div>
 
@@ -1051,7 +1053,6 @@ select, select option {
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-bold">
                     <div><label class="block mb-1 text-slate-700">اسم المعلم:</label><input type="text" id="admin-teacher-input" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white"></div>
                     <div><label class="block mb-1 text-slate-700">عنوان الاختبار:</label><input type="text" id="admin-exam-title-input" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white"></div>
-                    <div><label class="block mb-1 text-slate-700">نص زر بدء الاختبار:</label><input type="text" id="admin-start-btn-input" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white"></div>
                     <div><label class="block mb-1 text-slate-700">مسمى التخصص (في الشريط العلوي):</label><input type="text" id="admin-branch-input" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white"></div>
                     <div><label class="block mb-1 text-slate-700">العبارة التشجيعية (أسفل عنوان الاختبار):</label><input type="text" id="admin-exam-subtitle-input" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white"></div>
                                   <div><label class="block mb-1 text-slate-700">رسالة ترحيب البوابة (للطالب):</label><input type="text" id="admin-portal-welcome-input" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white" placeholder="مثال: أَهْلاً بِكَ يَا بَطَل!"></div>
@@ -1091,7 +1092,7 @@ select, select option {
                             <option value="numbers">أرقام فقط (الكل / المنجز / النسبة)</option>
                             <option value="hidden">إخفاء الشريط</option>
                         </select>
-                        <p class="text-[11px] font-bold text-teal-800 mt-1">يظهر في بوابة الطالب بعد اختيار الموضوع، وداخل شاشة التدريب والاختبار أثناء الحل.</p>
+                        <p class="text-[11px] font-bold text-teal-800 mt-1">يظهر في بوابة الطالب بعد اختيار الموضوع، وداخل شاشة التدريب أثناء الحل.</p>
                     </div>
                     <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-200">
                         <label class="block mb-1 text-indigo-900">شكل بطاقة إحصائيات الموضوع في البوابة:</label>
@@ -1304,14 +1305,14 @@ service firebase.storage {
 
                     <!-- المرحلة الرابعة: مخطط بيانات موحد، فحص ذاتي، نسخ احتياطي وسلة مهملات وأرشفة -->
                     <div class="sm:col-span-2 bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-300 space-y-4 mt-2">
-                        <h4 class="font-black text-emerald-950 border-b border-emerald-200 pb-2"><i class="fa-solid fa-screwdriver-wrench text-emerald-700 ml-2" aria-hidden="true"></i> المرحلة الرابعة — مخطط البيانات الموحد والصيانة طويلة الأمد</h4>
+                        <h4 class="font-black text-emerald-950 border-b border-emerald-200 pb-2"><i class="fa-solid fa-gear text-emerald-700 ml-2" aria-hidden="true"></i> المرحلة الرابعة — مخطط البيانات الموحد والصيانة طويلة الأمد</h4>
 
                         <div class="space-y-2">
                             <p class="font-black text-slate-800 text-sm">١) مخطط البيانات الموحد (إصدار 4) والمعرفات الثابتة</p>
                             <p class="text-xs font-bold text-slate-700 leading-relaxed">لكل مرحلة وصف وفرع وموضوع معرف ثابت مشتق من اسمه في سجل معرفات محفوظ مع المنصة وداخل النسخة الاحتياطية الشاملة. الترحيل تدريجي وغير مدمر: تُضاف حقول المعرفات (stageId وgradeId وbranchId وtopicId) إلى جانب الحقول النصية الحالية التي تبقى مفتاح العرض والبحث كما هي، فتتوافق كل النسخ القديمة، ويمكن التراجع الكامل عن الترحيل في أي وقت. قبل أي ترحيل أو تراجع تُحفظ نسخة احتياطية محلية تلقائياً.</p>
                             <p id="p4-schema-status" class="text-xs font-black text-emerald-950 leading-relaxed">حالة المخطط: تُفحص عند فتح الإعدادات.</p>
                             <div class="flex flex-wrap gap-2">
-                                <button type="button" onclick="phase4MigrateTaxonomyIds()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition"><i class="fa-solid fa-fingerprint ml-1" aria-hidden="true"></i> بناء المعرفات والترحيل التدريجي</button>
+                                <button type="button" onclick="phase4MigrateTaxonomyIds()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition"><i class="fa-solid fa-shield-halved ml-1" aria-hidden="true"></i> بناء المعرفات والترحيل التدريجي</button>
                                 <button type="button" onclick="phase4RollbackTaxonomyIds()" class="bg-white hover:bg-emerald-100 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition border border-emerald-300"><i class="fa-solid fa-rotate-left ml-1" aria-hidden="true"></i> التراجع عن ترحيل المعرفات</button>
                                 <button type="button" onclick="phase4DownloadSchemaDoc()" class="bg-white hover:bg-emerald-100 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition border border-emerald-300"><i class="fa-solid fa-file-lines ml-1" aria-hidden="true"></i> تنزيل توثيق المخطط (JSON)</button>
                             </div>
@@ -1321,7 +1322,7 @@ service firebase.storage {
                             <p class="font-black text-slate-800 text-sm">٢) الفحص الذاتي الآلي الدائم</p>
                             <p class="text-xs font-bold text-slate-700 leading-relaxed">يشغّل اختبارات حقيقية على دوال المنصة نفسها ببيانات فحص مؤقتة لا تلمس بياناتك: الاستيراد والتصدير بالصيغ القديمة والجديدة دون تكرار، التصحيح السريع وإعادة حساب الدرجات وانتظار المقالي، حماية الفشل الجزئي، حسم التعارض بالأحدث، خيار يحتوي فاصلة، مسار PDF النصي، وتجهيز ٢٠٠٠ سؤال لفتح التبويبات، وتغطية المعرفات الثابتة، وسلامة البيانات (عنصر ضخم بلا مستند بديل، حذف بشاهد حذف، تعارض إصدارات بين الصيغتين، وسقف سرد ٥٠٠٠ مستند).</p>
                             <div class="flex flex-wrap gap-2 items-center">
-                                <button type="button" onclick="phase4RunSelfChecks()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition"><i class="fa-solid fa-vial-circle-check ml-1" aria-hidden="true"></i> تشغيل الفحص الذاتي الشامل</button>
+                                <button type="button" onclick="phase4RunSelfChecks()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition"><i class="fa-solid fa-circle-check ml-1" aria-hidden="true"></i> تشغيل الفحص الذاتي الشامل</button>
                                 <span id="p4-check-summary" class="text-xs font-black text-slate-700">لم يُشغَّل بعد في هذه الجلسة.</span>
                             </div>
                             <div id="p4-check-results" class="space-y-1.5"></div>
@@ -1357,7 +1358,7 @@ service firebase.storage {
                             <div class="flex flex-wrap gap-2 items-center">
                                 <label for="p4-archive-label" class="text-xs font-black text-slate-700">اسم الفصل:</label>
                                 <input type="text" id="p4-archive-label" class="p-2 rounded-xl border border-emerald-300 bg-white text-xs font-black" placeholder="مثال: الفصل الدراسي الأول 2026">
-                                <button type="button" onclick="phase4ArchiveRecords()" class="bg-amber-600 hover:bg-amber-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition"><i class="fa-solid fa-box-archive ml-1" aria-hidden="true"></i> أرشفة السجلات الحالية</button>
+                                <button type="button" onclick="phase4ArchiveRecords()" class="bg-amber-600 hover:bg-amber-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition"><i class="fa-solid fa-folder-open ml-1" aria-hidden="true"></i> أرشفة السجلات الحالية</button>
                             </div>
                             <div id="p4-archives-list" class="space-y-1.5"></div>
                         </div>
@@ -1909,7 +1910,7 @@ service firebase.storage {
                             <option value="">كل الصفوف</option>
                         </select>
                     </div>
-                    <button type="button" onclick="deleteAllStudents()" class="bg-slate-200 hover:bg-rose-100 text-rose-600 font-bold text-xs px-3 py-2 rounded-xl transition cursor-pointer shrink-0">حذف جميع الطلاب</button>
+                    <button type="button" onclick="deleteAllStudents()" class="bg-slate-200 hover:bg-rose-100 text-rose-600 font-bold text-xs px-3 py-2 rounded-xl transition cursor-pointer shrink-0"><i class="fa-solid fa-trash"></i> حذف جميع الطلاب</button>
                 </div>
 
                 <div class="overflow-x-auto border rounded-2xl bg-white">
@@ -2435,7 +2436,7 @@ service firebase.storage {
                     <i class="fa-solid fa-eye text-amber-500"></i> مُعَايَنَةُ الْمُحْتَوَى
                 </h2>
                 <div class="flex gap-2 items-center flex-wrap">
-                   <button type="button" onclick="openAdminSectionPage('view-admin-quickinfo')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold px-3 py-2.5 rounded-xl text-xs cursor-pointer shadow flex items-center gap-1.5"><i class="fa-solid fa-arrow-right"></i> عَوْدَةٌ لِلْمَعْلُومَاتِ السَّرِيعَةِ</button>
+                   <button type="button" id="preview-back-btn" onclick="openAdminSectionPage('view-admin-quickinfo')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold px-3 py-2.5 rounded-xl text-xs cursor-pointer shadow flex items-center gap-1.5"><i class="fa-solid fa-arrow-right"></i> عَوْدَةٌ لِلْمَعْلُومَاتِ السَّرِيعَةِ</button>
                     <button type="button" onclick="showAdminDashboardPage()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-3 py-2.5 rounded-xl text-xs cursor-pointer shadow flex items-center gap-1.5"><i class="fa-solid fa-gauge"></i> الْإِدَارَةُ</button>
                 </div>
             </div>
@@ -2629,14 +2630,14 @@ service firebase.storage {
         @media (prefers-reduced-motion: reduce){#assistant-fab{transition:none;}}
     </style>
     <button type="button" id="assistant-fab" onclick="toggleAssistantPanel()" aria-label="مساعدك الشخصي: اطرح سؤالاً أو اطلب التسجيل">
-        <i class="fa-solid fa-headset" aria-hidden="true" style="font-size:20px;"></i>
+        <i class="fa-solid fa-user-gear" aria-hidden="true" style="font-size:20px;"></i>
         <span>مساعدك الشخصي</span>
         <span id="assistant-fab-badge">0</span>
     </button>
     <div id="assistant-panel" role="dialog" aria-label="مساعدك الشخصي">
         <div style="background:linear-gradient(135deg,#0d9488,#0369a1);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <div>
-                <div style="font-weight:900;font-size:17px;"><i class="fa-solid fa-headset" style="margin-left:6px;"></i>مساعدك الشخصي</div>
+                <div style="font-weight:900;font-size:17px;"><i class="fa-solid fa-user-gear" style="margin-left:6px;"></i>مساعدك الشخصي</div>
                 <div id="assistant-panel-sub" style="font-size:12px;font-weight:700;opacity:.92;">اطرح سؤالك وسيرد عليك المعلم هنا</div>
             </div>
             <button type="button" onclick="toggleAssistantPanel(false)" aria-label="إغلاق المساعد" style="background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer;flex-shrink:0;"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
@@ -2677,7 +2678,7 @@ service firebase.storage {
                     <textarea id="asst-text" class="asst-input" rows="3" maxlength="1000" placeholder="اكتب سؤالك أو طلبك هنا…"></textarea>
                     <div style="font-size:11px;font-weight:700;color:#94a3b8;text-align:left;"><span id="asst-text-count">0</span>/1000</div>
                 </div>
-                <button type="submit" id="asst-send-btn" style="background:#0d9488;color:#fff;font-weight:900;font-size:15px;padding:12px;border:0;border-radius:12px;cursor:pointer;box-shadow:0 4px 10px rgba(13,148,136,.3);"><i class="fa-solid fa-paper-plane" style="margin-left:6px;"></i>إرسال الرسالة</button>
+                <button type="submit" id="asst-send-btn" style="background:#0d9488;color:#fff;font-weight:900;font-size:15px;padding:12px;border:0;border-radius:12px;cursor:pointer;box-shadow:0 4px 10px rgba(13,148,136,.3);"><i class="fa-solid fa-arrow-up-right-from-square" style="margin-left:6px;"></i>إرسال الرسالة</button>
             </form>
             <div id="assistant-followup" style="border-top:2px solid #f1f5f9;padding-top:12px;display:none;flex-direction:column;gap:9px;">
                 <div style="font-size:13px;font-weight:900;color:#334155;">أرسلت رسالة من قبل؟ اعرض رد المعلم:</div>
@@ -3292,14 +3293,42 @@ function adminCredentialsMatch(user, password, record) {
 
 
 // ---------- محرك الحفظ السحابي الموحد: تجزئة بالحجم + جيل جديد + اعتماد أخير ----------
+// قاطع تهدئة حصة Firestore: عند تجاوز الحصة تُوقَف كل المحاولات السحابية
+// دفعة واحدة لفترة تهدئة بدل إعادة المحاولة بعنف وتكرار الطلبات، وتظهر
+// رسالة هادئة واحدة فقط توضح أن الحفظ محلي وأن المزامنة تعود تلقائياً
+// عند تجدد الحصة، ثم يُرفع الحظر تلقائياً بانقضاء الفترة.
+window._cloudQuotaBlockedUntil = 0;
+window._cloudQuotaNoticeShown = false;
+function isCloudQuotaError(e) {
+    const s = String((e && e.code) || '') + ' ' + String((e && e.message) || (e == null ? '' : e));
+    return /resource-exhausted|quota/i.test(s);
+}
+function cloudQuotaBlocked() {
+    const u = window._cloudQuotaBlockedUntil || 0;
+    if (!u) return false;
+    if (Date.now() < u) return true;
+    window._cloudQuotaBlockedUntil = 0;
+    window._cloudQuotaNoticeShown = false;
+    return false;
+}
+function noteCloudQuotaError(e) {
+    if (!isCloudQuotaError(e)) return false;
+    const until = Date.now() + 15 * 60 * 1000;
+    if (until > (window._cloudQuotaBlockedUntil || 0)) window._cloudQuotaBlockedUntil = until;
+    if (!window._cloudQuotaNoticeShown) {
+        window._cloudQuotaNoticeShown = true;
+        try { showPlatformToast('تنبيه هادئ: تجاوزت المنصة حصة Firestore اليومية مؤقتاً، فتوقّفت المحاولات السحابية حتى لا تتكرر الطلبات. بياناتك تُحفَظ محلياً على هذا الجهاز بأمان، وستعود المزامنة السحابية تلقائياً عند تجدد الحصة؛ أعد فتح المنصة لاحقاً ليكتمل الحفظ السحابي.', 'warn'); } catch (err) {}
+    }
+    return true;
+}
 function cloudAvailable() {
-    return !!(window.firebaseLoadedSuccessfully && window.firebaseDb && window.firebaseDoc && window.firebaseGetDoc && window.firebaseSetDoc);
+    return !cloudQuotaBlocked() && !!(window.firebaseLoadedSuccessfully && window.firebaseDb && window.firebaseDoc && window.firebaseGetDoc && window.firebaseSetDoc);
 }
 function enqueueCloudSave(taskFn) {
     _cloudWorkBegin();
     const run = () => Promise.resolve().then(taskFn).then(
         v => { _cloudWorkEnd(); return v; },
-        e => { _cloudWorkEnd(); throw e; }
+        e => { _cloudWorkEnd(); noteCloudQuotaError(e); throw e; }
     );
     _cloudSaveQueue = _cloudSaveQueue.then(run, run);
     return _cloudSaveQueue;
@@ -4309,11 +4338,16 @@ async function cloudLoadLegacyCollection(name) {
 async function cloudLoadCollection(name) {
     if (!cloudAvailable()) return null;
     let itemList = null;
-    try { itemList = await itemDocsLoadCollection(name); } catch (e) { console.warn('item docs load', name, e); }
+    try { itemList = await itemDocsLoadCollection(name); } catch (e) { console.warn('item docs load', name, e); noteCloudQuotaError(e); }
     let legacyList = null;
     let legacyError = null;
-    try { legacyList = await cloudLoadLegacyCollection(name); } catch (e) { legacyError = e; }
+    // عند تجاوز الحصة لا تُقرأ الصيغة القديمة أيضاً: فشل قراءة واحدة يكفي،
+    // فلا تتضاعف الطلبات على حصة مستنفدة أصلاً.
+    if (!cloudQuotaBlocked()) {
+        try { legacyList = await cloudLoadLegacyCollection(name); } catch (e) { legacyError = e; noteCloudQuotaError(e); }
+    }
     if (!itemList && !legacyList) {
+        if (cloudQuotaBlocked()) throw new Error('Firestore quota exceeded (resource-exhausted): أُوقف التحميل السحابي مؤقتاً وستُعرض النسخة المحلية.');
         if (legacyError) throw legacyError;
         return null;
     }
@@ -4416,6 +4450,9 @@ async function cloudLoadSettings() {
 }
 function cloudErrorMessage(e, sectionLabel) {
     const raw = String((e && e.message) || e || '');
+    if (isCloudQuotaError(e)) {
+        return 'تجاوزت المنصة حصة Firestore اليومية مؤقتاً؛ حُفظت بيانات «' + sectionLabel + '» محلياً على هذا الجهاز، وستعود المزامنة السحابية تلقائياً عند تجدد الحصة.';
+    }
     if (/PERMISSION_DENIED|permission|403/i.test(raw)) {
         return 'تعذر الحفظ السحابي لقسم «' + sectionLabel + '»: قواعد Firestore ترفض الكتابة حالياً. بياناتك محفوظة محلياً؛ راجع قواعد الأمان في Firebase ثم أعد الحفظ.';
     }
@@ -4460,7 +4497,7 @@ async function saveCollectionWithUi(name, label, items, localKey) {
         toggleCloudLoading(false);
         allowCloudLoadingOverlay = false;
         console.error('saveCollectionWithUi', name, e);
-        showPlatformToast(cloudErrorMessage(e, label), 'error');
+        if (!noteCloudQuotaError(e)) showPlatformToast(cloudErrorMessage(e, label), 'error');
         throw e;
     }
 }
@@ -4489,6 +4526,19 @@ function normalizeEssayGradeValue(item) {
     const n = parseFloat(v);
     if (!isFinite(n)) return null;
     return Math.min(Math.max(n, 0), maxScore);
+}
+// تحقق صارم من درجة مقالية يكتبها المعلم يدوياً: تُرفض الفارغة وغير الرقمية
+// وأي درجة خارج الحد [صفر، الدرجة القصوى] برسالة واضحة، ولا تتحول بصمت
+// إلى صفر كما كان يحدث مع (parseFloat(...) || 0)، حتى لا يفقد طالب درجته بخطأ كتابة.
+function parseEssayGradeInput(value, maxScore) {
+    const max = parseFloat(maxScore) || 1;
+    if (value === null || value === undefined || String(value).trim() === '') {
+        return { ok: false, error: 'أدخل الدرجة المستحقة أولاً قبل الاعتماد.' };
+    }
+    const n = Number(String(value).trim().replace(/,/g, '.'));
+    if (!isFinite(n)) return { ok: false, error: 'الدرجة يجب أن تكون رقماً (مثال: 1 أو 0.5 أو 2.5).' };
+    if (n < 0 || n > max) return { ok: false, error: 'الدرجة يجب أن تكون بين صفر والدرجة القصوى لهذا السؤال (' + max + ').' };
+    return { ok: true, grade: Math.round(n * 100) / 100, maxScore: max };
 }
 function recalcRecordGrading(rec) {
     if (!rec || typeof rec !== 'object') return rec;
@@ -6344,8 +6394,8 @@ function renderPassagesTable() {
                 <td class="p-3 text-center font-black">${item.type === 'essay_standalone' ? '-' : (item.questions ? item.questions.length : 0)}</td>
                 <td class="p-3 text-center">
                     <div class="flex items-center justify-center gap-1 flex-wrap">
-                        <button type="button" onclick="togglePassageActivation(${globalIdx})" class="px-2 py-1 rounded-lg font-extrabold ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} cursor-pointer" title="تفعيل أو إخفاء العنصر">${isActive ? 'مفعل' : 'مخفي'}</button>
-                        <button type="button" onclick="togglePassageTashkeel(${globalIdx})" class="px-2 py-1 rounded-lg font-extrabold ${isTashkeel ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-600'} cursor-pointer" title="التشكيل">${isTashkeel ? 'تشكيل' : 'بدون'}</button>
+                        <button type="button" onclick="togglePassageActivation(${globalIdx})" class="px-2 py-1 rounded-lg font-extrabold ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} cursor-pointer" title="تفعيل أو إخفاء العنصر">${isActive ? '<i class="fa-solid fa-eye"></i> مفعل' : '<i class="fa-solid fa-eye-slash"></i> مخفي'}</button>
+                        <button type="button" onclick="togglePassageTashkeel(${globalIdx})" class="px-2 py-1 rounded-lg font-extrabold ${isTashkeel ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-600'} cursor-pointer" title="التشكيل">${isTashkeel ? '<i class="fa-solid fa-check"></i> تشكيل' : '<i class="fa-solid fa-xmark"></i> بدون'}</button>
                         
                         <!-- 💡 زر التحكم السريع في معالجة الأخطاء الذكية للفقرة -->
                         <button type="button" onclick="togglePassageCorrection(${globalIdx})" class="px-2 py-1 rounded-lg font-extrabold ${isCorrectionActive ? 'bg-indigo-100 text-indigo-900' : 'bg-rose-50 text-rose-700 border border-rose-200'} cursor-pointer" title="تبديل وضع معالجة الأخطاء الذكية">${isCorrectionActive ? 'معالجة ذكية' : 'مطابقة حرفية'}</button>
@@ -6455,6 +6505,11 @@ function previewPassageItem(idx) {
     html += `</div>`;
 
     document.getElementById('preview-card-body-view').innerHTML = html;
+    const backBtn = document.getElementById('preview-back-btn');
+    if (backBtn) {
+        backBtn.innerHTML = '<i class="fa-solid fa-arrow-right"></i> عَوْدَةٌ إِلَى إِدَارَةِ الْفِقَرَاتِ وَالْمَقَالِي';
+        backBtn.onclick = () => openAdminSectionPage('view-admin-passages');
+    }
     openAdminSectionPage('view-admin-preview-card');
 }
 
@@ -6758,6 +6813,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return { name, status: value === null || value === undefined ? 'missing' : 'cloud', value: value === undefined ? null : value };
         } catch (e) {
             console.warn('cloud load', name, e);
+            noteCloudQuotaError(e);
             return { name, status: 'failed', value: null, error: e };
         } finally {
             doneSections++;
@@ -6899,7 +6955,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (failedLabels.length) {
         // قسم «الفقرات النصية» محذوف من الواجهة والإدارة (الإصدار 20) فلا يُذكر في التنبيه، وبياناته القديمة تُقرأ للتوافق فقط.
         const unique = Array.from(new Set(failedLabels)).filter(l => l !== 'الفقرات النصية');
-        if (unique.length) showPlatformToast('تعذر تحميل أقسام من السحابة (' + unique.join('، ') + ')، فعُرضت نسختها المحلية إن وجدت. لن تُكتب بيانات افتراضية فوق بياناتها السحابية؛ أعد فتح المنصة عند عودة الاتصال.', 'warn');
+        if (unique.length && !cloudQuotaBlocked()) showPlatformToast('تعذر تحميل أقسام من السحابة (' + unique.join('، ') + ')، فعُرضت نسختها المحلية إن وجدت. لن تُكتب بيانات افتراضية فوق بياناتها السحابية؛ أعد فتح المنصة عند عودة الاتصال.', 'warn');
     }
 }
 
@@ -7813,7 +7869,7 @@ async function showPortalTab(tabName) {
     wrapper.classList.add('justify-start');
     contentArea.classList.remove('hidden');
 
-    const sectionTitles = { 'expl': 'الشُّرُوحَاتُ وَالْقَوَاعِدُ', 'exam': 'التَّدْرِيبَاتُ وَالِاخْتِبَارَاتُ', 'monthly-exams': 'الِامْتِحَانَاتُ الشَّهْرِيَّةُ', 'records': 'سِجِلُّ الِاخْتِبَارَاتِ' };
+    const sectionTitles = { 'expl': 'الشُّرُوحَاتُ وَالْقَوَاعِدُ', 'exam': 'تَدْرِيبٌ عَلَى مَوْضُوعٍ مُحَدَّدٍ', 'monthly-exams': 'الِامْتِحَانَاتُ الشَّهْرِيَّةُ', 'records': 'سِجِلُّ الِاخْتِبَارَاتِ' };
     const titleEl = document.getElementById('portal-section-title');
     if (titleEl) titleEl.textContent = sectionTitles[tabName] || '';
 
@@ -7947,9 +8003,11 @@ function populatePortalTopics(type, branch) {
 // 6. أحداث اختيار الموضوع 
 function onPortalTopicChange(type) {
     const topic = document.getElementById(`portal-${type}-topic`).value;
+    // لقسم التدريب زر الإجراء هو «ابدأ التدريب» نفسه (portal-train-btn)؛
+    // زر الاختبار القديم (portal-exam-btn) حُذف نهائياً فلا وجود له.
     const actionBtn = document.getElementById(`portal-${type}-btn`);
     if (topic) {
-        actionBtn.classList.remove('hidden');
+        if (actionBtn) actionBtn.classList.remove('hidden');
         if (type === 'exam') { const tb = document.getElementById('portal-train-btn'); if (tb) tb.classList.remove('hidden'); }
         if (type === 'exam' || type === 'train') {
             updatePortalTopicBankCard(type);
@@ -7958,7 +8016,7 @@ function onPortalTopicChange(type) {
             updateExplSummary();
         }
     } else {
-        actionBtn.classList.add('hidden');
+        if (actionBtn) actionBtn.classList.add('hidden');
         if (type === 'exam') { const tb = document.getElementById('portal-train-btn'); if (tb) tb.classList.add('hidden'); }
         if (type === 'exam' || type === 'train') {
             const card = document.getElementById(type === 'train' ? 'portal-train-stats-card' : 'portal-topic-bank-stats-card');
@@ -8225,19 +8283,22 @@ function backToPortalFromResult() {
 
 // 10. تشغيل الاختبار (النسخة النهائية والهيكلية الصارمة للترتيب)
 async function startQuiz(mode) {
-    mode = mode === 'train' ? 'train' : 'exam';
+    // زر واحد فقط: «ابدأ التدريب»؛ حُذف زر «ابدأ الاختبار» نهائياً،
+    // والتدريب يعمل بخصائص الاختبار كاملة (عدد أسئلة وزمن محددان
+    // ودرجة تُحفظ في سجل النتائج مع المراجعة وPDF).
+    mode = 'train';
     document.body.style.overscrollBehaviorY = 'none'; // 💡 قفل سحب الشاشة وتحديثها أثناء الاختبار
 
     const name = currentStudentSession.name;
     const stage = currentStudentSession.stage;
     const grade = currentStudentSession.grade;
-    // التبويب واحد «التدريبات والاختبارات»: الفرع والموضوع يُقرآن من
-    // اختيارات القسم الموحد سواء بدأ الطالب تدريباً أم اختباراً.
+    // تبويب «تدريب على موضوع محدد»: الفرع والموضوع يُقرآن من
+    // اختيارات القسم.
     const branchSel = document.getElementById('portal-exam-branch');
     const branch = (!branchSel.classList.contains('hidden')) ? branchSel.value : "";
     const topic = document.getElementById('portal-exam-topic').value;
 
-    if (!topic) { showPlatformToast(mode === 'train' ? "يرجى اختيار الموضوع لبدء التدريب." : "يرجى اختيار الموضوع لبدء الاختبار."); return; }
+    if (!topic) { showPlatformToast("يرجى اختيار الموضوع لبدء التدريب."); return; }
 
     // إجابات أسئلة هذا الموضوع فقط تُجلب الآن (فردياً) لغرض التصحيح،
     // ولا تُجلب إجابات المنصة كلها لأي زائر عند فتح الصفحة.
@@ -8529,9 +8590,8 @@ window.restartHome = async function() {
                     if (timerSeconds <= 0) { 
                         clearInterval(quizState.timerInterval); 
                         quizState.timerInterval = null;
-                        if (quizState && quizState.mode === 'train') { showPlatformToast("انتهى الزمن المقترح للتدريب؛ تابع على مهلك أو أنهِ التدريب بزر التسليم."); if (display) display.textContent = "انتهى الزمن المقترح"; }
-                        else { showPlatformToast("انتهى الوقت!"); 
-                        finishQuizSubmission(); } 
+                        showPlatformToast("انتهى الوقت!"); 
+                        finishQuizSubmission(); 
                     } else { 
                         let mins = Math.floor(timerSeconds / 60); 
                         let secs = timerSeconds % 60; 
@@ -8702,6 +8762,12 @@ window.restartHome = async function() {
                 validAnswers = [String(q.ans).trim().toLowerCase()];
             }
 
+            // نموذج الإجابة المعروض للمعلم والطالب هو كل النماذج المقبولة بنصها
+            // الأصلي، لا النموذج الأول فقط، حتى يراه مصحح «التصحيح السريع» كاملاً
+            let modelDisplayText = (Array.isArray(q.modelAnswers) && q.modelAnswers.length)
+                ? q.modelAnswers.map(a => String(a || '').trim()).filter(Boolean).join(' أو ') : '';
+            if (modelDisplayText) correctAnswerText = modelDisplayText;
+
             let matchedModel = validAnswers.length > 0 && validAnswers.some(ansOpt => ansOpt === cleanUserAns);
 
             if (matchedModel) {
@@ -8783,20 +8849,19 @@ window.restartHome = async function() {
         breakdown: breakdownDetails 
     };
 
-    const isTrainAttempt = quizState.mode === 'train';
+    // نتيجة التدريب تُحفظ في سجل النتائج دائماً (بخصائص الاختبار
+    // القديم المحذوف)، فتظهر في سجل الطالب ومراجعة الإجابات وPDF.
     let existingRecords = [];
     try {
         existingRecords = safeLocalGetJSON('studentRecords', null) || [];
     } catch(e) {
         existingRecords = studentRecords || [];
     }
-    
-    if (!isTrainAttempt) {
-        existingRecords.unshift(newRecord);
-        window.__lastFinishedRecordId = newRecord.id;
-        studentRecords = existingRecords;
-        safeLocalSet('studentRecords', JSON.stringify(studentRecords));
-    }
+
+    existingRecords.unshift(newRecord);
+    window.__lastFinishedRecordId = newRecord.id;
+    studentRecords = existingRecords;
+    safeLocalSet('studentRecords', JSON.stringify(studentRecords));
 
     // 💡 إخفاء شاشة الاختبار وإظهار شاشة النتيجة بوضوح تام لمنع الشاشة البيضاء
     const viewQuiz = document.getElementById('view-quiz');
@@ -8822,7 +8887,6 @@ window.restartHome = async function() {
 
     const passFailEl = document.getElementById('res-pass-fail');
     passFailEl.textContent = examStatus;
-    if (isTrainAttempt) passFailEl.textContent = 'نتيجة التدريب — لا تُحفظ في سجل النتائج';
 
     const resMsg = document.getElementById('res-msg');
     const iconContainer = document.getElementById('res-icon-container');
@@ -8850,11 +8914,6 @@ window.restartHome = async function() {
         document.getElementById('cert-btn-container').classList.remove('hidden');
     }
 
-    if (isTrainAttempt) {
-        document.getElementById('cert-btn-container').classList.add('hidden');
-        resMsg.innerHTML = 'أنهيتَ جولة تدريب بتصحيح فوري؛ هذه النتيجة للتدريب فقط ولا تُسجَّل في سجل نتائجك.<br><span class="font-black">درجتك في التدريب: ' + finalScore + ' من ' + totalQuestionsCount + ' (' + finalPct + '٪)</span>';
-    }
-
     const pdfBtn = document.getElementById('student-pdf-btn');
     if (pdfBtn) {
         if (appSettings.enableStudentPDF !== false) { 
@@ -8864,7 +8923,7 @@ window.restartHome = async function() {
         }
     }
 
-    if (!isTrainAttempt) setTimeout(() => { saveStudentRecordsBackground(); }, 10);
+    setTimeout(() => { saveStudentRecordsBackground(); }, 10);
 }
 
 async function applyManualEssayGrade(recordId, questionIndex, scoreVal, maxVal) {
@@ -9409,9 +9468,9 @@ async function confirmAndSaveAdminSection(sectionType) {
                 let gradesHtml = '';
                 stagesData[stage].forEach((grade, gIdx) => {
                     const isGradeActive = gradeStatus[`${stage}_${grade}`] !== false;
-                    gradesHtml += `<div class="flex items-center justify-between bg-white p-2.5 rounded-xl border text-xs my-1.5 shadow-sm"><div class="flex items-center gap-2"><button type="button" onclick="toggleGradeActivation(${jsStringArg(stage)}, ${jsStringArg(grade)})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isGradeActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-500'}">${isGradeActive ? 'مفعل' : 'مخفي'}</button><span class="font-bold text-slate-800">${escapeHTML(grade)}</span></div><div class="flex gap-1"><button type="button" onclick="moveGrade(${jsStringArg(stage)}, ${gIdx}, -1)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded text-xs" title="رفع الصف في الترتيب"><i class="fa-solid fa-arrow-up"></i> رفع</button><button type="button" onclick="moveGrade(${jsStringArg(stage)}, ${gIdx}, 1)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded text-xs" title="خفض الصف في الترتيب"><i class="fa-solid fa-arrow-down"></i> خفض</button><button type="button" onclick="openEditGradeModal(${jsStringArg(stage)}, ${jsStringArg(grade)})" class="bg-amber-500 text-white px-2 py-1 rounded text-xs">تعديل</button><button type="button" onclick="deleteGrade(${jsStringArg(stage)}, ${jsStringArg(grade)})" class="bg-rose-500 text-white px-2 py-1 rounded text-xs" title="حذف الصف"><i class="fa-solid fa-trash"></i> حذف</button></div></div>`;
+                    gradesHtml += `<div class="flex items-center justify-between bg-white p-2.5 rounded-xl border text-xs my-1.5 shadow-sm"><div class="flex items-center gap-2"><button type="button" onclick="toggleGradeActivation(${jsStringArg(stage)}, ${jsStringArg(grade)})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isGradeActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-500'}">${isGradeActive ? '<i class="fa-solid fa-eye"></i> مفعل' : '<i class="fa-solid fa-eye-slash"></i> مخفي'}</button><span class="font-bold text-slate-800">${escapeHTML(grade)}</span></div><div class="flex gap-1"><button type="button" onclick="moveGrade(${jsStringArg(stage)}, ${gIdx}, -1)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded text-xs" title="رفع الصف في الترتيب"><i class="fa-solid fa-arrow-up"></i> رفع</button><button type="button" onclick="moveGrade(${jsStringArg(stage)}, ${gIdx}, 1)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded text-xs" title="خفض الصف في الترتيب"><i class="fa-solid fa-arrow-down"></i> خفض</button><button type="button" onclick="openEditGradeModal(${jsStringArg(stage)}, ${jsStringArg(grade)})" class="bg-amber-500 text-white px-2 py-1 rounded text-xs"><i class="fa-solid fa-pen"></i> تعديل</button><button type="button" onclick="deleteGrade(${jsStringArg(stage)}, ${jsStringArg(grade)})" class="bg-rose-500 text-white px-2 py-1 rounded text-xs" title="حذف الصف"><i class="fa-solid fa-trash"></i> حذف</button></div></div>`;
                 });
-                container.innerHTML += `<div class="bg-sky-50 p-4 rounded-xl border-2 border-sky-200 mb-3 space-y-2"><div class="flex justify-between items-center border-b pb-2"><div class="flex items-center gap-2"><button type="button" onclick="toggleStageActivation(${jsStringArg(stage)})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isStageActive ? 'bg-sky-200 text-sky-900' : 'bg-slate-300 text-slate-600'}">${isStageActive ? 'مفعلة' : 'مخفية'}</button><h4 class="font-black text-sky-950">${escapeHTML(stage)}</h4></div><div class="flex gap-1"><button type="button" onclick="moveStage(${sIdx}, -1)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded text-xs" title="رفع المرحلة في الترتيب"><i class="fa-solid fa-arrow-up"></i> رفع</button><button type="button" onclick="moveStage(${sIdx}, 1)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded text-xs" title="خفض المرحلة في الترتيب"><i class="fa-solid fa-arrow-down"></i> خفض</button><button type="button" onclick="openAddGradeModal(${jsStringArg(stage)})" class="bg-sky-600 text-white px-2 py-1 rounded text-xs">إضافة صف</button><button type="button" onclick="deleteStage(${jsStringArg(stage)})" class="bg-rose-600 text-white px-2 py-1 rounded text-xs" title="حذف المرحلة"><i class="fa-solid fa-trash"></i> حذف</button></div></div>${gradesHtml || '<p class="text-slate-400 text-xs">لا توجد صفوف مضافة.</p>'}</div>`;
+                container.innerHTML += `<div class="bg-sky-50 p-4 rounded-xl border-2 border-sky-200 mb-3 space-y-2"><div class="flex justify-between items-center border-b pb-2"><div class="flex items-center gap-2"><button type="button" onclick="toggleStageActivation(${jsStringArg(stage)})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isStageActive ? 'bg-sky-200 text-sky-900' : 'bg-slate-300 text-slate-600'}">${isStageActive ? '<i class="fa-solid fa-eye"></i> مفعلة' : '<i class="fa-solid fa-eye-slash"></i> مخفية'}</button><h4 class="font-black text-sky-950">${escapeHTML(stage)}</h4></div><div class="flex gap-1"><button type="button" onclick="moveStage(${sIdx}, -1)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded text-xs" title="رفع المرحلة في الترتيب"><i class="fa-solid fa-arrow-up"></i> رفع</button><button type="button" onclick="moveStage(${sIdx}, 1)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1 rounded text-xs" title="خفض المرحلة في الترتيب"><i class="fa-solid fa-arrow-down"></i> خفض</button><button type="button" onclick="openAddGradeModal(${jsStringArg(stage)})" class="bg-sky-600 text-white px-2 py-1 rounded text-xs"><i class="fa-solid fa-plus"></i> إضافة صف</button><button type="button" onclick="deleteStage(${jsStringArg(stage)})" class="bg-rose-600 text-white px-2 py-1 rounded text-xs" title="حذف المرحلة"><i class="fa-solid fa-trash"></i> حذف</button></div></div>${gradesHtml || '<p class="text-slate-400 text-xs">لا توجد صفوف مضافة.</p>'}</div>`;
             });
         }
         function toggleStageActivation(stage) { gradeStatus[`stage_active_${stage}`] = gradeStatus[`stage_active_${stage}`] === false ? true : false; saveState(); renderAdminStagesList(); }
@@ -9456,7 +9515,7 @@ async function confirmAndSaveAdminSection(sectionType) {
                 htmlString += `<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-white p-3.5 rounded-xl border text-xs my-2 shadow-sm gap-2">
                     <div class="flex flex-col gap-1.5 flex-grow">
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="toggleBranchVisibility(${globalIdx})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isActive ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200 text-slate-500'}">${isActive ? 'مفعل' : 'مخفي'}</button>
+                            <button type="button" onclick="toggleBranchVisibility(${globalIdx})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isActive ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200 text-slate-500'}">${isActive ? '<i class="fa-solid fa-eye"></i> مفعل' : '<i class="fa-solid fa-eye-slash"></i> مخفي'}</button>
                             <span class="font-black text-indigo-950 text-sm">${escapeHTML(b.branch)}</span>
                         </div>
                         <div class="flex flex-wrap gap-1">${targetsHtml}</div>
@@ -9539,7 +9598,7 @@ async function confirmAndSaveAdminSection(sectionType) {
                 htmlString += `<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-white p-3.5 rounded-xl border text-xs my-2 shadow-sm gap-2">
                     <div class="flex flex-col gap-1.5 flex-grow">
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="toggleTopicVisibility(${globalIdx})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-500'}">${isActive ? 'مفعل' : 'مخفي'}</button>
+                            <button type="button" onclick="toggleTopicVisibility(${globalIdx})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-500'}">${isActive ? '<i class="fa-solid fa-eye"></i> مفعل' : '<i class="fa-solid fa-eye-slash"></i> مخفي'}</button>
                             <span class="font-black text-emerald-950 text-sm">${escapeHTML(t.topic)}</span>
                         </div>
                         <div class="flex flex-wrap gap-1">${targetsHtml}</div>
@@ -9666,7 +9725,7 @@ function renderAdminQuestionsList() {
     if (!fGrade) {
         container.innerHTML = `
             <div class="bg-amber-50 p-8 rounded-3xl border-2 border-amber-300 text-center space-y-3 shadow-sm w-full">
-                <div class="text-amber-600 text-3xl"><i class="fa-solid fa-filter-circle-exclamation"></i></div>
+                <div class="text-amber-600 text-3xl"><i class="fa-solid fa-filter"></i></div>
                 <h4 class="font-black text-amber-950 text-base sm:text-lg">يرجى اختيار "المرحلة" و"الصف الدراسي" على الأقل</h4>
                 <p class="text-xs sm:text-sm font-bold text-slate-600">لتسريع التصفح، وتسهيل مهام (التصدير والاستيراد لصف كامل بكافة فروعه وموضوعاته)، يرجى تحديد الصف المطلوب أولاً.</p>
             </div>
@@ -9707,7 +9766,7 @@ function renderAdminQuestionsList() {
                     <div class="bg-white px-3.5 py-2.5 rounded-xl border-2 border-sky-200 font-black text-xs text-sky-900 shadow-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-calculator text-sky-600"></i>
                         <span>الأسئلة المعروضة:</span>
-                        <span class="bg-sky-600 text-white px-2 py-0.5 rounded-lg">${questionsCount}</span>
+                        <span id="admin-questions-shown-count" class="bg-sky-600 text-white px-2 py-0.5 rounded-lg">${questionsCount}</span>
                         <span class="text-slate-500">الصفحة ${currentAdminQuestionsPage} من ${totalPages}</span>
                     </div>
                     <button type="button" onclick="exportTopicQuestionsJson()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl cursor-pointer shadow transition flex items-center gap-1.5"><i class="fa-solid fa-download"></i> تصدير (JSON)</button>
@@ -9833,9 +9892,9 @@ async function deleteBatchRow(rowId) {
     if (!row) return;
     const qIndex = parseInt(row.dataset.qIndex || '-1');
     // صف جديد لم يُحفظ بعد: إزالته من الواجهة تكفي
-    if (qIndex < 0) { row.remove(); updateBatchRowNumbers(); return; }
+    if (qIndex < 0) { row.remove(); updateBatchRowNumbers(); bumpAdminQuestionsCounter(-1); return; }
     const victim = questionBank[qIndex];
-    if (!victim) { row.remove(); updateBatchRowNumbers(); return; }
+    if (!victim) { row.remove(); updateBatchRowNumbers(); bumpAdminQuestionsCounter(-1); return; }
     // حذف منفرد مؤكَّد وقابل للاستعادة: لا حذف صامت بعد الآن
     if (!(await platformConfirm('سيُحذف هذا السؤال وينتقل إلى سلة المهملات، ويمكنك استعادته منها لاحقاً. متابعة؟'))) return;
     // مزامنة تعديلات الصفحة الحالية أولاً حتى لا تضيع، ثم تحديد موضع
@@ -9959,8 +10018,8 @@ function createBatchQuestionRowElement(qData = null, originalIdx = -1) {
 
             <!-- القسم الأيسر: أزرار التحكم السريعة -->
             <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
-                <button type="button" onclick="toggleBatchRowActiveState('${rowId}')" class="batch-quick-active-btn px-3 py-1.5 rounded-xl text-xs font-black transition ${isActive ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-rose-100 text-rose-800 border border-rose-300'}" title="تفعيل أو تعطيل">${isActive ? 'مفعل' : 'مخفي'}</button>
-                <button type="button" onclick="toggleBatchRowTashkeelState('${rowId}')" class="batch-quick-tashkeel-btn px-3 py-1.5 rounded-xl text-xs font-black transition ${isTashkeel ? 'bg-indigo-100 text-indigo-800 border border-indigo-300' : 'bg-slate-200 text-slate-600 border border-slate-300'}" title="التشكيل">${isTashkeel ? 'تشكيل' : 'بدون'}</button>
+                <button type="button" onclick="toggleBatchRowActiveState('${rowId}')" class="batch-quick-active-btn px-3 py-1.5 rounded-xl text-xs font-black transition ${isActive ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-rose-100 text-rose-800 border border-rose-300'}" title="تفعيل أو تعطيل">${isActive ? '<i class="fa-solid fa-eye"></i> مفعل' : '<i class="fa-solid fa-eye-slash"></i> مخفي'}</button>
+                <button type="button" onclick="toggleBatchRowTashkeelState('${rowId}')" class="batch-quick-tashkeel-btn px-3 py-1.5 rounded-xl text-xs font-black transition ${isTashkeel ? 'bg-indigo-100 text-indigo-800 border border-indigo-300' : 'bg-slate-200 text-slate-600 border border-slate-300'}" title="التشكيل">${isTashkeel ? '<i class="fa-solid fa-check"></i> تشكيل' : '<i class="fa-solid fa-xmark"></i> بدون'}</button>
                 <button type="button" onclick="moveBatchRow('${rowId}', -1)" class="bg-white hover:bg-slate-100 text-slate-700 px-2.5 py-2 rounded-xl text-xs border shadow-xs font-bold" title="رفع السؤال في الترتيب"><i class="fa-solid fa-arrow-up"></i> رفع</button>
                 <button type="button" onclick="moveBatchRow('${rowId}', 1)" class="bg-white hover:bg-slate-100 text-slate-700 px-2.5 py-2 rounded-xl text-xs border shadow-xs font-bold" title="خفض السؤال في الترتيب"><i class="fa-solid fa-arrow-down"></i> خفض</button>
                 <button type="button" onclick="duplicateBatchRow('${rowId}')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold px-2.5 py-2 rounded-xl text-xs border border-indigo-200" title="تكرار السؤال"><i class="fa-solid fa-copy"></i> تكرار</button>
@@ -10055,6 +10114,23 @@ function createBatchQuestionRowElement(qData = null, originalIdx = -1) {
 }
 
 // دوال مساعدة لتبديل حالة التفعيل والتشكيل من الخارج ومزامنتها بالداخل
+function syncInternalCheckboxState(rowId) {
+    const row = document.getElementById(rowId);
+    if (!row) return;
+    const activeCb = row.querySelector('.batch-q-active-cb');
+    const activeBtn = row.querySelector('.batch-quick-active-btn');
+    if (activeCb && activeBtn) {
+        activeBtn.className = "batch-quick-active-btn px-3 py-1.5 rounded-xl text-xs font-black transition " + (activeCb.checked ? "bg-emerald-100 text-emerald-800 border border-emerald-300" : "bg-rose-100 text-rose-800 border border-rose-300");
+        activeBtn.innerHTML = activeCb.checked ? '<i class="fa-solid fa-eye"></i> مفعل' : '<i class="fa-solid fa-eye-slash"></i> مخفي';
+    }
+    const tashCb = row.querySelector('.batch-q-tashkeel-cb');
+    const tashBtn = row.querySelector('.batch-quick-tashkeel-btn');
+    if (tashCb && tashBtn) {
+        tashBtn.className = "batch-quick-tashkeel-btn px-3 py-1.5 rounded-xl text-xs font-black transition " + (tashCb.checked ? "bg-indigo-100 text-indigo-800 border border-indigo-300" : "bg-slate-200 text-slate-600 border border-slate-300");
+        tashBtn.innerHTML = tashCb.checked ? '<i class="fa-solid fa-check"></i> تشكيل' : '<i class="fa-solid fa-xmark"></i> بدون';
+    }
+}
+
 function toggleBatchRowActiveState(rowId) {
     const row = document.getElementById(rowId);
     if (!row) return;
@@ -10064,10 +10140,10 @@ function toggleBatchRowActiveState(rowId) {
         cb.checked = !cb.checked;
         if (cb.checked) {
             btn.className = "batch-quick-active-btn px-2.5 py-1 rounded-lg text-xs font-black transition bg-emerald-100 text-emerald-800 border border-emerald-300";
-            btn.textContent = "مفعل";
+            btn.innerHTML = '<i class="fa-solid fa-eye"></i> مفعل';
         } else {
             btn.className = "batch-quick-active-btn px-2.5 py-1 rounded-lg text-xs font-black transition bg-rose-100 text-rose-800 border border-rose-300";
-            btn.textContent = "مخفي";
+            btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> مخفي';
         }
     }
 }
@@ -10081,10 +10157,10 @@ function toggleBatchRowTashkeelState(rowId) {
         cb.checked = !cb.checked;
         if (cb.checked) {
             btn.className = "batch-quick-tashkeel-btn px-2.5 py-1 rounded-lg text-xs font-black transition bg-indigo-100 text-indigo-800 border border-indigo-300";
-            btn.textContent = "تشكيل";
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> تشكيل';
         } else {
             btn.className = "batch-quick-tashkeel-btn px-2.5 py-1 rounded-lg text-xs font-black transition bg-slate-200 text-slate-600 border border-slate-300";
-            btn.textContent = "بدون";
+            btn.innerHTML = '<i class="fa-solid fa-xmark"></i> بدون';
         }
     }
 }
@@ -10103,6 +10179,7 @@ function addNewQuestionRowToTop() {
         rowsContainer.appendChild(newRow);
     }
     updateBatchRowNumbers();
+    bumpAdminQuestionsCounter(1);
     toggleBatchRowBody(newRow.id);
 }
 
@@ -10127,6 +10204,54 @@ function updateBatchRowNumbers() {
         const badge = row.querySelector('.batch-num-badge');
         if (badge) badge.textContent = `سؤال (${offset + idx + 1})`;
     });
+}
+
+// عدّاد «الأسئلة المعروضة» كان نصاً ثابتاً من رسم القائمة فلا يتغيّر بعد
+// التكرار أو الإضافة أو الحذف داخل الصفحة؛ هذه الدالة تحدّثه فوراً.
+function bumpAdminQuestionsCounter(delta) {
+    const el = document.getElementById('admin-questions-shown-count');
+    if (!el) return;
+    const n = parseInt(el.textContent || '0', 10);
+    if (!isNaN(n)) el.textContent = String(Math.max(0, n + delta));
+}
+
+// تحريك سؤال عبر حدّ الصفحة: عند غياب أخ داخل الصفحة (أول/آخر صف) كان
+// الزر لا يفعل شيئاً؛ الآن تُزامَن الصفحة ثم يُبدَّل موضع السؤال مع جاره
+// في الصفحة المجاورة داخل البنك نفسه ويُفتح العرض على الصفحة الجديدة.
+function moveBatchRowAcrossPages(row, direction) {
+    const qIndex = parseInt(row.dataset.qIndex || '-1', 10);
+    if (qIndex < 0) {
+        showPlatformToast('هذا السؤال جديد لم يُحفظ بعد؛ اضغط «حفظ تغييرات البنك» أولاً ثم حرّكه عبر الصفحات.', 'warn');
+        return;
+    }
+    try { syncBatchQuestionsToBank(); } catch (e) { console.warn('sync before cross-page move', e); }
+    const fStage = document.getElementById('filter-q-stage')?.value || '';
+    const fGrade = document.getElementById('filter-q-grade')?.value || '';
+    const fBranch = document.getElementById('filter-q-branch')?.value || '';
+    const fTopic = document.getElementById('filter-q-topic')?.value || '';
+    const filteredIdx = [];
+    (questionBank || []).forEach((q, idx) => {
+        if (!q) return;
+        if (fStage && q.stage !== fStage) return;
+        if (fGrade && q.grade !== fGrade) return;
+        if (fBranch && q.branch !== fBranch) return;
+        if (fTopic && q.topic !== fTopic) return;
+        filteredIdx.push(idx);
+    });
+    const rowsCount = document.querySelectorAll('.batch-row-item').length;
+    const startIndex = window._adminQuestionsPageStart || 0;
+    const pos = direction === -1 ? startIndex : startIndex + rowsCount - 1;
+    const swapPos = pos + direction;
+    if (pos < 0 || pos >= filteredIdx.length || swapPos < 0 || swapPos >= filteredIdx.length) {
+        showPlatformToast(direction === -1 ? 'هذا هو أول سؤال في هذا النطاق، فلا يوجد سؤال قبله.' : 'هذا هو آخر سؤال في هذا النطاق، فلا يوجد سؤال بعده.', 'warn');
+        return;
+    }
+    const a = filteredIdx[pos], b = filteredIdx[swapPos];
+    const tmp = questionBank[a]; questionBank[a] = questionBank[b]; questionBank[b] = tmp;
+    persistLocalBackup('questions', questionBank);
+    currentAdminQuestionsPage = Math.max(1, currentAdminQuestionsPage + direction);
+    renderAdminQuestionsList();
+    showPlatformToast('نُقل السؤال عبر حدّ الصفحة وأصبح في الصفحة ' + currentAdminQuestionsPage + '. اضغط «حفظ تغييرات البنك» لاعتماد الترتيب الجديد سحابياً.');
 }
 
 function toggleSelectAllBatchRows(masterCb) {
@@ -10195,6 +10320,7 @@ function duplicateBatchRow(rowId) {
     const newRow = createBatchQuestionRowElement(qData);
     sourceRow.parentNode.insertBefore(newRow, sourceRow.nextSibling);
     updateBatchRowNumbers();
+    bumpAdminQuestionsCounter(1);
 }
 
 function addBatchOptionRow(btn) {
@@ -10233,10 +10359,13 @@ function moveBatchRow(rowId, direction) {
     if (!row) return;
     if (direction === -1 && row.previousElementSibling) {
         row.parentNode.insertBefore(row, row.previousElementSibling);
+        updateBatchRowNumbers();
     } else if (direction === 1 && row.nextElementSibling) {
         row.parentNode.insertBefore(row.nextElementSibling, row);
+        updateBatchRowNumbers();
+    } else {
+        moveBatchRowAcrossPages(row, direction);
     }
-    updateBatchRowNumbers();
 }
 
 function toggleBatchRowType(selectEl) {
@@ -10369,7 +10498,7 @@ async function saveAdminQuestionsDirectly() {
                     <input type="checkbox" id="select-all-para-checkbox" onclick="toggleSelectAllParagraphs(this)" class="w-4 h-4 text-sky-600 rounded cursor-pointer">
                     <label for="select-all-para-checkbox" class="cursor-pointer text-sky-950">تحديد كل فقرات الصفحة</label>
                 </div>
-                <button type="button" onclick="deleteSelectedParagraphs()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl cursor-pointer shadow-xs transition">حذف الفقرات المحددة</button>
+                <button type="button" onclick="deleteSelectedParagraphs()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl cursor-pointer shadow-xs transition"><i class="fa-solid fa-trash"></i> حذف الفقرات المحددة</button>
             </div>`;
 
             pageItems.forEach((p, pIdx) => {
@@ -10392,7 +10521,7 @@ async function saveAdminQuestionsDirectly() {
                         <div class="flex flex-col gap-1">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <input type="checkbox" value="${globalIdx}" class="para-select-checkbox w-4 h-4 text-sky-600 rounded shrink-0 cursor-pointer">
-                                <button type="button" onclick="toggleParagraphVisibility(${globalIdx})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isActive ? 'مفعلة' : 'مخفية'}</button>
+                                <button type="button" onclick="toggleParagraphVisibility(${globalIdx})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isActive ? '<i class="fa-solid fa-eye"></i> مفعلة' : '<i class="fa-solid fa-eye-slash"></i> مخفية'}</button>
                                 <button type="button" onclick="toggleParagraphTashkeel(${globalIdx})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isTashkeel ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-600'}">${isTashkeel ? 'تشكيل' : 'بدون تشكيل'}</button>
                                 <span class="font-black text-sky-950 text-sm">${escapeHTML(p.name || p.title)}</span>
                             </div>
@@ -10504,9 +10633,12 @@ async function saveAdminQuestionsDirectly() {
                 `; 
             }
             
-            // 2. برمجة زر العودة ليرجعك إلى قسم الفقرات
+            // 2. برمجة زر العودة ليرجعك إلى قسم إدارة الفقرات والمقالي بنص صحيح
             const backBtn = document.getElementById('preview-back-btn');
-            if (backBtn) backBtn.onclick = () => openAdminSectionPage('view-admin-paragraphs');
+            if (backBtn) {
+                backBtn.innerHTML = '<i class="fa-solid fa-arrow-right"></i> عَوْدَةٌ إِلَى إِدَارَةِ الْفِقَرَاتِ وَالْمَقَالِي';
+                backBtn.onclick = () => openAdminSectionPage('view-admin-passages');
+            }
             
             // 3. فتح الصفحة المستقلة
             openAdminSectionPage('view-admin-preview-card'); 
@@ -10665,8 +10797,8 @@ async function saveAdminQuestionsDirectly() {
             saveState(); 
             renderAdminParagraphsList(); 
             
-            // العودة لقائمة الفقرات بعد الحفظ
-            openAdminSectionPage('view-admin-paragraphs'); 
+            // العودة لقائمة الفقرات بعد الحفظ (قسم إدارة الفقرات والمقالي)
+            openAdminSectionPage('view-admin-passages');
             showPlatformToast("تم الحفظ بنجاح!"); 
         }
 
@@ -10923,7 +11055,7 @@ async function saveAdminQuestionsDirectly() {
                     <input type="checkbox" id="select-all-qi-checkbox" onclick="toggleSelectAllQuickInfo(this)" class="w-4 h-4 text-sky-600 rounded cursor-pointer">
                     <label for="select-all-qi-checkbox" class="cursor-pointer text-sky-950">تحديد كل بطاقات الصفحة</label>
                 </div>
-                <button type="button" onclick="deleteSelectedQuickInfo()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl cursor-pointer shadow-xs transition">حذف البطاقات المحددة</button>
+                <button type="button" onclick="deleteSelectedQuickInfo()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl cursor-pointer shadow-xs transition"><i class="fa-solid fa-trash"></i> حذف البطاقات المحددة</button>
             </div>`;
 
             pageItems.forEach((qi, qIdx) => {
@@ -10937,7 +11069,7 @@ async function saveAdminQuestionsDirectly() {
                         <div class="flex flex-col gap-1">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <input type="checkbox" value="${globalIdx}" class="qi-select-checkbox w-4 h-4 text-sky-600 rounded shrink-0 cursor-pointer">
-                                <button type="button" onclick="toggleQuickInfoVisibility(${globalIdx})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isActive ? 'مفعلة' : 'مخفية'}</button>
+                                <button type="button" onclick="toggleQuickInfoVisibility(${globalIdx})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isActive ? '<i class="fa-solid fa-eye"></i> مفعلة' : '<i class="fa-solid fa-eye-slash"></i> مخفية'}</button>
                                 <button type="button" onclick="toggleQuickInfoTashkeel(${globalIdx})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${isTashkeel ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-600'}">${isTashkeel ? 'تشكيل' : 'بدون تشكيل'}</button>
                                 <span class="font-black text-sky-950 text-sm">${escapeHTML(qi.title)}</span>
                             </div>
@@ -11034,7 +11166,10 @@ async function saveAdminQuestionsDirectly() {
     
     // جعل زر العودة ذكياً: يعود بك لبطاقات المعلومات السريعة
     const backBtn = document.getElementById('preview-back-btn');
-    if (backBtn) backBtn.onclick = () => openAdminSectionPage('view-admin-quickinfo');
+    if (backBtn) {
+        backBtn.innerHTML = '<i class="fa-solid fa-arrow-right"></i> عَوْدَةٌ لِلْمَعْلُومَاتِ السَّرِيعَةِ';
+        backBtn.onclick = () => openAdminSectionPage('view-admin-quickinfo');
+    }
     
     // فتح الصفحة المستقلة للمعاينة
     openAdminSectionPage('view-admin-preview-card');
@@ -11737,7 +11872,7 @@ async function importSingleQuickInfoJson(event) {
                         <input type="checkbox" id="select-all-students-checkbox" onclick="toggleSelectAllStudents(this)" class="w-4 h-4 text-sky-600 rounded cursor-pointer">
                         <label for="select-all-students-checkbox" class="cursor-pointer text-sky-950">تحديد كل طلاب الصفحة</label>
                     </div>
-                    <button type="button" onclick="deleteSelectedStudents()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl cursor-pointer shadow-xs transition">حذف الطلاب المحددين</button>
+                    <button type="button" onclick="deleteSelectedStudents()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl cursor-pointer shadow-xs transition"><i class="fa-solid fa-trash"></i> حذف الطلاب المحددين</button>
                 `;
                 tbody.closest('.overflow-x-auto')?.before(existingTopBar) || tbody.parentElement.before(existingTopBar);
             }
@@ -12146,7 +12281,7 @@ function renderAdminRecordsTable() {
                 <input type="checkbox" id="select-all-records-checkbox" onclick="toggleSelectAllRecords(this)" class="w-4 h-4 text-sky-600 rounded cursor-pointer">
                 <label for="select-all-records-checkbox" class="cursor-pointer text-sky-950">تحديد كل سجلات الصفحة</label>
             </div>
-            <button type="button" onclick="deleteSelectedRecords()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl cursor-pointer shadow-xs transition">حذف السجلات المحددة</button>
+            <button type="button" onclick="deleteSelectedRecords()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl cursor-pointer shadow-xs transition"><i class="fa-solid fa-trash"></i> حذف السجلات المحددة</button>
         `;
         tbody.closest('.overflow-x-auto')?.before(existingTopBar) || tbody.parentElement.before(existingTopBar);
     }
@@ -12288,8 +12423,30 @@ async function openQuickGradingQueue() {
 // 3. دالة التصحيح الجزئي المتوافقة مع نظام الطابور لديك
 // دالة التصحيح الجزئي المحدثة بالكامل
 async function submitEssayGrade(recordIndex, breakdownIndex, isCorrect) {
-    const grade = isCorrect === true ? 1 : isCorrect === false ? 0 : parseFloat(isCorrect) || 0;
+    // الدرجة الكاملة هي الدرجة القصوى الحقيقية للسؤال (قد تتجاوز 1 في
+    // الامتحانات الشهرية)، لا الرقم 1 الثابت كما كان سابقاً.
+    const rec = (studentRecords || [])[recordIndex];
+    const item = rec && Array.isArray(rec.breakdown) ? rec.breakdown[breakdownIndex] : null;
+    const maxScore = item ? (parseFloat(item.maxScore) || parseFloat(item.mark) || 1) : 1;
+    const grade = isCorrect === true ? maxScore : isCorrect === false ? 0 : parseFloat(isCorrect) || 0;
     await submitQuickGrade(recordIndex, breakdownIndex, grade);
+}
+
+// اعتماد درجة يكتبها المعلم في حقل التصحيح السريع: تُتحقق أولاً ضمن
+// الحد، وأي إدخال خاطئ يُرفض برسالة دون تغيير أي درجة أو تقدّم في الطابور.
+async function submitQuickGradeCustom(recordIndex, breakdownIndex) {
+    const rec = (studentRecords || [])[recordIndex];
+    const item = rec && Array.isArray(rec.breakdown) ? rec.breakdown[breakdownIndex] : null;
+    if (!item) return;
+    const maxScore = parseFloat(item.maxScore) || parseFloat(item.mark) || 1;
+    const input = document.getElementById('quick-grade-custom-input');
+    const parsed = parseEssayGradeInput(input ? input.value : '', maxScore);
+    if (!parsed.ok) {
+        showPlatformToast(parsed.error, 'warn');
+        if (input) input.focus();
+        return;
+    }
+    await submitQuickGrade(recordIndex, breakdownIndex, parsed.grade);
 }
 
 // دالة الاعتماد النهائي الشاملة والمضمونة لحفظ كافة الأسئلة المصححة سحابياً دون أي ضياع
@@ -12354,7 +12511,8 @@ function renderCurrentQuickGradingItem() {
     container.innerHTML =
         '<div class="flex flex-wrap justify-between items-center gap-2 bg-amber-50 p-4 rounded-2xl border border-amber-200 text-xs font-bold text-amber-950">' +
         '<div>الطالب: <span class="font-black text-sky-950 text-sm">' + escapeHTML(rec.name || '') + '</span> (' + escapeHTML(rec.stageGrade || rec.topic || '') + ')</div>' +
-        '<div>المتبقي في هذه الجولة: <span class="font-black text-rose-600">' + remainingInQueue + '</span> من ' + pendingRecordsQueue.length + '</div></div>' +
+        '<div>المتبقي في هذه الجولة: <span class="font-black text-rose-600">' + remainingInQueue + '</span> من ' + pendingRecordsQueue.length + '</div>' +
+        '<div>إجمالي المعلّق في كل السجلات: <span class="font-black text-amber-700">' + countPendingEssays(studentRecords || []) + '</span></div></div>' +
         '<div class="space-y-3">' +
         '<h4 class="font-black text-xl text-slate-900 leading-relaxed"><i class="fa-solid fa-pen-nib text-amber-600 ml-2"></i> ' + escapeHTML(item.qText || item.q || 'سؤال مقالي') + '</h4>' +
         '<div class="p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 text-base font-bold text-slate-800 leading-relaxed"><strong class="text-sky-900 block mb-1 text-xs">إجابة الطالب:</strong>' +
@@ -12367,6 +12525,11 @@ function renderCurrentQuickGradingItem() {
         '<button type="button" onclick="submitQuickGrade(' + rIdx + ', ' + bIdx + ', ' + maxScore + ')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 rounded-2xl shadow transition cursor-pointer text-base flex flex-col items-center justify-center gap-1"><i class="fa-solid fa-check text-xl"></i> درجة كاملة (' + maxScore + ')</button>' +
         '<button type="button" onclick="submitQuickGrade(' + rIdx + ', ' + bIdx + ', ' + half + ')" class="bg-amber-600 hover:bg-amber-700 text-white font-black py-4 rounded-2xl shadow transition cursor-pointer text-base flex flex-col items-center justify-center gap-1"><i class="fa-solid fa-star-half-stroke text-xl"></i> نصف درجة (' + half + ')</button>' +
         '<button type="button" onclick="submitQuickGrade(' + rIdx + ', ' + bIdx + ', 0)" class="bg-rose-600 hover:bg-rose-700 text-white font-black py-4 rounded-2xl shadow transition cursor-pointer text-base flex flex-col items-center justify-center gap-1"><i class="fa-solid fa-xmark text-xl"></i> صفر (خطأ)</button>' +
+        '</div>' +
+        '<div class="flex flex-wrap items-center gap-2 bg-slate-50 border-2 border-slate-200 rounded-2xl p-3">' +
+        '<label for="quick-grade-custom-input" class="font-black text-slate-800 text-sm">أو أدخل درجة مخصصة (من صفر إلى ' + maxScore + '):</label>' +
+        '<input id="quick-grade-custom-input" type="number" min="0" max="' + maxScore + '" step="0.5" inputmode="decimal" class="w-28 p-2.5 rounded-xl border-2 border-slate-300 bg-white font-black text-center text-base focus:outline-none focus:border-amber-500" placeholder="الدرجة">' +
+        '<button type="button" onclick="submitQuickGradeCustom(' + rIdx + ', ' + bIdx + ')" class="bg-sky-600 hover:bg-sky-700 text-white font-black px-5 py-2.5 rounded-xl shadow transition cursor-pointer text-sm"><i class="fa-solid fa-gavel ml-1"></i> اعتماد الدرجة المدخلة</button>' +
         '</div></div>' +
         '<div class="flex flex-wrap justify-between items-center gap-2 pt-4 border-t">' +
         '<button type="button" onclick="skipQuickGradeItem()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-2.5 rounded-xl text-xs cursor-pointer">تخطي مؤقتاً</button>' +
@@ -12451,19 +12614,18 @@ function openRecordDetailsModal(originalIndex) {
             let isAnswered = item.userAnswer !== "لم يجب" && item.userAnswer !== "لم يُجب" && item.userAnswer !== "";
             
             let essayStatusBadge = "";
-            let currentGrade = item.essayGrade;
+            // الدرجة الموحدة من نموذج التصحيح: null = معلّق، وأي رقم (ومنها
+            // صفر) = مُصحح، والقصوى هي الحقيقية للسؤال لا الرقم 1 الثابت،
+            // فأسئلة الشهري قد تكون درجتها 2 أو 3 أو 5.
+            const essayMaxScore = parseFloat(item.maxScore) || parseFloat(item.mark) || 1;
+            const essayHalfScore = Number((essayMaxScore / 2).toFixed(2));
+            const currentGrade = (typeof normalizeEssayGradeValue === 'function') ? normalizeEssayGradeValue(item) : item.essayGrade;
 
-            // 💡 معالجة حاسمة: إذا كانت الإجابة صحيحة آلياً أو حاصلة على درجة earnedScore، نتجاوز الصفر تماماً ونعتبرها صحيحة
-            let isReallyCorrect = item.isCorrect === true || (item.earnedScore !== undefined && parseFloat(item.earnedScore) > 0);
-
-            if (isReallyCorrect) {
-                let effectiveVal = (currentGrade !== undefined && currentGrade !== null && currentGrade !== '' && parseFloat(currentGrade) > 0) ? currentGrade : 1;
-                essayStatusBadge = '<span class="bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-xl font-black text-sm border border-emerald-300">✓ تم التصحيح (درجة: ' + effectiveVal + ')</span>';
-            } else if (currentGrade !== undefined && currentGrade !== null && currentGrade !== '') {
+            if (currentGrade !== null && currentGrade !== undefined) {
                 if (parseFloat(currentGrade) > 0) {
-                    essayStatusBadge = '<span class="bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-xl font-black text-sm border border-emerald-300">✓ تم التصحيح (درجة: ' + currentGrade + ')</span>';
+                    essayStatusBadge = '<span class="bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-xl font-black text-sm border border-emerald-300">✓ تم التصحيح (درجة: ' + currentGrade + ' / ' + essayMaxScore + ')</span>';
                 } else {
-                    essayStatusBadge = '<span class="bg-rose-100 text-rose-800 px-3 py-1.5 rounded-xl font-black text-sm border border-rose-300">✗ تم التصحيح (صفر)</span>';
+                    essayStatusBadge = '<span class="bg-rose-100 text-rose-800 px-3 py-1.5 rounded-xl font-black text-sm border border-rose-300">✗ تم التصحيح (درجة: 0 / ' + essayMaxScore + ')</span>';
                 }
             } else if (!isAnswered) {
                 essayStatusBadge = '<span class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl font-black text-sm border border-slate-300">ترك السؤال فارغاً</span>';
@@ -12472,11 +12634,16 @@ function openRecordDetailsModal(originalIndex) {
             }
 
             let teacherGradingHtml = '<div class="mt-4 p-4 bg-amber-100/50 border-2 border-amber-200 rounded-xl">';
-            teacherGradingHtml += '<h5 class="font-black text-amber-900 mb-3"><i class="fa-solid fa-gavel ml-1"></i> التقييم اليدوي للمعلم (الدرجة المقالية):</h5>';
+            teacherGradingHtml += '<h5 class="font-black text-amber-900 mb-3"><i class="fa-solid fa-gavel ml-1"></i> التقييم اليدوي للمعلم (الدرجة المقالية — القصوى ' + essayMaxScore + '):</h5>';
             teacherGradingHtml += '<div class="flex flex-wrap gap-2">';
-            teacherGradingHtml += '<button type="button" onclick="gradeEssayQuestion(' + originalIndex + ', ' + bIdx + ', 1)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow-sm ' + (currentGrade === 1 ? 'ring-4 ring-emerald-300 scale-105' : 'opacity-80') + '"><i class="fa-solid fa-check ml-1"></i> درجة كاملة (1)</button>';
-            teacherGradingHtml += '<button type="button" onclick="gradeEssayQuestion(' + originalIndex + ', ' + bIdx + ', 0.5)" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow-sm ' + (currentGrade === 0.5 ? 'ring-4 ring-amber-300 scale-105' : 'opacity-80') + '"><i class="fa-solid fa-star-half-stroke ml-1"></i> نصف درجة (0.5)</button>';
+            teacherGradingHtml += '<button type="button" onclick="gradeEssayQuestion(' + originalIndex + ', ' + bIdx + ', ' + essayMaxScore + ')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow-sm ' + (currentGrade === essayMaxScore ? 'ring-4 ring-emerald-300 scale-105' : 'opacity-80') + '"><i class="fa-solid fa-check ml-1"></i> درجة كاملة (' + essayMaxScore + ')</button>';
+            teacherGradingHtml += '<button type="button" onclick="gradeEssayQuestion(' + originalIndex + ', ' + bIdx + ', ' + essayHalfScore + ')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow-sm ' + (currentGrade === essayHalfScore ? 'ring-4 ring-amber-300 scale-105' : 'opacity-80') + '"><i class="fa-solid fa-star-half-stroke ml-1"></i> نصف درجة (' + essayHalfScore + ')</button>';
             teacherGradingHtml += '<button type="button" onclick="gradeEssayQuestion(' + originalIndex + ', ' + bIdx + ', 0)" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow-sm ' + (currentGrade === 0 ? 'ring-4 ring-rose-300 scale-105' : 'opacity-80') + '"><i class="fa-solid fa-xmark ml-1"></i> صفر (0)</button>';
+            teacherGradingHtml += '</div>';
+            teacherGradingHtml += '<div class="flex flex-wrap items-center gap-2 mt-3">';
+            teacherGradingHtml += '<label for="record-grade-input-' + originalIndex + '-' + bIdx + '" class="font-black text-amber-900 text-xs">أو أدخل درجة مخصصة (من صفر إلى ' + essayMaxScore + '):</label>';
+            teacherGradingHtml += '<input id="record-grade-input-' + originalIndex + '-' + bIdx + '" type="number" min="0" max="' + essayMaxScore + '" step="0.5" inputmode="decimal" class="w-24 p-2 rounded-xl border-2 border-amber-300 bg-white font-black text-center text-sm focus:outline-none focus:border-amber-500" placeholder="الدرجة">';
+            teacherGradingHtml += '<button type="button" onclick="gradeEssayQuestionCustom(' + originalIndex + ', ' + bIdx + ')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow-sm cursor-pointer"><i class="fa-solid fa-gavel ml-1"></i> اعتماد الدرجة المدخلة</button>';
             teacherGradingHtml += '</div></div>';
 
             html += '<div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-amber-300 shadow-sm space-y-4 mb-6 transition">';
@@ -12567,6 +12734,22 @@ async function gradeEssayQuestion(recordIndex, breakdownIndex, gradeValue) {
     if (typeof renderAdminRecordsTable === 'function') renderAdminRecordsTable();
     if (typeof openRecordDetailsModal === 'function') openRecordDetailsModal(recordIndex);
     saveStudentRecordsBackground();
+}
+
+// اعتماد درجة مخصصة من تفاصيل السجل: تحقق صارم ضمن حد السؤال قبل أي تغيير
+async function gradeEssayQuestionCustom(recordIndex, breakdownIndex) {
+    const rec = (studentRecords || [])[recordIndex];
+    const item = rec && Array.isArray(rec.breakdown) ? rec.breakdown[breakdownIndex] : null;
+    if (!item) return;
+    const maxScore = parseFloat(item.maxScore) || parseFloat(item.mark) || 1;
+    const input = document.getElementById('record-grade-input-' + recordIndex + '-' + breakdownIndex);
+    const parsed = parseEssayGradeInput(input ? input.value : '', maxScore);
+    if (!parsed.ok) {
+        showPlatformToast(parsed.error, 'warn');
+        if (input) input.focus();
+        return;
+    }
+    await gradeEssayQuestion(recordIndex, breakdownIndex, parsed.grade);
 }
 
 // إبقاء دوال الصفحات والمسح كما هي دون تغيير
@@ -13576,9 +13759,11 @@ function openStudentRecordDetails(record) {
         record.breakdown.forEach((item, index) => {
             let statusBadge = '';
             
-            // 💡 اكتشاف ذكي ومحسن للاختيار من متعدد حتى في السجلات القديمة
-            let isMcq = item.type === 'mcq' || (item.options && item.options.length > 0) || (item.userAnswer && (item.userAnswer === item.correctAnswer || item.userAnswer === "لم يُجب") && !String(item.correctAnswer).includes(' أو '));
-            let isEssayCorrect = item.isCorrect === true || item.essayGrade === true;
+            // 💡 اكتشاف ذكي ومحسن للاختيار من متعدد حتى في السجلات القديمة،
+            // بشرط ألا يكون السؤال مقالياً أصلاً: كان مقاليٌّ تطابقت إجابته
+            // حرفياً مع النموذج يُصنّف «موضوعياً» فتختفي درجته الفعلية.
+            let isEssayItem = (typeof isEssayBreakdownItem === 'function') ? isEssayBreakdownItem(item) : (item.type === 'essay');
+            let isMcq = !isEssayItem && (item.type === 'mcq' || (item.options && item.options.length > 0) || (item.userAnswer && (item.userAnswer === item.correctAnswer || item.userAnswer === "لم يُجب") && !String(item.correctAnswer).includes(' أو ')));
 
             if (isMcq) {
                 if (item.isCorrect) {
@@ -13587,22 +13772,20 @@ function openStudentRecordDetails(record) {
                     statusBadge = '<span class="px-2.5 py-1 bg-rose-100 text-rose-800 rounded-md text-xs font-black">✕ إجابة موضوعية خاطئة</span>';
                 }
             } else {
-                // الأسئلة المقالية
-                if (isEssayCorrect) {
-                    statusBadge = `<span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-md text-xs font-black">✨ إجابة صحيحة ومطابقة (${Number(item.mark) || 1})</span>`;
-                } else {
-                    const gradeVal = item.essayGrade;
-                    const isGraded = gradeVal !== undefined && gradeVal !== null && gradeVal !== '';
-
-                    if (isGraded) {
-                        if (gradeVal === false || gradeVal === "false" || gradeVal === 0 || gradeVal === "0") {
-                            statusBadge = '<span class="px-2.5 py-1 bg-rose-100 text-rose-800 rounded-md text-xs font-black">الدرجة: 0 (خطأ)</span>';
-                        } else {
-                            statusBadge = `<span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-md text-xs font-black">✨ الدرجة: ${gradeVal}</span>`;
-                        }
+                // الأسئلة المقالية: الدرجة الموحدة أولاً، فالطالب المصحح جزئياً
+                // (مثل 2 من 5) كان يرى «مطابقة كاملة» بدل درجته الحقيقية.
+                const unifiedGrade = (typeof normalizeEssayGradeValue === 'function') ? normalizeEssayGradeValue(item) : null;
+                const itemMax = parseFloat(item.maxScore) || parseFloat(item.mark) || 1;
+                if (unifiedGrade !== null && unifiedGrade !== undefined) {
+                    if (unifiedGrade > 0) {
+                        statusBadge = `<span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-md text-xs font-black">✨ الدرجة: ${unifiedGrade} / ${itemMax}${item.gradedByTeacher ? ' (تصحيح المعلم)' : ''}</span>`;
                     } else {
-                        statusBadge = '<span class="px-2.5 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-black">⏳ قيد انتظار تصحيح المعلم</span>';
+                        statusBadge = `<span class="px-2.5 py-1 bg-rose-100 text-rose-800 rounded-md text-xs font-black">الدرجة: 0 / ${itemMax} (خطأ)</span>`;
                     }
+                } else if (item.isCorrect === true || item.essayGrade === true) {
+                    statusBadge = `<span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-md text-xs font-black">✨ إجابة صحيحة ومطابقة (${itemMax})</span>`;
+                } else {
+                    statusBadge = '<span class="px-2.5 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-black">⏳ قيد انتظار تصحيح المعلم</span>';
                 }
             }
 
@@ -13671,6 +13854,7 @@ function openStudentRecordDetails(record) {
 function openStudentFullRecordDetailsPage(recordId) {
     window.__currentDetailsRecordId = recordId;
     const record = studentRecords.find(r => r.id === recordId);
+    if (record && typeof getSafeRecordScoreAndPct === 'function') getSafeRecordScoreAndPct(record);
     if (!record) {
         showPlatformToast("عذراً، لم يتم العثور على تفاصيل هذا الاختبار.");
         return;
@@ -13729,12 +13913,18 @@ function openStudentFullRecordDetailsPage(recordId) {
             let statusBadge = "";
 
             if (isEssay) {
-    if (item.essayGrade === true || item.isCorrect === true || (typeof item.essayGrade === 'number' && item.essayGrade > 0)) {
-        let score = item.earnedScore !== undefined && item.earnedScore !== null ? item.earnedScore : (typeof item.essayGrade === 'number' ? item.essayGrade : 1);
-        let max = item.maxScore || 1;
-        statusBadge = `<span class="text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-xl text-sm font-black border border-emerald-200">مصحح ذكياً (${score}/${max}) ✓</span>`;
-    } else if (item.essayGrade === 0 || item.essayGrade === false) {
-                    statusBadge = '<span class="text-rose-700 bg-rose-50 px-3.5 py-1.5 rounded-xl text-sm font-black border border-emerald-200">خطأ / صفر ✗</span>';
+                // درجة موحدة: مصحح من المعلم يُنسب إليه، والمطابق آلياً «ذكياً»،
+                // والصفر صفر صريح، وغياب الدرجة وحده هو «بانتظار التصحيح».
+                const unifiedGrade = (typeof normalizeEssayGradeValue === 'function') ? normalizeEssayGradeValue(item) : null;
+                let max = item.maxScore || item.mark || 1;
+                if (unifiedGrade !== null && unifiedGrade !== undefined) {
+                    if (unifiedGrade > 0) {
+                        statusBadge = `<span class="text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-xl text-sm font-black border border-emerald-200">${item.gradedByTeacher ? 'تصحيح المعلم' : 'مصحح ذكياً'} (${unifiedGrade}/${max}) ✓</span>`;
+                    } else {
+                        statusBadge = `<span class="text-rose-700 bg-rose-50 px-3.5 py-1.5 rounded-xl text-sm font-black border border-emerald-200">${item.gradedByTeacher ? 'تصحيح المعلم' : 'خطأ'} / صفر (${0}/${max}) ✗</span>`;
+                    }
+                } else if (item.essayGrade === true || item.isCorrect === true) {
+                    statusBadge = `<span class="text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-xl text-sm font-black border border-emerald-200">مصحح ذكياً (${max}/${max}) ✓</span>`;
                 } else {
                     statusBadge = '<span class="text-amber-700 bg-amber-50 px-3.5 py-1.5 rounded-xl text-sm font-black border border-emerald-200">بانتظار تصحيح المعلم ⏳</span>';
                 }
@@ -13936,7 +14126,7 @@ function renderAdminMonthlyExamsList() {
                 <td class="p-3.5 text-center font-mono">${Number(exam.duration) || 45} دقيقة</td>
                 <td class="p-3.5 text-center"><span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs font-black">${sectionsCount} أقسام (${totalQuestions} سؤال)</span></td>
                 <td class="p-3.5 text-center">
-                    <button type="button" onclick="toggleMonthlyExamActivation(${globalIdx})" class="px-3 py-1 rounded-xl font-extrabold text-xs ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} cursor-pointer transition shadow-xs">${isActive ? 'مفعل للطلاب' : 'مخفي'}</button>
+                    <button type="button" onclick="toggleMonthlyExamActivation(${globalIdx})" class="px-3 py-1 rounded-xl font-extrabold text-xs ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} cursor-pointer transition shadow-xs">${isActive ? '<i class="fa-solid fa-eye"></i> مفعل للطلاب' : '<i class="fa-solid fa-eye-slash"></i> مخفي'}</button>
                 </td>
                 <td class="p-3.5 text-center">
                     <div class="flex items-center justify-center gap-1.5">
@@ -15463,25 +15653,30 @@ function buildMonthlyExamRecord(input) {
         let correctAnswerText = q.ans || (q.options && q.options.length ? q.options[0] : 'إجابة نموذجية');
         if (q.type === 'essay') {
             const cleanUserAns = isAnswered ? cleanArabicText(userAns, 'monthly', q.disableCorrection) : '';
-            let validAnswers = [];
+            // النماذج الأصلية للعرض كما كتبها المعلم، والمنظّفة للمقارنة فقط؛
+            // كان العرض يستخدم المنظّفة فتظهر الإجابة النموذجية للمعلم والطالب
+            // بهمزات وتاءات مغيّرة عن أصلها في التصحيح السريع والمراجعة وPDF.
+            let displayModels = [];
             if (Array.isArray(q.modelAnswers) && q.modelAnswers.length > 0) {
-                validAnswers = q.modelAnswers.map(a => cleanArabicText(String(a), 'monthly', q.disableCorrection)).filter(Boolean);
+                displayModels = q.modelAnswers.map(a => String(a || '').trim()).filter(Boolean);
             } else if (q.ans) {
-                validAnswers = String(q.ans).split(/[،,;|/]| أو /).map(a => cleanArabicText(a, 'monthly', q.disableCorrection)).filter(Boolean);
+                displayModels = String(q.ans).split(/[،,;|/]| أو /).map(a => a.trim()).filter(Boolean);
             }
+            const validAnswers = displayModels.map(a => cleanArabicText(a, 'monthly', q.disableCorrection)).filter(Boolean);
+            const modelDisplayText = displayModels.join(' أو ');
             const matchedModel = validAnswers.length > 0 && cleanUserAns !== '' && validAnswers.some(ansOpt => ansOpt === cleanUserAns);
             if (matchedModel) {
                 isCorrect = true;
                 essayGrade = markVal;
                 totalScore += markVal;
-                correctAnswerText = validAnswers.join(' أو ');
+                correctAnswerText = modelDisplayText;
             } else if (!isAnswered) {
                 essayGrade = 0;
-                correctAnswerText = validAnswers.join(' أو ') || q.ans || 'إجابة مقالية (بانتظار تقييم المعلم)';
+                correctAnswerText = modelDisplayText || q.ans || 'إجابة مقالية (بانتظار تقييم المعلم)';
             } else {
                 essayGrade = null;
                 pendingEssayCount++;
-                correctAnswerText = validAnswers.join(' أو ') || q.ans || 'إجابة مقالية (بانتظار تقييم المعلم)';
+                correctAnswerText = modelDisplayText || q.ans || 'إجابة مقالية (بانتظار تقييم المعلم)';
             }
         } else {
             isCorrect = isAnswered && userAns === q.ans;
@@ -15507,9 +15702,12 @@ function buildMonthlyExamRecord(input) {
     const pct = maxPossibleScore > 0 ? Math.round((totalScore / maxPossibleScore) * 100) : 0;
     const durationSecs = input.startTime ? Math.max(0, Math.floor((Date.now() - input.startTime) / 1000)) : 0;
     const passThreshold = maxPossibleScore / 2;
-    const examStatus = pendingEssayCount === 0
-        ? (totalScore >= passThreshold ? 'ناجح' : 'راسب')
-        : (totalScore >= passThreshold ? 'ناجح' : 'بانتظار التصحيح');
+    // قاعدة موحدة مع recalcRecordGrading: أي مقالي معلّق يجعل الحالة
+    // «بانتظار التصحيح» مهما بلغت الدرجة الحالية، حتى لا تظهر «ناجح»
+    // عند التسليم ثم تنقلب بعد أول إعادة حساب.
+    const examStatus = pendingEssayCount > 0
+        ? 'بانتظار التصحيح'
+        : (totalScore >= passThreshold ? 'ناجح' : 'راسب');
     return {
         // معرف محاولة ثابت: إعادة التسليم أو المزامنة بعد تحديث لا تُنشئ سجلاً مكرراً
         id: 'rec_mexam_' + (input.attemptId || Date.now()),
@@ -16167,7 +16365,41 @@ async function phase4RunSelfChecks() {
         rec2.breakdown[2].essayGrade = 1; rec2.breakdown[2].gradedByTeacher = true;
         recalcRecordGrading(rec2);
         if (rec2.pendingEssayCount !== 0 || rec2.score !== 2) throw new Error('بعد تصحيح المقالي: الدرجة ' + rec2.score + ' والانتظار ' + rec2.pendingEssayCount);
-        return 'درجة إلكترونية دقيقة، ومقالي معلّق «بانتظار التصحيح» ثم اكتملت الدرجة بعد تصحيحه';
+        // درجة قصوى أكبر من 1 ودرجة جزئية مخصصة: تُحسب في النتيجة والنسبة والحالة
+        const rec3 = { id: 'p4_selfcheck_big', breakdown: [
+            { type: 'mcq', maxScore: 1, earnedScore: 1, isCorrect: true },
+            { type: 'essay', maxScore: 5, essayGrade: null, userAnswer: 'إجابة الطالب' }
+        ] };
+        recalcRecordGrading(rec3);
+        if (rec3.total !== 6 || rec3.pendingEssayCount !== 1 || countPendingEssays([rec3]) !== 1) throw new Error('معلّق الشهري الكبير لم يُعدّ بعدّته الصحيحة');
+        rec3.breakdown[1].essayGrade = 3; rec3.breakdown[1].gradedByTeacher = true;
+        recalcRecordGrading(rec3);
+        if (rec3.score !== 4 || rec3.pct !== 67 || rec3.pendingEssayCount !== 0 || rec3.status !== 'ناجح') throw new Error('درجة جزئية 3 من 5 لم تنعكس في النتيجة: ' + rec3.score + '/' + rec3.total + ' ' + rec3.status);
+        if (countPendingEssays([rec3]) !== 0) throw new Error('المصحح عاد معلّقاً في عدّاد التصحيح السريع');
+        // حالة الصفر: مُصحح نهائي لا يبقى معلّقاً ولا يعود في الطابور
+        const rec4 = { id: 'p4_selfcheck_zero', breakdown: [
+            { type: 'essay', maxScore: 2, essayGrade: 0, gradedByTeacher: true, userAnswer: 'إجابة خاطئة' }
+        ] };
+        recalcRecordGrading(rec4);
+        if (rec4.pendingEssayCount !== 0 || rec4.score !== 0 || rec4.status !== 'راسب' || rec4.breakdown[0].isCorrect !== false) throw new Error('حالة الصفر لم تُحسم كمصححة نهائية');
+        if (countPendingEssays([rec4]) !== 0) throw new Error('سؤال الصفر ظهر معلّقاً من جديد');
+        // تحقق إدخال الدرجة المخصصة: داخل الحد يُقبل وخارجه يُرفض كله
+        if (typeof parseEssayGradeInput !== 'function') throw new Error('دالة تحقق الدرجة المخصصة غير موجودة');
+        if (!parseEssayGradeInput('2.5', 5).ok || parseEssayGradeInput('2.5', 5).grade !== 2.5) throw new Error('درجة مخصصة صحيحة رُفضت');
+        if (!parseEssayGradeInput('0', 5).ok || !parseEssayGradeInput('5', 5).ok) throw new Error('حدّا الصفر والقصوى يجب أن يُقبلا');
+        if (parseEssayGradeInput('5.5', 5).ok || parseEssayGradeInput('-1', 5).ok || parseEssayGradeInput('abc', 5).ok || parseEssayGradeInput('', 5).ok) throw new Error('درجة خارج الحد أو غير رقمية قُبلت');
+        // سجل شهري بدرجة حالية فوق النصف ومقالي معلّق: حالته «بانتظار التصحيح»
+        // ونموذج إجابته يبقى بنصه الأصلي لا منظّفاً للمقارنة
+        if (typeof buildMonthlyExamRecord === 'function') {
+            const mRec = buildMonthlyExamRecord({ items: [
+                { q: { type: 'mcq', text: 'اختر الصواب', mark: 6, options: ['أ', 'ب'], ans: 'أ' }, userAns: 'أ', sectionTitle: '' },
+                { q: { type: 'essay', text: 'اشرح القاعدة', mark: 4, modelAnswers: ['الإجابةُ النموذجيةُ'] }, userAns: 'إجابة مختلفة تماماً عن النموذج', sectionTitle: '' }
+            ], examTitle: 'فحص ذاتي', stage: 'ثانوية', grade: 'الصف الأول الثانوي', startTime: Date.now() });
+            if (mRec.pendingEssayCount !== 1 || mRec.status !== 'بانتظار التصحيح') throw new Error('شهري فوق النصف بمقالي معلّق لم يظهر بانتظار التصحيح: ' + mRec.status);
+            if (mRec.breakdown[1].correctAnswer !== 'الإجابةُ النموذجيةُ') throw new Error('نموذج إجابة الشهري لم يبقَ بنصه الأصلي: ' + mRec.breakdown[1].correctAnswer);
+            if (mRec.breakdown[1].maxScore !== 4 || mRec.breakdown[1].essayGrade !== null) throw new Error('قصوى مقالي الشهري أو تعليقه غير صحيح');
+        }
+        return 'درجة إلكترونية دقيقة، ومقالي معلّق «بانتظار التصحيح» ثم اكتملت الدرجة بعد تصحيحه، وجزئي 3 من 5 انعكس في النتيجة والنسبة، والصفر حُسم نهائياً بلا عودة للطابور، وإدخال مخصص مُتحقق ضمن الحد، وشهري معلّق فوق النصف يبقى بانتظار التصحيح ونموذجه بنصه الأصلي';
     });
     run('الفشل الجزئي: قسم فاشل لا يُكتب فوقه', () => {
         const prev = sectionLoadState('questions');
@@ -16335,7 +16567,7 @@ async function phase4RunSelfChecks() {
         if (ms > 8000) throw new Error('فحص «بلا تغيير» نفسه بطيء: ' + ms + 'ms');
         return 'بنك ١٢١٦ سؤالاً: بصمة ما بعد التحميل (تطبيع + فصل إجابات) تطابق بصمة وقت الحفظ بعد الترطيب، وصفر أجزاء قديمة وصفر خطط عناصر متغيرة، في ' + ms + 'ms — فالحفظ بلا تغيير صفر كتابات سحابية واكتمال فوري حتى من الصفحة الفارغة قبل اختيار مرحلة';
     });
-    run('ختم إصدار البناء ظاهر ومتطابق', () => {
+    run('ختم إصدار البناء (الإصدار 20) ظاهر ومتطابق', () => {
         if (typeof PLATFORM_BUILD_STAMP !== 'string' || !PLATFORM_BUILD_STAMP) throw new Error('ثابت ختم البناء غير معرّف');
         const f = document.getElementById('footer-build-stamp');
         const s = document.getElementById('settings-build-stamp');
@@ -16470,7 +16702,7 @@ async function phase4RunSelfChecks() {
         if (!document.getElementById('admin-messages-badge')) throw new Error('شارة عدد الرسائل الجديدة مفقودة');
         return 'قسم «messages» مسجل بمجموعة مستندات مستقلة وتسمية عربية، وبصمته القانونية مستقرة وتجزئته وتخطيط كتابته يعملان، والأيقونة العائمة وتبويب الإدارة والشارة موجودة';
     });
-    run('الإصدار 19: الشرح كاملاً في البوابة، والمعلومة السريعة زر عائم داخل الحل بمفتاح إدارة، وطريقة دخول واحدة', () => {
+    run('الشرح كاملاً في البوابة، والمعلومة السريعة زر عائم داخل الحل بمفتاح إدارة، وطريقة دخول واحدة', () => {
         if (typeof stageForGrade !== 'function' || typeof setStartMode !== 'function' || typeof submitRegistrationRequest !== 'function') throw new Error('دوال مسارَي البداية غير موجودة');
         if (typeof openQuickInfoDuringQuiz !== 'function' || typeof openQuickInfoDuringMonthly !== 'function' || typeof closeExamQuickInfo !== 'function') throw new Error('دوال المعلومات السريعة داخل الحل غير موجودة');
         if (typeof openQuickInfo !== 'function' || typeof applyExamQuickInfoVisibility !== 'function') throw new Error('دالة عرض الشرح أو دالة مفتاح زر المعلومة السريعة غير موجودة');
@@ -16512,15 +16744,18 @@ async function phase4RunSelfChecks() {
         if (!Array.isArray(cards)) throw new Error('تصفية بطاقات مرحلة الطالب وصفه فشلت');
         return 'الشرح ظاهر كاملاً بتبويبه وصفحة عرضه في بوابة الطالب، ولا أيقونة للمعلومة السريعة في صفحة البداية، والزر العائم داخل الاختبار والامتحان يعمل ويخضع لمفتاح الإدارة إخفاءً وإظهاراً، والدخول المباشر وخيار الحماية محذوفان فالدخول باسم مستخدم وكلمة مرور سجل الطلاب فقط';
     });
-    run('الإصدار 20: بوابة بأربعة أقسام في صفحات مستقلة وتبويب موحد للتدريبات والاختبارات، وحذف الفقرات النصية ونوع العنصر، وأزرار مسماة، ورسائل مصنفة', () => {
+    run('الإصدار 20: بوابة بأربعة أقسام في صفحات مستقلة وتبويب «تدريب على موضوع محدد» بزر تدريب واحد بخصائص الاختبار، وحذف الفقرات النصية ونوع العنصر، وأزرار مسماة، ورسائل مصنفة', () => {
         ['expl', 'exam', 'monthly-exams', 'records'].forEach(t => {
             if (!document.getElementById('tab-btn-' + t)) throw new Error('زر تبويب البوابة مفقود: ' + t);
             if (!document.getElementById('portal-tab-' + t)) throw new Error('محتوى تبويب البوابة مفقود: ' + t);
         });
-        if (document.getElementById('tab-btn-train')) throw new Error('تبويب التدريب المستقل ما زال موجوداً رغم دمجه في «التدريبات والاختبارات»');
+        if (document.getElementById('tab-btn-train')) throw new Error('تبويب التدريب المستقل ما زال موجوداً رغم دمجه في «تدريب على موضوع محدد»');
         if (document.getElementById('portal-tab-train')) throw new Error('صفحة التدريب المستقلة ما زالت موجودة رغم الدمج');
+        const examTabBtn = document.getElementById('tab-btn-exam');
+        if (!examTabBtn || examTabBtn.textContent.indexOf('تَدْرِيبٌ عَلَى مَوْضُوعٍ مُحَدَّدٍ') === -1) throw new Error('اسم تبويب البوابة ليس «تدريب على موضوع محدد»');
         const examTab = document.getElementById('portal-tab-exam');
-        if (!examTab || !examTab.contains(document.getElementById('portal-train-btn')) || !examTab.contains(document.getElementById('portal-exam-btn'))) throw new Error('زرا بدء التدريب والاختبار غير موجودين معاً داخل تبويب «التدريبات والاختبارات»');
+        if (!examTab || !examTab.contains(document.getElementById('portal-train-btn'))) throw new Error('زر بدء التدريب غير موجود داخل تبويب «تدريب على موضوع محدد»');
+        if (document.getElementById('portal-exam-btn')) throw new Error('زر «ابدأ الاختبار الآن» ما زال موجوداً رغم حذفه نهائياً وبقاء زر التدريب واحداً');
         if (!document.getElementById('portal-home') || !document.getElementById('portal-section-bar') || !document.getElementById('portal-section-title')) throw new Error('صفحة بوابة الطالب الرئيسية أو شريط صفحة القسم (العنوان وزر العودة) مفقود');
         if (typeof backToPortalHome !== 'function') throw new Error('دالة العودة إلى بوابة الطالب غير موجودة');
         if (!document.getElementById('portal-exam-progress-strip') || !document.getElementById('quiz-progress-strip')) throw new Error('أشرطة التقدم والإنجاز مفقودة');
@@ -16541,6 +16776,15 @@ async function phase4RunSelfChecks() {
         if (bm.cat !== 'curriculum' || bm.archived !== false) throw new Error('بناء رسالة مصنفة فشل');
         if (typeof adminActivateRegistration !== 'function' || typeof adminArchiveMessage !== 'function' || typeof renderAdminMsgCatTabs !== 'function') throw new Error('دوال إدارة الرسائل المتقدمة غير موجودة');
         if (!document.getElementById('admin-msg-cat-tabs') || !document.getElementById('admin-msg-priority')) throw new Error('تبويبات تصنيف الرسائل أو مرشح الأولوية مفقود');
+        if (assistantCategoryKey({ category: '', text: 'اِقْتِرَاح: إضافة مسابقة أسبوعية' }) !== 'suggestion') throw new Error('تصنيف الاقتراحات مع التشكيل والهمزات فشل');
+        if (typeof assistantNormText !== 'function') throw new Error('دالة تطبيع نص تصنيف الرسائل مفقودة');
+        if (!document.getElementById('preview-back-btn')) throw new Error('زر عودة صفحة المعاينة المشتركة بلا معرف ثابت');
+        if (typeof moveBatchRowAcrossPages !== 'function' || typeof bumpAdminQuestionsCounter !== 'function') throw new Error('دوال تحريك الأسئلة عبر الصفحات أو تحديث عدّاد الأسئلة المعروضة مفقودة');
+        if (typeof isCloudQuotaError !== 'function' || typeof cloudQuotaBlocked !== 'function' || typeof noteCloudQuotaError !== 'function') throw new Error('قاطع تهدئة حصة Firestore مفقود');
+        const trainBtn = document.getElementById('portal-train-btn');
+        if (!trainBtn || !/background/i.test(trainBtn.getAttribute('style') || '')) throw new Error('زر بدء التدريب بلا خلفية صريحة متباينة مع نصه الأبيض');
+        const qiBackBtns = document.querySelectorAll('#modal-exam-quick-info [onclick*="closeExamQuickInfo"]');
+        if (qiBackBtns.length < 2) throw new Error('نافذة المعلومة السريعة داخل الحل بلا زري عودة (علوي وسفلي ثابت) ظاهرين دائماً');
         const phraseEls = document.querySelectorAll('#header-branch-name');
         if (phraseEls.length !== 1) throw new Error('عبارة الترويسة مكررة أو مفقودة');
         const phraseEl = phraseEls[0];
@@ -16549,7 +16793,7 @@ async function phase4RunSelfChecks() {
         ['text-amber-400', 'font-extrabold', 'text-lg', 'sm:text-xl'].forEach(cls => {
             if (!phraseEl.classList.contains(cls)) throw new Error('عبارة «طريق التفوق» ليست بنفس خط ولون وحجم عبارة اسم الأستاذ: ' + cls);
         });
-        return 'البوابة بأربعة أقسام (شرح/تدريبات واختبارات في تبويب واحد بزري بدء التدريب والاختبار/شهرية/سجل) وكل قسم صفحة مستقلة بزر عودة لبوابة الطالب وأشرطة تقدم بشكل يختاره المعلم، وقسم الفقرات النصية ونوع العنصر العام محذوفان من الواجهة مع بقاء البيانات متوافقة، ورسائل المساعد مصنفة بخمسة تصنيفات مع أولوية وأرشفة وقوالب وتفعيل حساب بضغطة، وعبارة الترويسة واحدة بجوار زر الوضع المظلم وبنفس خط ولون وحجم عبارة اسم الأستاذ';
+        return 'البوابة بأربعة أقسام (شرح/تدريب على موضوع محدد بزر تدريب واحد بخصائص الاختبار كاملة ودرجته تُحفظ/شهرية/سجل) وكل قسم صفحة مستقلة بزر عودة لبوابة الطالب وأشرطة تقدم بشكل يختاره المعلم، وقسم الفقرات النصية ونوع العنصر العام محذوفان من الواجهة مع بقاء البيانات متوافقة، ورسائل المساعد مصنفة بخمسة تصنيفات مع أولوية وأرشفة وقوالب وتفعيل حساب بضغطة، وعبارة الترويسة واحدة بجوار زر الوضع المظلم وبنفس خط ولون وحجم عبارة اسم الأستاذ';
     });
     const passed = results.filter(r => r.ok).length;
     safeLocalSet(P4_CHECK_KEY, JSON.stringify({ at: new Date().toISOString(), passed, total: results.length, results }));
@@ -16598,7 +16842,7 @@ function phase4RefreshCard() {
         trashBox.innerHTML = trash.length ? trash.map(t =>
             '<div class="flex flex-wrap items-center gap-2 bg-white rounded-xl border border-emerald-200 px-3 py-2"><span class="text-xs font-bold text-slate-700 flex-1">' + escapeHTML(SECTION_LABELS_AR[t.section] || t.section) + ': ' + (t.items && t.items.length ? t.items.length : (t.count || 0)) + ' عنصراً — ' + escapeHTML(t.label || '') + ' — ' + escapeHTML(p4FmtDate(t.at)) + (t.note ? ' — ' + escapeHTML(t.note) : '') + '</span>' +
             (t.items && t.items.length ? '<button type="button" onclick="phase4RestoreTrash(\'' + t.trashId + '\')" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-3 py-1.5 rounded-lg text-[11px] cursor-pointer">استعادة</button>' : '') +
-            '<button type="button" onclick="phase4DeleteTrashEntry(\'' + t.trashId + '\')" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-3 py-1.5 rounded-lg text-[11px] cursor-pointer">حذف نهائي</button></div>'
+            '<button type="button" onclick="phase4DeleteTrashEntry(\'' + t.trashId + '\')" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-3 py-1.5 rounded-lg text-[11px] cursor-pointer"><i class="fa-solid fa-trash"></i> حذف نهائي</button></div>'
         ).join('') : '<p class="text-xs font-bold text-slate-500">سلة المهملات فارغة.</p>';
     }
     const archives = p4LoadArchives();
@@ -16779,7 +17023,6 @@ function enterStudentPortal() {
     const trainCountEl = document.getElementById('portal-train-count-desc'); if (trainCountEl) trainCountEl.textContent = appSettings.examCount || 20;
     const trainTimeEl = document.getElementById('portal-train-time-desc'); if (trainTimeEl) trainTimeEl.textContent = `${appSettings.examDuration || 20} دَقِيقَةً`;
     document.getElementById('portal-exam-time-desc').textContent = `${appSettings.examDuration || 20} دَقِيقَةٌ`;
-    document.getElementById('portal-start-btn-text').textContent = appSettings.startBtnText || "ابْدَأِ الِاخْتِبَارِ الْآنَ";
     const wrapper = document.getElementById('portal-body-wrapper');
     const contentArea = document.getElementById('portal-content-area');
     wrapper.classList.remove('justify-start');
@@ -16980,25 +17223,34 @@ const ASST_MAX_REPLY = 2000;
 const ASST_RATE_MAX = 5;
 const ASST_RATE_WINDOW_MS = 10 * 60 * 1000;
 const ASST_CATEGORIES = {
-    registration: { label: 'طلبات التسجيل والتفعيل', icon: 'fa-user-check' },
+    registration: { label: 'طلبات التسجيل والتفعيل', icon: 'fa-user-plus' },
     curriculum: { label: 'أسئلة في المنهج', icon: 'fa-book-open' },
-    technical: { label: 'مشاكل تقنية', icon: 'fa-screwdriver-wrench' },
+    technical: { label: 'مشاكل تقنية', icon: 'fa-gear' },
     general: { label: 'استفسارات عامة', icon: 'fa-circle-question' },
     suggestion: { label: 'اقتراحات', icon: 'fa-lightbulb' }
 };
+function assistantNormText(s) {
+    // تطبيع عربي للتصنيف: إزالة التشكيل وتوحيد الهمزات والألف المقصورة والتاء المربوطة،
+    // حتى لا يفشل تصنيف «أقترح» أو «اِقْتِرَاح» لمجرد همزة أو تشكيل.
+    return String(s || '')
+        .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه');
+}
 function assistantCategoryKey(m) {
     if (!m || typeof m !== 'object') return 'general';
     if (m.cat && ASST_CATEGORIES[m.cat]) return m.cat;
-    const c = String(m.category || '');
+    const c = assistantNormText(m.category || '');
     if (/تسجيل|تفعيل/.test(c)) return 'registration';
     if (/اقتراح/.test(c)) return 'suggestion';
-    if (/تقني|مشكلة في الدخول|مشكلة/.test(c)) return 'technical';
+    if (/تقني|مشكله/.test(c)) return 'technical';
     if (/منهج|درس|اختبار|شرح/.test(c)) return 'curriculum';
-    const t = String(m.subject || '') + ' ' + String(m.text || '');
-    if (/تسجيل|تفعيل حساب|إنشاء حساب/.test(t)) return 'registration';
+    const t = assistantNormText((m.subject || '') + ' ' + (m.text || ''));
+    if (/تسجيل|تفعيل حساب|انشاء حساب/.test(t)) return 'registration';
     if (/اقترح|اقتراح/.test(t)) return 'suggestion';
-    if (/لا أستطيع الدخول|كلمة المرور|خطأ تقني|لا يعمل|مشكلة/.test(t)) return 'technical';
-    if (/اشرح|ما معنى|إعراب|قاعدة نحوية|سؤال في درس/.test(t)) return 'curriculum';
+    if (/لا استطيع الدخول|كلمه المرور|خطا تقني|لا يعمل|مشكله/.test(t)) return 'technical';
+    if (/اشرح|ما معني|اعراب|قاعده نحويه|سوال في درس/.test(t)) return 'curriculum';
     return 'general';
 }
 var assistantMessages = (function () {
@@ -17406,7 +17658,7 @@ function renderAdminMessages() {
             : 'طالب مسجل' + (m.grade ? ' — ' + escapeHTML(m.grade) : '') + (m.stage ? ' (' + escapeHTML(m.stage) + ')' : '');
         return '<div style="background:#fff;border:2px solid ' + (m.status === 'new' ? '#fca5a5' : '#e2e8f0') + ';border-radius:16px;padding:14px 16px;">' +
             '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">' +
-                '<div style="font-weight:900;font-size:15px;color:#0f172a;">' + escapeHTML(m.studentName || '—') + ' <span style="background:#f0fdfa;color:#0f766e;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:900;"><i class="fa-solid ' + escapeHTML((ASST_CATEGORIES[assistantCategoryKey(m)] || {}).icon || 'fa-tag') + '"></i> ' + escapeHTML((ASST_CATEGORIES[assistantCategoryKey(m)] || {}).label || m.category || '') + '</span>' + (m.priority === 'high' ? '<span style="background:#fee2e2;color:#991b1b;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:900;">أولوية عالية</span>' : '') + (m.archived ? '<span style="background:#e2e8f0;color:#475569;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:900;">مؤرشفة</span>' : '') + '</div>' +
+                '<div style="font-weight:900;font-size:15px;color:#0f172a;">' + escapeHTML(m.studentName || '—') + ' <span style="background:#f0fdfa;color:#0f766e;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:900;"><i class="fa-solid ' + escapeHTML((ASST_CATEGORIES[assistantCategoryKey(m)] || {}).icon || 'fa-bookmark') + '"></i> ' + escapeHTML((ASST_CATEGORIES[assistantCategoryKey(m)] || {}).label || m.category || '') + '</span>' + (m.priority === 'high' ? '<span style="background:#fee2e2;color:#991b1b;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:900;">أولوية عالية</span>' : '') + (m.archived ? '<span style="background:#e2e8f0;color:#475569;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:900;">مؤرشفة</span>' : '') + '</div>' +
                 '<div style="display:flex;gap:6px;align-items:center;">' + assistantStatusChip(m) + '<span style="font-size:11px;font-weight:800;color:#94a3b8;">' + escapeHTML(assistantFmtDate(m.createdAt)) + '</span></div>' +
             '</div>' +
             '<div style="font-size:12px;font-weight:800;color:#64748b;margin-top:4px;">' + meta + '</div>' +
@@ -17421,11 +17673,11 @@ function renderAdminMessages() {
                 '</div>' +
                 '<textarea data-asst-reply-for="' + escapeHTML(m.id) + '" rows="2" maxlength="' + ASST_MAX_REPLY + '" placeholder="اكتب ردك هنا… يظهر للطالب داخل المساعد، وللزائر عند عودته برمز متابعته" style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid #e2e8f0;font-weight:700;font-size:13.5px;">' + escapeHTML(m.reply || '') + '</textarea>' +
                 '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-                    '<button type="button" data-asst-act="reply" data-asst-id="' + escapeHTML(m.id) + '" style="background:#0d9488;color:#fff;font-weight:900;font-size:13px;padding:9px 18px;border:0;border-radius:11px;cursor:pointer;"><i class="fa-solid fa-reply"></i> ' + (m.reply ? 'تحديث الرد' : 'إرسال الرد') + '</button>' +
+                    '<button type="button" data-asst-act="reply" data-asst-id="' + escapeHTML(m.id) + '" style="background:#0d9488;color:#fff;font-weight:900;font-size:13px;padding:9px 18px;border:0;border-radius:11px;cursor:pointer;"><i class="fa-solid fa-arrow-rotate-left"></i> ' + (m.reply ? 'تحديث الرد' : 'إرسال الرد') + '</button>' +
                     (m.status === 'new' ? '<button type="button" data-asst-act="read" data-asst-id="' + escapeHTML(m.id) + '" style="background:#fef9c3;color:#854d0e;font-weight:900;font-size:13px;padding:9px 16px;border:2px solid #fde68a;border-radius:11px;cursor:pointer;">تعليم كمقروءة</button>' : '') +
                     '<button type="button" data-asst-act="delete" data-asst-id="' + escapeHTML(m.id) + '" style="background:#fff1f2;color:#be123c;font-weight:900;font-size:13px;padding:9px 16px;border:2px solid #fecdd3;border-radius:11px;cursor:pointer;"><i class="fa-solid fa-trash"></i> حذف</button>' +
-                    (assistantCategoryKey(m) === 'registration' ? '<button type="button" data-asst-act="activate" data-asst-id="' + escapeHTML(m.id) + '" style="background:#7c3aed;color:#fff;font-weight:900;font-size:13px;padding:9px 16px;border:0;border-radius:11px;cursor:pointer;"><i class="fa-solid fa-user-check"></i> إنشاء حساب طالب وتفعيله</button>' : '') +
-                    '<button type="button" data-asst-act="archive" data-asst-id="' + escapeHTML(m.id) + '" style="background:#f1f5f9;color:#334155;font-weight:900;font-size:13px;padding:9px 16px;border:2px solid #cbd5e1;border-radius:11px;cursor:pointer;"><i class="fa-solid fa-box-archive"></i> ' + (m.archived ? 'إلغاء الأرشفة' : 'أرشفة') + '</button>' +
+                    (assistantCategoryKey(m) === 'registration' ? '<button type="button" data-asst-act="activate" data-asst-id="' + escapeHTML(m.id) + '" style="background:#7c3aed;color:#fff;font-weight:900;font-size:13px;padding:9px 16px;border:0;border-radius:11px;cursor:pointer;"><i class="fa-solid fa-user-plus"></i> إنشاء حساب طالب وتفعيله</button>' : '') +
+                    '<button type="button" data-asst-act="archive" data-asst-id="' + escapeHTML(m.id) + '" style="background:#f1f5f9;color:#334155;font-weight:900;font-size:13px;padding:9px 16px;border:2px solid #cbd5e1;border-radius:11px;cursor:pointer;"><i class="fa-solid fa-folder-open"></i> ' + (m.archived ? 'إلغاء الأرشفة' : 'أرشفة') + '</button>' +
                 '</div>' +
             '</div>' +
         '</div>';
@@ -17523,9 +17775,9 @@ function assistantPriorityOptionsHtml(sel) {
 function renderAdminMsgCatTabs(counts) {
     const box = document.getElementById('admin-msg-cat-tabs');
     if (!box) return;
-    const tabs = [['all', 'كل الرسائل', 'fa-inbox']];
+    const tabs = [['all', 'كل الرسائل', 'fa-list-ul']];
     Object.keys(ASST_CATEGORIES).forEach(k => tabs.push([k, ASST_CATEGORIES[k].label, ASST_CATEGORIES[k].icon]));
-    tabs.push(['archived', 'الأرشيف', 'fa-box-archive']);
+    tabs.push(['archived', 'الأرشيف', 'fa-folder-open']);
     box.innerHTML = tabs.map(t => {
         const active = (t[0] === 'archived') ? ((document.getElementById('admin-msg-filter') || {}).value === 'archived') : (_adminMsgCat === t[0] && (document.getElementById('admin-msg-filter') || {}).value !== 'archived');
         return '<button type="button" data-msg-cat-tab="' + t[0] + '" style="font-weight:900;font-size:12.5px;padding:8px 14px;border-radius:999px;cursor:pointer;border:2px solid ' + (active ? '#0d9488' : '#e2e8f0') + ';background:' + (active ? '#0d9488' : '#fff') + ';color:' + (active ? '#fff' : '#334155') + ';"><i class="fa-solid ' + t[2] + '"></i> ' + t[1] + ' <span style="background:' + (active ? 'rgba(255,255,255,.25)' : '#f1f5f9') + ';padding:1px 8px;border-radius:999px;">' + (counts[t[0]] || 0) + '</span></button>';
