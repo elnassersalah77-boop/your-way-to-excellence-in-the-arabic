@@ -865,7 +865,7 @@ select, select option {
             <!-- ختم إصدار البناء: للتحقق اليقيني من النسخة المنشورة على الرابط -->
             <div class="bg-sky-50 p-4 rounded-3xl shadow-sm border-2 border-sky-200 flex flex-wrap items-center justify-between gap-2">
                 <span class="font-black text-sky-950 text-sm"><i class="fa-solid fa-fingerprint text-sky-600 ml-1"></i> ختم إصدار المنصة المنشورة</span>
-                <span id="settings-build-stamp" class="font-black text-sky-900 text-sm bg-white border border-sky-200 rounded-xl px-3 py-1.5">الإصدار 15 — بُني بتاريخ 2026-12-10 الساعة 21:46 (بتوقيت مسقط)</span>
+                <span id="settings-build-stamp" class="font-black text-sky-900 text-sm bg-white border border-sky-200 rounded-xl px-3 py-1.5">الإصدار 16 — بُني بتاريخ 2026-12-10</span>
             </div>
 
             <!-- محتوى الإعدادات المجمّع بالكامل في حاوية واحدة -->
@@ -2514,8 +2514,7 @@ service firebase.storage {
     </div>
     <!-- Footer -->
     <footer class="bg-slate-800 text-slate-400 py-4 text-center text-xs font-bold border-t border-slate-700">
-        <p>جَمِيعُ الْحُقُوقِ مَحْفُوظَةٌ © <span id="footer-year">2026</span> - الأستاذ صلاح حمدي يوسف</p>
-        <p class="mt-1 text-slate-500">ختم بناء المنصة: <span id="footer-build-stamp">الإصدار 15 — بُني بتاريخ 2026-12-10 الساعة 21:46 (بتوقيت مسقط)</span></p>
+        <p>جَمِيعُ الْحُقُوقِ مَحْفُوظَةٌ © <span id="footer-year">2026</span> - الأستاذ صلاح حمدي يوسف <span class="text-slate-500">— <span id="footer-build-stamp">الإصدار 16 — بُني بتاريخ 2026-12-10</span></span></p>
     </footer>
 <!-- السكربت الشامل للنسخة 2.0 (الجزء الثامن) -->
     <script>
@@ -2542,7 +2541,7 @@ const PLATFORM_FORMAT_VERSION = 3;
 // ختم إصدار البناء: يُحدَّث مع كل نسخة منشورة، ويظهر في الإعدادات
 // العامة وفي تذييل الصفحة، حتى يُتحقق يقيناً من النسخة التي يخدمها
 // الرابط المنشور فعلاً (لا نسخة أقدم ولا مخزنة مؤقتاً).
-const PLATFORM_BUILD_STAMP = 'الإصدار 15 — بُني بتاريخ 2026-12-10 الساعة 21:46 (بتوقيت مسقط)';
+const PLATFORM_BUILD_STAMP = 'الإصدار 16 — بُني بتاريخ 2026-12-10';
 const CLOUD_DOC_MAX_BYTES = 720000; // أقل بأمان من حد مستند Firestore (1MiB)
 const IMAGE_TARGET_BYTES = 280000;
 const IMAGE_MAX_DIMENSION = 1280;
@@ -2637,8 +2636,11 @@ function setPlatformStatus(text, kind, durationMs) {
 function showPlatformToast(message, kind) {
     let text = String(message == null ? '' : message).trim();
     if (!text) return;
-    // رسائل تقنية لا يحتاجها المستخدم إطلاقاً
-    if (/لا توجد تغييرات جديدة/.test(text)) return;
+    // نتيجة «لا توجد تغييرات» ليست رسالة تقنية تُخفى: هي جواب ضغطة
+    // حفظ صريحة، فتظهر فوراً عند كل ضغطة (شريط حالة واحد يعيد ضبط
+    // مؤقّت إخفائه فلا تتراكم رسائل مزعجة). كان ابتلاعها هنا هو سبب
+    // صمت زر «حفظ الأسئلة فقط» رغم صفر الكتابات السحابية.
+    if (/لا توجد تغييرات/.test(text)) { setPlatformStatus(text, 'success', 4000); return; }
     if (/ضُغطت الصورة|رُفعت الصورة وضُغطت/.test(text)) {
         setPlatformStatus('تمت إضافة الصورة', 'success', 1600);
         return;
@@ -4264,7 +4266,8 @@ async function saveCollectionWithUi(name, label, items, localKey) {
         if (!res.cloud) {
             showPlatformToast('حُفظت بيانات «' + label + '» محلياً على هذا الجهاز. السحابة غير متاحة حالياً، فاضغط الحفظ مجدداً عند عودة الاتصال.', 'warn');
         } else if (res.skipped) {
-            hidePlatformStatus();
+            // حفظ بلا تغيير ليس صمتاً: نتيجة مرئية فورية عند كل ضغطة
+            showPlatformToast('لا توجد تغييرات لحفظها في «' + label + '»؛ كل شيء محفوظ كما هو.');
         } else {
             showPlatformToast('تم الحفظ');
         }
@@ -7140,22 +7143,29 @@ async function saveStateNow(showLoading) {
         }
 
 async function saveQuestionsState() {
-    // مسار سريع صريح لزر «حفظ الأسئلة فقط» (وهو الزر الظاهر أعلى صفحة
-    // البنك قبل اختيار أي مرحلة أو صف، حيث القائمة فارغة): إن طابقت
-    // بصمة البنك الحالية أساسَ آخر تحميل/حفظ — وهو مبني من التمثيل
-    // النهائي نفسه — فلا كتابات سحابية إطلاقاً ولا مؤشر تحميل،
-    // واكتمال فوري برسالة «لا تغييرات». أي اختلاف حقيقي يسلك مسار
-    // الحفظ التفاضلي الكامل كالمعتاد.
+    // كل ضغطة على «حفظ الأسئلة فقط» تعطي نتيجة مرئية فورية فلا صمت
+    // أبداً — حتى من صفحة البنك الفارغة قبل اختيار أي مرحلة أو صف:
+    // إن منع حارسُ قابلية الكتابة الحفظَ (لأن تحميل القسم الأصلي
+    // تعذّر) تظهر رسالة توجيه واضحة مع حفظ محلي، وإن طابقت بصمة
+    // البنك أساسَ آخر تحميل/حفظ — وهو مبني من التمثيل النهائي
+    // نفسه — فلا كتابات سحابية إطلاقاً واكتمال فوري برسالة «لا
+    // توجد تغييرات لحفظها». أي اختلاف حقيقي يسلك مسار الحفظ
+    // التفاضلي الكامل كالمعتاد، ومساره المتخطّى يعلن النتيجة أيضاً.
+    if (!isSectionWritable('questions')) {
+        persistLocalBackup('questions', questionBank || []);
+        safeLocalSet('questionBank', JSON.stringify(questionBank || []));
+        showPlatformToast('تعذّر حفظ بنك الأسئلة في السحابة لأن تحميله الأصلي لم يكتمل على هذا الجهاز، حتى لا تُستبدل بياناته السحابية ببيانات افتراضية. حُفظت نسختك محلياً؛ أعد فتح المنصة عند توفر الاتصال ثم اضغط الحفظ مجدداً.', 'error');
+        return { cloud: false, blocked: true, parts: 0 };
+    }
     try {
-        if (isSectionWritable('questions') && window._cloudCollectionHash['questions']) {
+        if (window._cloudCollectionHash['questions']) {
             const fp = await shortFingerprintAsync(canonicalStringify(sectionCanonicalList('questions', questionBank || [])));
             if (fp === window._cloudCollectionHash['questions']) {
                 const hasQueuedWrites = (typeof _itemOpsQueue !== 'undefined' ? _itemOpsQueue : []).some(o => o && o.section === 'questions' && o.kind === 'write');
                 if (!hasQueuedWrites) {
                     persistLocalBackup('questions', questionBank || []);
                     safeLocalSet('questionBank', JSON.stringify(questionBank || []));
-                    hidePlatformStatus();
-                    showPlatformToast('لا توجد تغييرات جديدة في بنك الأسئلة؛ كل شيء محفوظ في السحابة كما هو.');
+                    showPlatformToast('لا توجد تغييرات لحفظها في بنك الأسئلة؛ كل شيء محفوظ كما هو.');
                     return { cloud: true, skipped: true, fastPath: true };
                 }
             }
@@ -9916,7 +9926,7 @@ function toggleBatchRowType(selectEl) {
 async function saveAdminQuestionsDirectly() {
     const fGrade = document.getElementById('filter-q-grade')?.value || '';
     if (!fGrade) {
-        showPlatformToast("يرجى اختيار الصف الدراسي من الفلاتر أولاً.");
+        showPlatformToast("يرجى اختيار المرحلة والصف الدراسي من الفلاتر أولاً لعرض أسئلة الصفحة وحفظ تغييراتها.");
         return;
     }
     setPlatformProgress('جارٍ حفظ بنك الأسئلة…', 30);
@@ -12499,8 +12509,9 @@ function printReportTextPDF(reportHtml, filename, onDone) {
     hint.setAttribute('dir', 'rtl');
     hint.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:100004;pointer-events:auto;background:#0f172a;color:#ffffff;border-radius:16px;padding:14px 16px;box-shadow:0 18px 44px rgba(0,0,0,.45);font-family:\'IBM Plex Sans Arabic\',sans-serif;';
     hint.innerHTML = '<div style="font-weight:900;font-size:15px;margin-bottom:6px;">تصدير PDF نصي (قابل للبحث والنسخ)</div>' +
-        '<div style="font-size:13px;line-height:1.9;opacity:.92;">فُتحت نافذة طباعة المتصفح: اختر «حفظ كـ PDF» ثم «حفظ» ليصلك الملف كاملاً دون قصّ. إن لم تظهر النافذة في عارضك الحالي، استخدم زر الطريقة الاحتياطية أدناه.</div>' +
+        '<div style="font-size:13px;line-height:1.9;opacity:.92;">الشريط بانتظار اختيارك، والطباعة لا تبدأ تلقائياً: اضغط «طباعة / حفظ PDF نصي» لفتح نافذة طباعة المتصفح ثم اختر «حفظ كـ PDF» ليصلك الملف كاملاً دون قصّ، أو نزّل الملف بالطريقة الاحتياطية المصوّرة، أو أغلق الشريط في أي وقت.</div>' +
         '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">' +
+        '<button type="button" data-act="print" style="background:#0284c7;color:#ffffff;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:900;font-size:14px;cursor:pointer;">طباعة / حفظ PDF نصي</button>' +
         '<button type="button" data-act="img" style="background:#d97706;color:#ffffff;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:900;font-size:14px;cursor:pointer;">تنزيل PDF بالطريقة الاحتياطية (مصوّر)</button>' +
         '<button type="button" data-act="close" style="background:#e2e8f0;color:#0f172a;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:900;font-size:14px;cursor:pointer;">إغلاق</button></div>';
     document.body.appendChild(hint);
@@ -12525,6 +12536,7 @@ function printReportTextPDF(reportHtml, filename, onDone) {
         if (noopTimer) clearTimeout(noopTimer);
         window.removeEventListener('afterprint', onAfterPrint);
         window.removeEventListener('beforeprint', onBeforePrint);
+        document.removeEventListener('keydown', onEscKey, true);
         document.documentElement.classList.remove('printing-report');
         document.title = oldTitle;
         root.innerHTML = '';
@@ -12535,6 +12547,8 @@ function printReportTextPDF(reportHtml, filename, onDone) {
     const onBeforePrint = () => { printDialogSeen = true; };
     window.addEventListener('afterprint', onAfterPrint);
     window.addEventListener('beforeprint', onBeforePrint);
+    const onEscKey = e => { if (e && e.key === 'Escape') cleanup(true); };
+    document.addEventListener('keydown', onEscKey, true);
     safetyTimer = setTimeout(() => {
         showPlatformToast('انتهت مهلة مسار PDF النصي (٦٠ ثانية) فأُغلق تلقائياً واستُعيدت الأزرار. إن لم يصلك الملف، جرّب زر «الطريقة الاحتياطية (مصوّر)».', 'warn');
         cleanup(true);
@@ -12544,27 +12558,42 @@ function printReportTextPDF(reportHtml, filename, onDone) {
         cleanup(false);
         exportReportImagePDF(reportHtml, filename, 'جاري تجهيز ملف PDF...', finish);
     });
-    setTimeout(() => {
+    // لا طباعة تلقائية بعد الآن: فتح نافذة الطباعة فور تجهيز الشريط
+    // كان يحجز الصفحة كلها في العارضات التي لا تعرض النافذة أصلاً
+    // (المتصفح الآلي والنوافذ المدمجة)، فلا يعمل إغلاق ولا احتياطي
+    // لأكثر من دقيقة. الشريط الآن ينتظر اختيار المستخدم وأزراره
+    // الثلاثة عاملة قبل أي طباعة، والطباعة تبدأ من زرها فقط. كشف
+    // الطباعة الصامتة يبقى لكن بعد ضغطة الزر: إن عادت print() فوراً
+    // دون beforeprint يبقى الشريط مفتوحاً برسالة واضحة ليختار
+    // المستخدم الاحتياطي أو الإغلاق، ومؤقّت الأمان وحده يغلق عند
+    // المهلة. والإنهاء — إغلاقاً أو إلغاءً أو مهلة — يُبلَّغ
+    // للمستدعي مرة واحدة فتُستعاد أزرار التصدير دائماً.
+    const armSafety = ms => {
+        if (safetyTimer) clearTimeout(safetyTimer);
+        safetyTimer = setTimeout(() => {
+            showPlatformToast('انتهت مهلة شريط تصدير PDF فأُغلق تلقائياً واستُعيدت الأزرار. إن لم يصلك الملف، أعد التصدير ثم اختر الطباعة أو الطريقة الاحتياطية.', 'warn');
+            cleanup(true);
+        }, ms);
+    };
+    const printBtn = hint.querySelector('[data-act="print"]');
+    if (printBtn) printBtn.addEventListener('click', () => {
         if (cleaned) return;
+        printDialogSeen = false;
+        armSafety(60000);
         const printStartedAt = Date.now();
         try { window.print(); }
         catch (e) {
-            cleanup(false);
-            exportReportImagePDF(reportHtml, filename, 'جاري تجهيز ملف PDF...', finish);
+            showPlatformToast('تعذّرت الطباعة في هذا العارض؛ الشريط ما زال مفتوحاً: استخدم «الطريقة الاحتياطية (مصوّر)» لتنزيل الملف أو أغلق الشريط.', 'warn');
             return;
         }
-        // طباعة صامتة: print() عادت فوراً ولم يصل beforeprint — العارض
-        // لا يملك نافذة طباعة أصلاً، فلا نترك الشريط والأزرار معلّقة:
-        // نُنهي المسار خلال ثوانٍ برسالة واضحة ونستعيد الأزرار، ويبقى
-        // زر الطريقة الاحتياطية في الشريط متاحاً حتى لحظة الإنهاء.
         if (Date.now() - printStartedAt < 400) {
+            if (noopTimer) clearTimeout(noopTimer);
             noopTimer = setTimeout(() => {
                 if (cleaned || printDialogSeen) return;
-                showPlatformToast('لم تظهر نافذة طباعة في هذا العارض، فأُنهي مسار PDF النصي دون تجميد واستُعيدت الأزرار. لتنزيل الملف استخدم «الطريقة الاحتياطية (مصوّر)».', 'warn');
-                cleanup(true);
+                showPlatformToast('لم تظهر نافذة طباعة في هذا العارض؛ الشريط ما زال مفتوحاً: استخدم «الطريقة الاحتياطية (مصوّر)» لتنزيل الملف أو أغلق الشريط.', 'warn');
             }, 3000);
         }
-    }, 80);
+    });
 }
 
 // واجهة التصدير الموحدة كما تستدعيها كل المواضع (نتيجة الطالب، سجل
@@ -15995,6 +16024,46 @@ async function phase4RunSelfChecks() {
             if (stray && stray.parentNode) stray.parentNode.removeChild(stray);
         }
         return 'النافذة ظهرت بزر إلغاء من أول لحظة، والإلغاء أغلقها وبلّغ المستدعي مرة واحدة فتُستعاد أزرار التصدير';
+    });
+    run('زر حفظ الأسئلة: رسالة «لا توجد تغييرات لحفظها» ظاهرة عند كل ضغطة', () => {
+        if (typeof saveQuestionsState !== 'function') throw new Error('دالة حفظ الأسئلة غير موجودة');
+        if (typeof showPlatformToast !== 'function' || typeof setPlatformStatus !== 'function') throw new Error('دوال التنبيه غير موجودة');
+        showPlatformToast('لا توجد تغييرات لحفظها في بنك الأسئلة؛ كل شيء محفوظ كما هو.');
+        const el = document.getElementById('platform-status');
+        const label = document.getElementById('platform-status-text');
+        if (!el || el.style.display === 'none' || !label || !/لا توجد تغييرات لحفظها/.test(label.textContent)) throw new Error('رسالة عدم وجود تغييرات لم تظهر (ابتلاع صامت كما كان)');
+        showPlatformToast('لا توجد تغييرات لحفظها في بنك الأسئلة؛ كل شيء محفوظ كما هو.');
+        if (el.style.display === 'none' || !/لا توجد تغييرات لحفظها/.test(label.textContent)) throw new Error('الضغطة الثانية الفورية لم تُظهر الرسالة (منع تكرار صامت)');
+        hidePlatformStatus();
+        return 'رسالة «لا توجد تغييرات لحفظها» تظهر في شريط الحالة عند كل ضغطة ولا تُبتلع صامتاً، بشريط واحد لا يتراكم';
+    });
+    run('شريط PDF النصي: انتظار اختيار المستخدم بلا طباعة تلقائية', () => {
+        if (typeof printReportTextPDF !== 'function') throw new Error('دالة PDF النصي غير موجودة');
+        const prevPrint = window.print;
+        let printCalls = 0;
+        window.print = () => { printCalls++; };
+        let doneCalls = 0;
+        try {
+            printReportTextPDF('<p>تقرير فحص الشريط</p>', 'فحص.pdf', () => { doneCalls++; });
+            const hint = document.getElementById('print-report-hint');
+            if (!hint) throw new Error('شريط PDF لم يظهر');
+            if (printCalls !== 0) throw new Error('الطباعة فُتحت تلقائياً قبل اختيار المستخدم (' + printCalls + ')');
+            const printBtn = hint.querySelector('[data-act="print"]');
+            const imgBtn = hint.querySelector('[data-act="img"]');
+            const closeBtn = hint.querySelector('[data-act="close"]');
+            if (!printBtn || !imgBtn || !closeBtn) throw new Error('أزرار الشريط (طباعة/احتياطي/إغلاق) غير مكتملة');
+            printBtn.click();
+            if (printCalls !== 1) throw new Error('زر الطباعة لم يفتح الطباعة عند ضغطه');
+            closeBtn.click();
+            if (document.getElementById('print-report-hint')) throw new Error('الشريط لم يُغلق بزر الإغلاق');
+            if (doneCalls !== 1) throw new Error('اكتمال التصدير لم يُبلَّغ للمستدعي عند الإغلاق (' + doneCalls + ')');
+            if (document.documentElement.classList.contains('printing-report')) throw new Error('بقيت حالة الطباعة مفعّلة بعد الإغلاق');
+        } finally {
+            window.print = prevPrint;
+            const stray = document.getElementById('print-report-hint');
+            if (stray) { const c = stray.querySelector('[data-act="close"]'); if (c) c.click(); else if (stray.parentNode) stray.parentNode.removeChild(stray); }
+        }
+        return 'الشريط ظهر دون أي طباعة تلقائية، وزر «طباعة / حفظ PDF نصي» فتح الطباعة عند ضغطه فقط، والإغلاق أزال الشريط وبلّغ المستدعي فتُستعاد أزرار التصدير';
     });
     setPlatformProgress('جارٍ تشغيل الفحص الذاتي…', 70);
     run('بيانات كبيرة: تجهيز تبويبات سريع وتجزئة آمنة', () => {
