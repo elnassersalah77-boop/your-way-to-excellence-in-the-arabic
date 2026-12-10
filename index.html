@@ -862,6 +862,12 @@ select, select option {
                 </div>
             </div>
             
+            <!-- ختم إصدار البناء: للتحقق اليقيني من النسخة المنشورة على الرابط -->
+            <div class="bg-sky-50 p-4 rounded-3xl shadow-sm border-2 border-sky-200 flex flex-wrap items-center justify-between gap-2">
+                <span class="font-black text-sky-950 text-sm"><i class="fa-solid fa-fingerprint text-sky-600 ml-1"></i> ختم إصدار المنصة المنشورة</span>
+                <span id="settings-build-stamp" class="font-black text-sky-900 text-sm bg-white border border-sky-200 rounded-xl px-3 py-1.5">الإصدار 15 — بُني بتاريخ 2026-12-10 الساعة 21:46 (بتوقيت مسقط)</span>
+            </div>
+
             <!-- محتوى الإعدادات المجمّع بالكامل في حاوية واحدة -->
             <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-md border-2 border-slate-200 space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-bold">
@@ -2509,6 +2515,7 @@ service firebase.storage {
     <!-- Footer -->
     <footer class="bg-slate-800 text-slate-400 py-4 text-center text-xs font-bold border-t border-slate-700">
         <p>جَمِيعُ الْحُقُوقِ مَحْفُوظَةٌ © <span id="footer-year">2026</span> - الأستاذ صلاح حمدي يوسف</p>
+        <p class="mt-1 text-slate-500">ختم بناء المنصة: <span id="footer-build-stamp">الإصدار 15 — بُني بتاريخ 2026-12-10 الساعة 21:46 (بتوقيت مسقط)</span></p>
     </footer>
 <!-- السكربت الشامل للنسخة 2.0 (الجزء الثامن) -->
     <script>
@@ -2532,6 +2539,10 @@ service firebase.storage {
 // تجزئة سحابية حسب الحجم الفعلي، ضغط صور، استيراد/تصدير، تصحيح موحد
 // ============================================================
 const PLATFORM_FORMAT_VERSION = 3;
+// ختم إصدار البناء: يُحدَّث مع كل نسخة منشورة، ويظهر في الإعدادات
+// العامة وفي تذييل الصفحة، حتى يُتحقق يقيناً من النسخة التي يخدمها
+// الرابط المنشور فعلاً (لا نسخة أقدم ولا مخزنة مؤقتاً).
+const PLATFORM_BUILD_STAMP = 'الإصدار 15 — بُني بتاريخ 2026-12-10 الساعة 21:46 (بتوقيت مسقط)';
 const CLOUD_DOC_MAX_BYTES = 720000; // أقل بأمان من حد مستند Firestore (1MiB)
 const IMAGE_TARGET_BYTES = 280000;
 const IMAGE_MAX_DIMENSION = 1280;
@@ -3704,6 +3715,10 @@ async function ensureAllAnswersLoaded() {
     // بعد هذا الجلب تكون إجابات الأقسام جاهزة في الذاكرة، فيجوز عندها فقط
     // حذف وثيقة إجابة عنصر تبيّن أنه بلا إجابات فعلاً عند حفظه.
     window._answersReady = { questions: true, passages: true, monthlyExams: true };
+    // اكتمال الخزنة يغيّر التمثيل القانوني لعناصر كانت إجاباتها غير
+    // محمّلة عند بناء أساس البصمة أول مرة، فيُعاد بناء الأساس الآن من
+    // التمثيل المكتمل نفسه حتى يبقى «حفظ بلا تغيير» صفر كتابات فعلاً.
+    try { if (typeof refreshAllLoadedSectionBases === 'function') await refreshAllLoadedSectionBases(); } catch (e) { console.warn('save basis refresh after answers', e); }
 }
 // إعادة محاولة عمليات العناصر المعلقة (كتابة فشلت مؤقتاً) من أحدث حالة ذاكرية
 async function retryQueuedItemOps() {
@@ -3892,6 +3907,51 @@ function canonicalSaveItem(name, item) {
 }
 function legacyPartFps(parts) {
     return (parts || []).map(part => shortFingerprint(canonicalStringify(part)));
+}
+// ---------- أساس بصمات الحفظ من التمثيل النهائي في الذاكرة ----------
+// التشخيص المؤكد لبطء «حفظ الأسئلة فقط» بلا أي تغيير (نحو ٢١٩ ثانية
+// من صفحة فارغة قبل اختيار مرحلة): بصمة القسم كانت تُحسب أثناء
+// التحميل من العناصر الخام كما جاءت من السحابة، ثم يُعاد بناء البنك
+// في الذاكرة بالتطبيع (normalizeQuestionItem يضيف modelAnswers من
+// ans ويعيد ضبط الحقول) وبفصل الإجابات إلى الخزنة وبدمج القراءة
+// المزدوجة، فلا يطابق تمثيلُ الحفظ أساسَ التحميل أبداً، ويأخذ كل حفظ
+// المسار الكامل: إعادة تجزئة كل الأجزاء القديمة + تخطيط عناصر البنك
+// كلها (١٢١٦ عنصراً) + كتابات سحابية شاملة. الحل البنيوي: أساس
+// البصمة يُبنى أخيراً — بعد اكتمال التحميل والتطبيع والفصل والدمج —
+// من التمثيل النهائي نفسه الذي سيُحفظ لاحقاً، وبنفس الدالة القانونية،
+// فيتطابق الأساسان بحكم البناء، ويصبح الحفظ بلا تغيير صفر كتابات.
+function sectionCanonicalList(name, items) {
+    return (items || []).map(item => canonicalSaveItem(name, item));
+}
+function sectionFingerprintSync(name, items) {
+    return shortFingerprint(canonicalStringify(sectionCanonicalList(name, items)));
+}
+async function refreshSectionSaveBasis(name, items) {
+    if (!Array.isArray(items)) return null;
+    const cleaned = sectionCanonicalList(name, items);
+    const fp = await shortFingerprintAsync(canonicalStringify(cleaned));
+    window._cloudCollectionHash[name] = fp;
+    try { window._cloudLegacyPartFp[name] = legacyPartFps(chunkItemsByBytes(cleaned)); } catch (e) { console.warn('refresh part fps', name, e); }
+    return fp;
+}
+async function refreshAllLoadedSectionBases() {
+    const jobs = [];
+    const consider = (name, list) => {
+        if (sectionLoadState(name) !== 'cloud' || !Array.isArray(list)) return;
+        jobs.push(refreshSectionSaveBasis(name, list).catch(e => console.warn('refresh save basis', name, e)));
+    };
+    try { consider('questions', questionBank); } catch (e) {}
+    try { consider('paragraphs', paragraphs); } catch (e) {}
+    try { consider('passages', passagesBank); } catch (e) {}
+    try { consider('quickinfo', sanitizeQuickInfoList(quickInfoList || [])); } catch (e) {}
+    try { consider('monthlyExams', monthlyExamsBank); } catch (e) {}
+    await Promise.all(jobs);
+    try {
+        if (sectionLoadState('settings') === 'cloud') {
+            const cleanedSettings = deepCleanForFirestore(sanitizedSettingsObject(currentSettingsObject()));
+            window._cloudCollectionHash['settings'] = await shortFingerprintAsync(canonicalStringify(cleanedSettings));
+        }
+    } catch (e) { console.warn('refresh settings basis', e); }
 }
 async function cloudSaveCollectionNow(name, items, onProgress) {
     // حسابات الطلاب تُكتب سحابياً بتجزئة مملحة فقط (الصيغتان القديمة والعناصر معاً)
@@ -6634,6 +6694,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sectionLoadState('quickinfo') === 'cloud') persistLocalBackup('quickinfo', quickInfoList);
     if (sectionLoadState('monthlyExams') === 'cloud') { const full = localWithAnswers('monthlyExams', monthlyExamsBank); persistLocalBackup('monthlyExams', full); safeLocalSet('monthlyExamsBank', JSON.stringify(full)); }
     sequesterAllLoadedAnswers();
+    // أساس بصمات الحفظ يُبنى الآن من التمثيل النهائي في الذاكرة (بعد
+    // التطبيع وفصل الإجابات والدمج) لا من العناصر الخام أثناء التحميل،
+    // فأي حفظ لاحق بلا تغيير يُكتشف فوراً ويُنجز بصفر كتابات سحابية.
+    try { await refreshAllLoadedSectionBases(); } catch (e) { console.warn('save basis refresh', e); }
     toggleCloudLoading(false);
     if (typeof initApp === 'function') initApp();
     if (typeof updateQuickGradingBadge === 'function') updateQuickGradingBadge();
@@ -6963,6 +7027,12 @@ async function saveStateNow(showLoading) {
             
             const footerEl = document.getElementById('footer-year');
             if(footerEl) footerEl.textContent = appSettings.footerYear || "2026";
+
+            // ختم البناء من ثابت واحد حتى لا تختلف نسخه بين الإعدادات والتذييل
+            if (typeof PLATFORM_BUILD_STAMP !== 'undefined') {
+                const stampEls = [document.getElementById('footer-build-stamp'), document.getElementById('settings-build-stamp')];
+                stampEls.forEach(el => { if (el) el.textContent = PLATFORM_BUILD_STAMP; });
+            }
             
             // إضافة حماية للعناصر التي تم نقلها لبوابة الطالب حتى لا يتعطل الكود
             const countDesc = document.getElementById('display-exam-count-desc');
@@ -7070,6 +7140,27 @@ async function saveStateNow(showLoading) {
         }
 
 async function saveQuestionsState() {
+    // مسار سريع صريح لزر «حفظ الأسئلة فقط» (وهو الزر الظاهر أعلى صفحة
+    // البنك قبل اختيار أي مرحلة أو صف، حيث القائمة فارغة): إن طابقت
+    // بصمة البنك الحالية أساسَ آخر تحميل/حفظ — وهو مبني من التمثيل
+    // النهائي نفسه — فلا كتابات سحابية إطلاقاً ولا مؤشر تحميل،
+    // واكتمال فوري برسالة «لا تغييرات». أي اختلاف حقيقي يسلك مسار
+    // الحفظ التفاضلي الكامل كالمعتاد.
+    try {
+        if (isSectionWritable('questions') && window._cloudCollectionHash['questions']) {
+            const fp = await shortFingerprintAsync(canonicalStringify(sectionCanonicalList('questions', questionBank || [])));
+            if (fp === window._cloudCollectionHash['questions']) {
+                const hasQueuedWrites = (typeof _itemOpsQueue !== 'undefined' ? _itemOpsQueue : []).some(o => o && o.section === 'questions' && o.kind === 'write');
+                if (!hasQueuedWrites) {
+                    persistLocalBackup('questions', questionBank || []);
+                    safeLocalSet('questionBank', JSON.stringify(questionBank || []));
+                    hidePlatformStatus();
+                    showPlatformToast('لا توجد تغييرات جديدة في بنك الأسئلة؛ كل شيء محفوظ في السحابة كما هو.');
+                    return { cloud: true, skipped: true, fastPath: true };
+                }
+            }
+        }
+    } catch (e) { console.warn('questions fast path', e); }
     return saveCollectionWithUi('questions', 'بنك الأسئلة', questionBank || [], 'questionBank');
 }
 
@@ -12406,7 +12497,7 @@ function printReportTextPDF(reportHtml, filename, onDone) {
     const hint = document.createElement('div');
     hint.id = 'print-report-hint';
     hint.setAttribute('dir', 'rtl');
-    hint.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:100002;background:#0f172a;color:#ffffff;border-radius:16px;padding:14px 16px;box-shadow:0 18px 44px rgba(0,0,0,.45);font-family:\'IBM Plex Sans Arabic\',sans-serif;';
+    hint.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:100004;pointer-events:auto;background:#0f172a;color:#ffffff;border-radius:16px;padding:14px 16px;box-shadow:0 18px 44px rgba(0,0,0,.45);font-family:\'IBM Plex Sans Arabic\',sans-serif;';
     hint.innerHTML = '<div style="font-weight:900;font-size:15px;margin-bottom:6px;">تصدير PDF نصي (قابل للبحث والنسخ)</div>' +
         '<div style="font-size:13px;line-height:1.9;opacity:.92;">فُتحت نافذة طباعة المتصفح: اختر «حفظ كـ PDF» ثم «حفظ» ليصلك الملف كاملاً دون قصّ. إن لم تظهر النافذة في عارضك الحالي، استخدم زر الطريقة الاحتياطية أدناه.</div>' +
         '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">' +
@@ -12416,16 +12507,24 @@ function printReportTextPDF(reportHtml, filename, onDone) {
 
     let cleaned = false;
     let safetyTimer = null;
-    // الإغلاق مضمون من ثلاثة مصادر: حدث afterprint، وزر الإغلاق، ومؤقّت
-    // أمان أخير — ففي عارضات لا يصل فيها afterprint أبداً (نوافذ مدمجة
-    // تمنع الطباعة) كانت الشارة تبقى وأزرار التصدير معلّقة على
-    // «جاري التجهيز...» بلا نهاية. notify=false عند الانتقال للمسار
+    let noopTimer = null;
+    let printDialogSeen = false;
+    // الإغلاق مضمون من أربعة مصادر: حدث afterprint، وزر الإغلاق، وكشف
+    // الطباعة الصامتة، ومؤقّت أمان أخير — ففي عارضات لا يصل فيها
+    // afterprint أبداً (نوافذ مدمجة تمنع الطباعة) كانت الشارة تبقى
+    // وأزرار التصدير معلّقة على «جاري التجهيز...» بلا نهاية (وهو ما
+    // ظهر في اختبار سجل النتائج: تجميد تجاوز دقيقتين). زرا الشريط
+    // (الاحتياطي والإغلاق) يُربطان قبل استدعاء الطباعة نفسه ويعملان
+    // دائماً، والإنهاء — أيّاً كان مصدره — يُبلَّغ للمستدعي مرة واحدة
+    // فتُستعاد أزرار التصدير. notify=false عند الانتقال للمسار
     // الاحتياطي حتى لا تُستعاد أزرار التصدير قبل اكتمال إنشاء الملف.
     const cleanup = notify => {
         if (cleaned) return;
         cleaned = true;
         if (safetyTimer) clearTimeout(safetyTimer);
+        if (noopTimer) clearTimeout(noopTimer);
         window.removeEventListener('afterprint', onAfterPrint);
+        window.removeEventListener('beforeprint', onBeforePrint);
         document.documentElement.classList.remove('printing-report');
         document.title = oldTitle;
         root.innerHTML = '';
@@ -12433,18 +12532,37 @@ function printReportTextPDF(reportHtml, filename, onDone) {
         if (notify !== false) finish();
     };
     const onAfterPrint = () => cleanup(true);
+    const onBeforePrint = () => { printDialogSeen = true; };
     window.addEventListener('afterprint', onAfterPrint);
-    safetyTimer = setTimeout(() => cleanup(true), 120000);
+    window.addEventListener('beforeprint', onBeforePrint);
+    safetyTimer = setTimeout(() => {
+        showPlatformToast('انتهت مهلة مسار PDF النصي (٦٠ ثانية) فأُغلق تلقائياً واستُعيدت الأزرار. إن لم يصلك الملف، جرّب زر «الطريقة الاحتياطية (مصوّر)».', 'warn');
+        cleanup(true);
+    }, 60000);
     hint.querySelector('[data-act="close"]').addEventListener('click', () => cleanup(true));
     hint.querySelector('[data-act="img"]').addEventListener('click', () => {
         cleanup(false);
         exportReportImagePDF(reportHtml, filename, 'جاري تجهيز ملف PDF...', finish);
     });
     setTimeout(() => {
+        if (cleaned) return;
+        const printStartedAt = Date.now();
         try { window.print(); }
         catch (e) {
             cleanup(false);
             exportReportImagePDF(reportHtml, filename, 'جاري تجهيز ملف PDF...', finish);
+            return;
+        }
+        // طباعة صامتة: print() عادت فوراً ولم يصل beforeprint — العارض
+        // لا يملك نافذة طباعة أصلاً، فلا نترك الشريط والأزرار معلّقة:
+        // نُنهي المسار خلال ثوانٍ برسالة واضحة ونستعيد الأزرار، ويبقى
+        // زر الطريقة الاحتياطية في الشريط متاحاً حتى لحظة الإنهاء.
+        if (Date.now() - printStartedAt < 400) {
+            noopTimer = setTimeout(() => {
+                if (cleaned || printDialogSeen) return;
+                showPlatformToast('لم تظهر نافذة طباعة في هذا العارض، فأُنهي مسار PDF النصي دون تجميد واستُعيدت الأزرار. لتنزيل الملف استخدم «الطريقة الاحتياطية (مصوّر)».', 'warn');
+                cleanup(true);
+            }, 3000);
         }
     }, 80);
 }
@@ -12476,7 +12594,7 @@ function exportReportHtmlToPDF(reportHtml, filename, overlayText, onDone) {
 // تظهر إلا بعد تحميل المكتبة، فلا زر إلغاء أثناء التحميل، واكتمال
 // التصدير لا يصل إلى أزرار «جاري التجهيز...» فيبقى الزر معلّقاً.
 // الآن: نافذة بزر إلغاء ظاهر من أول لحظة (تشمل تحميل المكتبة)، ومهلة
-// إجمالية واحدة ٦٠ ثانية من بدء الاستدعاء، وإلغاء بزر أو بمفتاح Escape،
+// إجمالية واحدة ٤٥ ثانية من بدء الاستدعاء، وإلغاء بزر أو بمفتاح Escape،
 // وإغلاق مضمون مرة واحدة عند النجاح أو الخطأ أو الإلغاء أو المهلة،
 // واكتمال يُبلَّغ دائماً إلى المستدعي فتُستعاد أزراره.
 let _imagePdfActiveSession = null;
@@ -12521,9 +12639,9 @@ function exportReportImagePDF(reportHtml, filename, overlayText, onDone) {
     _imagePdfActiveSession = { overlay, cancel };
     // مهلة إجمالية واحدة من بدء الاستدعاء تشمل تحميل المكتبة والتصوير معاً
     watchdog = setTimeout(() => {
-        showPlatformToast('تجاوز إنشاء ملف PDF الاحتياطي المهلة (٦٠ ثانية) فأُلغي تلقائياً. جرّب التصدير النصي الأساسي.', 'error');
+        showPlatformToast('تجاوز إنشاء ملف PDF الاحتياطي المهلة (٤٥ ثانية) فأُلغي تلقائياً واستُعيدت الأزرار. جرّب التصدير النصي الأساسي.', 'error');
         cleanup();
-    }, 60000);
+    }, 45000);
 
     const startImagePdf = () => {
         if (settled) return;
@@ -15811,6 +15929,50 @@ async function phase4RunSelfChecks() {
         const sameCount = legacyPartFps(chunkItemsByBytes(cleaned1)).filter((f, i) => f !== fps1[i]).length;
         if (sameCount !== 0) throw new Error('حفظ بلا تغيير سيعيد كتابة ' + sameCount + ' أجزاء');
         return 'التمثيل القانوني مستقر أمام ترتيب المفاتيح والحقول الداخلية، وبصمة العنصر كذلك، وحفظ بلا تغيير = صفر أجزاء، وتعديل عنصر واحد = جزء واحد من ' + parts1.length;
+    });
+    run('حفظ الأسئلة بلا تغيير (بنك ١٢١٦): صفر كتابات واكتمال فوري', () => {
+        if (typeof sectionFingerprintSync !== 'function' || typeof refreshSectionSaveBasis !== 'function') throw new Error('دوال أساس بصمة الحفظ من التمثيل النهائي غير موجودة');
+        // بنك محاكاة بحجم البنك الحقيقي، يُبنى كما يُبنى عند التحميل
+        // تماماً: تطبيع أولاً ثم فصل الإجابات إلى الخزنة (التمثيل النهائي)
+        const raw = [];
+        for (let i = 0; i < 1216; i++) raw.push({ stage: 'ثانوية', grade: 'الصف الثاني الثانوي', branch: 'النحو', topic: 'موضوع ' + (i % 30), q: 'سؤال محاكاة رقم ' + i + ' في بنك كبير؟', opts: ['خيار أ ' + i, 'خيار ب', 'خيار ج', 'خيار د'], ans: 'خيار أ ' + i, exp: 'تعليل السؤال ' + i, difficulty: 'متوسط', active: true, tashkeel: true });
+        const t0 = performance.now();
+        const loaded = raw.map(q => normalizeQuestionItem(q)).filter(Boolean);
+        const finalBank = loaded.map(q => sequesterItemAnswers('questions', q));
+        if (finalBank.length !== 1216) throw new Error('بنك المحاكاة ناقص: ' + finalBank.length);
+        const basisFp = sectionFingerprintSync('questions', finalBank);
+        // تمثيل وقت الحفظ بعد دخول الإدارة: الإجابات مُرطّبة في العناصر نفسها
+        const hydrated = finalBank.map(q => hydrateItemFromVault('questions', cloneJson(q)));
+        if (sectionFingerprintSync('questions', hydrated) !== basisFp) throw new Error('بصمة وقت الحفظ لا تطابق أساس ما بعد التحميل، فسيأخذ الحفظ المسار الكامل رغم غياب أي تغيير');
+        if (sectionFingerprintSync('questions', finalBank) !== basisFp) throw new Error('بصمة التمثيل المفصول غير مستقرة');
+        // صفر أجزاء صيغة قديمة متغيرة بين التمثيلين
+        const fps1 = legacyPartFps(chunkItemsByBytes(sectionCanonicalList('questions', finalBank)));
+        const fps2 = legacyPartFps(chunkItemsByBytes(sectionCanonicalList('questions', hydrated)));
+        if (fps1.length !== fps2.length || fps1.some((f, i) => f !== fps2[i])) throw new Error('أجزاء الصيغة القديمة ستُعاد كتابتها بلا أي تغيير');
+        // صفر خطط عناصر متغيرة متى كانت بصمات المستندات مسجلة من التحميل
+        const prevPresent = window._cloudItemPresent['questions'];
+        const prevHash = window._cloudItemHash['questions'];
+        try {
+            window._cloudItemPresent['questions'] = {};
+            window._cloudItemHash['questions'] = {};
+            finalBank.forEach(q => { const p = planItemWrite('questions', q); window._cloudItemPresent['questions'][p.docId] = true; window._cloudItemHash['questions'][p.docId] = p.hash; });
+            const changed = countChangedItemPlans('questions', hydrated);
+            if (changed !== 0) throw new Error('خطط عناصر متغيرة بلا أي تعديل فعلي: ' + changed);
+        } finally {
+            if (prevPresent === undefined) delete window._cloudItemPresent['questions']; else window._cloudItemPresent['questions'] = prevPresent;
+            if (prevHash === undefined) delete window._cloudItemHash['questions']; else window._cloudItemHash['questions'] = prevHash;
+        }
+        const ms = Math.round(performance.now() - t0);
+        if (ms > 8000) throw new Error('فحص «بلا تغيير» نفسه بطيء: ' + ms + 'ms');
+        return 'بنك ١٢١٦ سؤالاً: بصمة ما بعد التحميل (تطبيع + فصل إجابات) تطابق بصمة وقت الحفظ بعد الترطيب، وصفر أجزاء قديمة وصفر خطط عناصر متغيرة، في ' + ms + 'ms — فالحفظ بلا تغيير صفر كتابات سحابية واكتمال فوري حتى من الصفحة الفارغة قبل اختيار مرحلة';
+    });
+    run('ختم إصدار البناء ظاهر ومتطابق', () => {
+        if (typeof PLATFORM_BUILD_STAMP !== 'string' || !PLATFORM_BUILD_STAMP) throw new Error('ثابت ختم البناء غير معرّف');
+        const f = document.getElementById('footer-build-stamp');
+        const s = document.getElementById('settings-build-stamp');
+        if (!f || !s) throw new Error('ختم البناء غائب من تذييل الصفحة أو الإعدادات العامة');
+        if (f.textContent.trim() !== PLATFORM_BUILD_STAMP || s.textContent.trim() !== PLATFORM_BUILD_STAMP) throw new Error('نص الختم في الإعدادات/التذييل لا يطابق ثابت البناء');
+        return 'الختم «' + PLATFORM_BUILD_STAMP + '» ظاهر بالنص نفسه في الإعدادات العامة وفي تذييل الصفحة، فيُتحقق من النسخة المنشورة يقيناً';
     });
     run('PDF الاحتياطي الموحّد: إلغاء وإغلاق يعملان', () => {
         if (typeof exportReportImagePDF !== 'function') throw new Error('دالة PDF الاحتياطي غير موجودة');
