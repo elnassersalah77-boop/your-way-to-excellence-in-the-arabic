@@ -3101,9 +3101,54 @@ function cloudAvailable() {
     return !!(window.firebaseLoadedSuccessfully && window.firebaseDb && window.firebaseDoc && window.firebaseGetDoc && window.firebaseSetDoc);
 }
 function enqueueCloudSave(taskFn) {
-    const run = () => taskFn();
+    _cloudWorkBegin();
+    const run = () => Promise.resolve().then(taskFn).then(
+        v => { _cloudWorkEnd(); return v; },
+        e => { _cloudWorkEnd(); throw e; }
+    );
     _cloudSaveQueue = _cloudSaveQueue.then(run, run);
     return _cloudSaveQueue;
+}
+// ---------- تتبّع صادق للحفظ المعلّق + تحذير عند إغلاق الصفحة ----------
+// أي عمل سحابي جارٍ أو مجدول يُحصى هنا؛ فلا يظهر المؤشر إلا بقدر العمل
+// الفعلي، ويُحذَّر المستخدم قبل إغلاق الصفحة/تحديثها ما دام حفظ معلّقاً
+// حتى لا تضيع تعديلات لم تصل إلى السحابة بعد.
+window._pendingCloudWork = 0;
+window._sectionSavePending = window._sectionSavePending || {};
+function _cloudWorkBegin() { window._pendingCloudWork = (window._pendingCloudWork || 0) + 1; }
+function _cloudWorkEnd() { window._pendingCloudWork = Math.max(0, (window._pendingCloudWork || 0) - 1); }
+function hasPendingCloudWork() {
+    try {
+        if ((window._pendingCloudWork || 0) > 0) return true;
+        if (Object.keys(window._sectionSavePending || {}).length > 0) return true;
+        if (typeof _itemOpsQueue !== 'undefined' && Array.isArray(_itemOpsQueue) && _itemOpsQueue.length > 0) return true;
+        return false;
+    } catch (e) { return false; }
+}
+window.hasPendingCloudWork = hasPendingCloudWork;
+window.addEventListener('beforeunload', e => {
+    if (hasPendingCloudWork()) {
+        e.preventDefault();
+        e.returnValue = '';
+    }
+});
+// تنفيذ مهام بتوازٍ محدود: دفعات صغيرة متوازية بدل كتابة تسلسلية عنصراً
+// وراء عنصر (وهي ما كان يجعل حفظ بنك كبير يستغرق دقائق طويلة).
+async function runPool(tasks, limit, onDone) {
+    const results = new Array(tasks.length);
+    let next = 0, done = 0;
+    const worker = async () => {
+        while (next < tasks.length) {
+            const i = next++;
+            try { results[i] = await tasks[i](); }
+            catch (e) { results[i] = { error: e }; }
+            done++;
+            if (onDone) { try { onDone(done, tasks.length); } catch (e) {} }
+        }
+    };
+    const n = Math.max(1, Math.min(limit || 6, tasks.length || 1));
+    await Promise.all(Array.from({ length: n }, worker));
+    return results;
 }
 // تقسيم العناصر إلى مستندات لا يتجاوز أيٌّ منها الحد الآمن؛ العنصر الواحد الضخم يُقسّم نصياً دون حذف أو تقصير
 function chunkItemsByBytes(items, maxBytes) {
@@ -3466,7 +3511,10 @@ function hydrateAllBanksFromVault() {
     try { (passagesBank || []).forEach(p => hydrateItemFromVault('passages', p)); } catch (e) {}
     try { (monthlyExamsBank || []).forEach(ex => hydrateItemFromVault('monthlyExams', ex)); } catch (e) {}
 }
-async function itemDocsWriteOne(name, item, force) {
+// خطة كتابة عنصر واحد: تُقارن بصمة محتواه وبصمة إجاباته بما هو معروف
+// سحابياً، فلا يُكتب إلا المتغيّر فعلاً. لا إعادة قراءة تحقق لكل عنصر:
+// نجاح طلب الكتابة نفسه هو الإثبات، وهو ما كان يضاعف زمن الحفظ مرات.
+function planItemWrite(name, item, force) {
     const docId = ensureItemDocId(name, item);
     const split = splitItemAnswers(name, item);
     if (split.payload) window._answerVault[vaultKey(name, docId)] = split.payload;
@@ -3475,74 +3523,118 @@ async function itemDocsWriteOne(name, item, force) {
     }
     const cleaned = deepCleanForFirestore(split.pub);
     const hash = shortFingerprint(JSON.stringify(cleaned));
-    const present = window._cloudItemPresent[name] || {};
-    if (!force && present[docId] && (window._cloudItemHash[name] || {})[docId] === hash) return { docId, skipped: true };
-    if (byteLength(JSON.stringify(cleaned)) > CLOUD_DOC_MAX_BYTES) {
+    const present = (window._cloudItemPresent[name] || {})[docId] === true;
+    const storedHash = (window._cloudItemHash[name] || {})[docId];
+    const pubChanged = !!force || !present || storedHash !== hash;
+    let payloadHash = null, ansChanged = false;
+    if (ANSWER_SECTIONS[name] && split.payload) {
+        payloadHash = shortFingerprint(canonicalStringify(deepCleanForFirestore(split.payload)));
+        const storedAns = (window._cloudAnswerHash || {})[vaultKey(name, docId)];
+        // تُكتب الإجابات إن تغيّرت بصمتها المعروفة سحابياً، أو مع أي كتابة
+        // للمحتوى نفسه، أو إن كان العنصر غير حاضر سحابياً أصلاً.
+        ansChanged = storedAns !== payloadHash && (pubChanged || storedAns !== undefined || !present);
+    }
+    const oversize = byteLength(JSON.stringify(cleaned)) > CLOUD_DOC_MAX_BYTES;
+    return { docId, split, cleaned, hash, payloadHash, pubChanged, ansChanged, oversize, needsWrite: !oversize && (pubChanged || ansChanged) };
+}
+async function executeItemWritePlan(name, plan) {
+    const docId = plan.docId;
+    if (plan.oversize) {
         // عنصر أضخم من مستند واحد: تبقى الصيغة المجزأة القديمة مرجعه حتى تُقسّم صوره/محتواه
         queueItemOp({ kind: 'oversize', section: name, docId });
         return { docId, oversize: true };
     }
-    await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, ITEM_COLLECTIONS[name], docId),
-        { __itemDoc: 2, section: name, docId, updatedAt: Date.now(), item: cleaned });
-    if (split.payload) {
-        await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, ANSWERS_COLLECTION, vaultKey(name, docId)),
-            { __answerDoc: 2, section: name, itemDocId: docId, updatedAt: Date.now(), payload: deepCleanForFirestore(split.payload) });
-    } else if (ANSWER_SECTIONS[name]) {
-        try { await window.firebaseDeleteDoc(window.firebaseDoc(window.firebaseDb, ANSWERS_COLLECTION, vaultKey(name, docId))); } catch (e) {}
+    if (!plan.needsWrite) return { docId, skipped: true };
+    const now = Date.now();
+    if (plan.pubChanged) {
+        await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, ITEM_COLLECTIONS[name], docId),
+            { __itemDoc: 2, section: name, docId, updatedAt: now, item: plan.cleaned });
     }
-    // تحقق فوري: إعادة قراءة المستند ومطابقة بصمته قبل اعتباره مكتوباً
-    const back = await window.firebaseGetDoc(window.firebaseDoc(window.firebaseDb, ITEM_COLLECTIONS[name], docId));
-    if (!back.exists()) throw new Error('لم يُتحقق من كتابة مستند العنصر ' + docId);
-    const backItem = deepRestoreFromFirestore((back.data() || {}).item || {});
-    if (shortFingerprint(JSON.stringify(deepCleanForFirestore(backItem))) !== hash) throw new Error('اختلفت بصمة مستند العنصر بعد كتابته ' + docId);
+    if (ANSWER_SECTIONS[name]) {
+        if (plan.split.payload && (plan.ansChanged || plan.pubChanged)) {
+            await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, ANSWERS_COLLECTION, vaultKey(name, docId)),
+                { __answerDoc: 2, section: name, itemDocId: docId, updatedAt: now, payload: deepCleanForFirestore(plan.split.payload) });
+            window._cloudAnswerHash = window._cloudAnswerHash || {};
+            window._cloudAnswerHash[vaultKey(name, docId)] = plan.payloadHash;
+        } else if (!plan.split.payload && window._answersReady && window._answersReady[name]) {
+            // الإجابات جاهزة في الذاكرة والعنصر بلا إجابات فعلاً: تُحذف وثيقتها إن وُجدت
+            try { await window.firebaseDeleteDoc(window.firebaseDoc(window.firebaseDb, ANSWERS_COLLECTION, vaultKey(name, docId))); } catch (e) {}
+            window._cloudAnswerHash = window._cloudAnswerHash || {};
+            delete window._cloudAnswerHash[vaultKey(name, docId)];
+        }
+    }
     window._cloudItemHash[name] = window._cloudItemHash[name] || {};
-    window._cloudItemHash[name][docId] = hash;
+    if (plan.pubChanged) window._cloudItemHash[name][docId] = plan.hash;
     window._cloudItemPresent[name] = window._cloudItemPresent[name] || {};
     window._cloudItemPresent[name][docId] = true;
     window._cloudItemUpdatedAt[name] = window._cloudItemUpdatedAt[name] || {};
-    window._cloudItemUpdatedAt[name][docId] = Date.now();
+    window._cloudItemUpdatedAt[name][docId] = now;
     // كتابة ناجحة بعد حذف سابق تعني إعادة إنشاء: يسقط شاهد الحذف محلياً،
     // وزمن المستند الجديد الأحدث يتجاوز أي شاهد سحابي قديم عند الدمج.
     clearItemTombstone(name, docId);
     return { docId, written: true };
 }
+async function itemDocsWriteOne(name, item, force) {
+    return executeItemWritePlan(name, planItemWrite(name, item, force));
+}
 async function itemDocsWriteCollection(name, items, force, onProgress) {
-    if (!cloudAvailable() || !window.firebaseListDocs || !ITEM_COLLECTIONS[name]) return { written: 0, skipped: 0, failed: 0 };
-    let written = 0, skipped = 0, failed = 0;
+    if (!cloudAvailable() || !window.firebaseListDocs || !ITEM_COLLECTIONS[name]) return { written: 0, skipped: 0, failed: 0, changed: 0 };
+    // مرحلة التخطيط (حساب محلي فقط): خطط كل العناصر، ولا يدخل الشبكة
+    // إلا المتغيّر منها فعلاً — تعديل سؤال واحد في بنك من آلاف الأسئلة
+    // يعني كتابة مستند واحد لا إعادة كتابة البنك كله.
+    const plans = [];
     const seen = new Set();
-    for (let i = 0; i < (items || []).length; i++) {
-        try {
-            const r = await itemDocsWriteOne(name, items[i], force);
-            seen.add(r.docId);
-            if (r.written) written++; else skipped++;
-        } catch (e) {
-            failed++;
-            console.warn('item doc write', name, e);
-            try { queueItemOp({ kind: 'write', section: name, docId: ensureItemDocId(name, items[i]) }); } catch (err) {}
-        }
-        if (onProgress) onProgress(i + 1, items.length);
+    let skipped = 0;
+    (items || []).forEach(item => {
+        let plan = null;
+        try { plan = planItemWrite(name, item, force); } catch (e) { console.warn('item plan', name, e); }
+        if (!plan) { skipped++; return; }
+        seen.add(plan.docId);
+        if (plan.needsWrite) plans.push({ plan, item });
+        else skipped++;
+    });
+    let written = 0, failed = 0;
+    if (onProgress) onProgress(0, plans.length);
+    if (plans.length) {
+        const tasks = plans.map(({ plan, item }) => async () => {
+            try {
+                const r = await executeItemWritePlan(name, plan);
+                if (r.written) written++; else skipped++;
+                return r;
+            } catch (e) {
+                failed++;
+                console.warn('item doc write', name, e);
+                try { queueItemOp({ kind: 'write', section: name, docId: plan.docId }); } catch (err) {}
+                return { error: e };
+            }
+        });
+        await runPool(tasks, 6, (done, total) => { if (onProgress) onProgress(done, total); });
     }
     // حذف مستندات عناصر حُذفت فعلاً من القسم: فقط بعد نجاح كتابة كل الحالي
-    // والتحقق منه، وبصورة سرد كاملة فقط — عند سقف السرد (صورة جزئية) لا
+    // المتغيّر، وبصورة سرد كاملة فقط — عند سقف السرد (صورة جزئية) لا
     // يُحذف شيء بناءً عليها. كل حذف يُسجَّل شاهداً حتى لا يعود العنصر
     // من الصيغة القديمة عند الدمج اللاحق.
     if (!failed && window._cloudItemPresent[name] && !window._itemListTruncated[name]) {
         const stale = Object.keys(window._cloudItemPresent[name]).filter(id => !seen.has(id));
-        let tombstoned = false;
-        for (const id of stale) {
-            try {
-                await window.firebaseDeleteDoc(window.firebaseDoc(window.firebaseDb, ITEM_COLLECTIONS[name], id));
-                if (ANSWER_SECTIONS[name]) { try { await window.firebaseDeleteDoc(window.firebaseDoc(window.firebaseDb, ANSWERS_COLLECTION, vaultKey(name, id))); } catch (e) {} }
-                delete window._cloudItemPresent[name][id];
-                if (window._cloudItemHash[name]) delete window._cloudItemHash[name][id];
-                if (window._cloudItemUpdatedAt[name]) delete window._cloudItemUpdatedAt[name][id];
-                recordItemTombstone(name, id);
-                tombstoned = true;
-            } catch (e) { console.warn('item doc stale delete', name, id, e); }
+        if (stale.length) {
+            let tombstoned = false;
+            const delTasks = stale.map(id => async () => {
+                try {
+                    await window.firebaseDeleteDoc(window.firebaseDoc(window.firebaseDb, ITEM_COLLECTIONS[name], id));
+                    if (ANSWER_SECTIONS[name]) { try { await window.firebaseDeleteDoc(window.firebaseDoc(window.firebaseDb, ANSWERS_COLLECTION, vaultKey(name, id))); } catch (e) {} }
+                    delete window._cloudItemPresent[name][id];
+                    if (window._cloudItemHash[name]) delete window._cloudItemHash[name][id];
+                    if (window._cloudItemUpdatedAt[name]) delete window._cloudItemUpdatedAt[name][id];
+                    if (window._cloudAnswerHash) delete window._cloudAnswerHash[vaultKey(name, id)];
+                    recordItemTombstone(name, id);
+                    tombstoned = true;
+                } catch (e) { console.warn('item doc stale delete', name, id, e); }
+            });
+            await runPool(delTasks, 6);
+            if (tombstoned) { try { await flushTombstonesToCloud(name); } catch (e) {} }
         }
-        if (tombstoned) { try { await flushTombstonesToCloud(name); } catch (e) {} }
     }
-    return { written, skipped, failed };
+    return { written, skipped, failed, changed: plans.length };
 }
 async function itemDocsLoadCollection(name) {
     if (!cloudAvailable() || !window.firebaseListDocs || !ITEM_COLLECTIONS[name]) return null;
@@ -3591,7 +3683,13 @@ async function ensureAnswersLoadedForItems(name, items) {
             const snap = await window.firebaseGetDoc(window.firebaseDoc(window.firebaseDb, ANSWERS_COLLECTION, vaultKey(name, docId)));
             if (snap.exists()) {
                 const data = snap.data() || {};
-                if (data.payload) window._answerVault[vaultKey(name, docId)] = deepRestoreFromFirestore(data.payload);
+                if (data.payload) {
+                    window._answerVault[vaultKey(name, docId)] = deepRestoreFromFirestore(data.payload);
+                    // بصمة الإجابة كما هي سحابياً الآن: بها يُكتشف لاحقاً أي
+                    // تعديل على الإجابة/التعليل وحده دون إعادة كتابة الكل.
+                    window._cloudAnswerHash = window._cloudAnswerHash || {};
+                    window._cloudAnswerHash[vaultKey(name, docId)] = shortFingerprint(canonicalStringify(deepCleanForFirestore(window._answerVault[vaultKey(name, docId)])));
+                }
             }
         } catch (e) { console.warn('answer doc load', name, docId, e); }
     }));
@@ -3600,6 +3698,9 @@ async function ensureAllAnswersLoaded() {
     try { await ensureAnswersLoadedForItems('questions', questionBank); } catch (e) {}
     try { await ensureAnswersLoadedForItems('passages', passagesBank); } catch (e) {}
     try { await ensureAnswersLoadedForItems('monthlyExams', monthlyExamsBank); } catch (e) {}
+    // بعد هذا الجلب تكون إجابات الأقسام جاهزة في الذاكرة، فيجوز عندها فقط
+    // حذف وثيقة إجابة عنصر تبيّن أنه بلا إجابات فعلاً عند حفظه.
+    window._answersReady = { questions: true, passages: true, monthlyExams: true };
 }
 // إعادة محاولة عمليات العناصر المعلقة (كتابة فشلت مؤقتاً) من أحدث حالة ذاكرية
 async function retryQueuedItemOps() {
@@ -3744,6 +3845,14 @@ window.PlatformAuth = {
     async getIdToken() { return null; }
 };
 
+// عدد العناصر المتغيّرة فعلاً في قسم (حساب محلي بالبصمات فقط، بلا شبكة)،
+// ليُبنى مؤشر التقدم على وحدات العمل الحقيقية لا على حجم البنك كله.
+function countChangedItemPlans(name, items) {
+    if (!ITEM_COLLECTIONS[name]) return 0;
+    let n = 0;
+    (items || []).forEach(item => { try { if (planItemWrite(name, item, false).needsWrite) n++; } catch (e) {} });
+    return n;
+}
 async function cloudSaveCollectionNow(name, items, onProgress) {
     // حسابات الطلاب تُكتب سحابياً بتجزئة مملحة فقط (الصيغتان القديمة والعناصر معاً)
     const sourceItems = name === 'students' ? (items || []).map(studentCloudCopy) : items;
@@ -3751,7 +3860,7 @@ async function cloudSaveCollectionNow(name, items, onProgress) {
     const wholeJson = JSON.stringify(cleaned);
     const wholeFp = await shortFingerprintAsync(wholeJson);
     if (window._cloudCollectionHash[name] === wholeFp) {
-        // حتى مع ثبات الصيغة القديمة، تُستكمل كتابة مستندات العناصر تدريجياً
+        // حتى مع ثبات الصيغة القديمة، تُستكمل كتابة مستندات العناصر المتغيّرة فقط
         try { await itemDocsWriteCollection(name, sourceItems, false, onProgress); } catch (e) { console.warn('item dual-write (unchanged)', name, e); }
         return { cloud: true, skipped: true, parts: (window._cloudMeta[name] || {}).totalParts || 0 };
     }
@@ -3759,26 +3868,80 @@ async function cloudSaveCollectionNow(name, items, onProgress) {
     const parts = chunkItemsByBytes(cleaned);
     const generation = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     const oldMeta = window._cloudMeta[name] || null;
-    for (let i = 0; i < parts.length; i++) {
+    // تقدم صادق: الوحدات هي أجزاء الصيغة القديمة + العناصر المتغيرة فقط،
+    // وتُكتب الأجزاء بتوازٍ محدود بدل التسلسل جزءاً وراء جزء.
+    let itemTotal = 0;
+    try { itemTotal = countChangedItemPlans(name, sourceItems); } catch (e) {}
+    let legacyDone = 0;
+    const totalUnits = parts.length + itemTotal;
+    const report = itemDone => { if (onProgress) onProgress(legacyDone + (itemDone || 0), totalUnits); };
+    const partTasks = parts.map((part, i) => async () => {
         const docId = name + '_g' + generation + '_part_' + i;
-        await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, 'platformData', docId), parts[i]);
-        if (onProgress) onProgress(i + 1, parts.length);
-    }
+        await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, 'platformData', docId), part);
+        legacyDone++;
+        report(0);
+    });
+    const partResults = await runPool(partTasks, 4);
+    const partFailure = partResults.find(r => r && r.error);
+    if (partFailure) throw partFailure.error; // لا اعتماد لجيل ناقص أبداً
     // الاعتماد أخيراً: لا يتغير ما يقرأه الزوار إلا بعد اكتمال كل الأجزاء
     const meta = { totalParts: parts.length, totalCount: cleaned.length, format: PLATFORM_FORMAT_VERSION, generation, updatedAt: Date.now() };
     await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, 'platformData', name + '_meta'), meta);
     window._cloudMeta[name] = meta;
     window._cloudCollectionHash[name] = wholeFp;
     if (oldMeta) await cloudDeleteDocs(partDocIds(name, oldMeta));
-    // كتابة مزدوجة (المرحلة الثانية): مستند مستقل لكل عنصر بعد نجاح الصيغة
-    // القديمة؛ فشلها لا يُفشل الحفظ، وتُعاد محاولتها من قائمة الانتظار.
-    try { await itemDocsWriteCollection(name, sourceItems, false, onProgress); } catch (e) { console.warn('item dual-write', name, e); }
+    // كتابة مزدوجة (المرحلة الثانية): مستند مستقل لكل عنصر متغيّر بعد نجاح
+    // الصيغة القديمة؛ فشلها لا يُفشل الحفظ، وتُعاد محاولتها من قائمة الانتظار.
+    try { await itemDocsWriteCollection(name, sourceItems, false, d => report(d)); } catch (e) { console.warn('item dual-write', name, e); }
+    if (onProgress) onProgress(totalUnits, totalUnits);
     return { cloud: true, skipped: false, parts: parts.length };
 }
+const _sectionSaveRuns = {};
 function cloudSaveCollection(name, items, onProgress) {
+    // هوية مستقرة على العناصر الأصلية نفسها لا على نسخ اللقطة وحدها:
+    // يُثبَّت معرف المستند على عنصر البنك ذاته، فلا يتغيّر المعرف بتغيّر
+    // نص العنصر، وتبقى تعديلاته مرتبطة بمستنده نفسه بعد إعادة التحميل
+    // (كان المعرف يُشتق من المحتوى على نسخة اللقطة فقط، فتضيع الصلة).
+    (items || []).forEach(item => { try { ensureItemDocId(name, item); } catch (e) {} });
     // لقطة ثابتة وقت الطلب حتى لا تختلط تعديلات لاحقة بعملية جارية
     const snapshot = (items || []).map(item => deepCleanForFirestore(item));
-    return enqueueCloudSave(() => cloudSaveCollectionNow(name, snapshot, onProgress));
+    const st = _sectionSaveRuns[name] || (_sectionSaveRuns[name] = { running: false, pending: null });
+    return new Promise((resolve, reject) => {
+        const waiter = { resolve, reject };
+        if (st.running) {
+            // تجميع الحفظ: طلب متداخل لنفس القسم لا يصطف دورة كاملة جديدة؛
+            // تُستبدل اللقطة المعلّقة بأحدثها وتُحسم كل الوعود بنتيجة الدورة
+            // الأخيرة، فلا يطلق التنقّل بين التبويبات حفظاً كاملاً متراكماً.
+            if (st.pending) {
+                st.pending.snapshot = snapshot;
+                st.pending.onProgress = onProgress;
+                st.pending.waiters.push(waiter);
+            } else {
+                st.pending = { snapshot, onProgress, waiters: [waiter] };
+            }
+            window._sectionSavePending[name] = true;
+            return;
+        }
+        st.running = true;
+        _cloudWorkBegin();
+        (async () => {
+            let cur = { snapshot, onProgress, waiters: [waiter] };
+            try {
+                while (cur) {
+                    let res = null, err = null;
+                    try { res = await cloudSaveCollectionNow(name, cur.snapshot, cur.onProgress); } catch (e) { err = e; }
+                    const ws = cur.waiters;
+                    cur = st.pending; st.pending = null;
+                    if (!cur) delete window._sectionSavePending[name];
+                    ws.forEach(w => { if (err) w.reject(err); else w.resolve(res); });
+                }
+            } finally {
+                st.running = false;
+                delete window._sectionSavePending[name];
+                _cloudWorkEnd();
+            }
+        })();
+    });
 }
 async function cloudLoadLegacyCollection(name) {
     if (!cloudAvailable()) return null;
@@ -3948,7 +4111,8 @@ async function saveCollectionWithUi(name, label, items, localKey) {
     toggleCloudLoading(true, 'جَارِي حِفْظِ ' + label + '...');
     try {
         const res = await cloudSaveCollection(name, items, (done, total) => {
-            setPlatformProgress('جارٍ الحفظ…', total > 1 ? Math.round(done / total * 100) : 60);
+            // نسبة صادقة من وحدات العمل الفعلية (أجزاء + عناصر متغيّرة فقط)
+            setPlatformProgress('جارٍ الحفظ…', total > 0 ? Math.round(done / total * 100) : 100);
         });
         toggleCloudLoading(false);
         allowCloudLoadingOverlay = false;
@@ -5167,6 +5331,10 @@ async function saveQuestionFromModal() {
         tashkeel: document.getElementById('modal-q-tashkeel')?.checked !== false,
         disableCorrection: document.getElementById('modal-q-correction') ? !document.getElementById('modal-q-correction').checked : false
     }));
+    // ختم التحديث ومعرّف مستند مستقر على السؤال نفسه: بهما تفوز النسخة
+    // المعدّلة عند دمج القراءة المزدوجة بعد إعادة التحميل ولا تعود القديمة.
+    question.updatedAt = Date.now();
+    try { ensureItemDocId('questions', question); } catch (e) {}
     if (index >= 0 && existing) questionBank[index] = question;
     else questionBank.push(question);
     persistLocalBackup('questions', questionBank);
@@ -6539,7 +6707,35 @@ window.addEventListener('DOMContentLoaded', () => {
     finally { window._recordsLoadPromise = null; }
 }
 
+// تجميع الحفظ الشامل: استدعاءات saveState المتداخلة (من التنقّل بين
+// التبويبات أو إجراءات صغيرة متتالية كالتفعيل والترتيب) لا تصطف دورات
+// كاملة متراكمة؛ دورة واحدة جارية ثم إعادة واحدة أخيرة بأحدث حالة.
+let _saveStateRunning = false;
+let _saveStateQueued = false;
+let _saveStateQueuedLoading = false;
 async function saveState(showLoading) {
+    if (_saveStateRunning) {
+        _saveStateQueued = true;
+        if (showLoading) _saveStateQueuedLoading = true;
+        return { cloud: false, coalesced: true };
+    }
+    _saveStateRunning = true;
+    _cloudWorkBegin();
+    try {
+        let res = null;
+        do {
+            _saveStateQueued = false;
+            const wantLoading = showLoading || _saveStateQueuedLoading;
+            _saveStateQueuedLoading = false;
+            res = await saveStateNow(wantLoading);
+        } while (_saveStateQueued);
+        return res;
+    } finally {
+        _saveStateRunning = false;
+        _cloudWorkEnd();
+    }
+}
+async function saveStateNow(showLoading) {
     const settingsObj = currentSettingsObject();
     // قسم فشل تحميله أو لم يُطلب بعد (طلاب/سجلات) لا يُحفظ لا محلياً ولا
     // سحابياً من هنا، فلا تحل بيانات افتراضية أو فارغة محل نسخته الجيدة.
@@ -6573,18 +6769,22 @@ async function saveState(showLoading) {
     const jobs = allJobs.filter(job => writable(job[0])).map(job => [job[1], job[2]]);
     const failures = [];
     let anyCloud = false;
-    for (let i = 0; i < jobs.length; i++) {
+    let jobsDone = 0;
+    // الأقسام مستقلة: تُحفظ بالتوازي بدل تسلسل قسم وراء قسم (وكل قسم لا
+    // يكتب إلا متغيّراته)، والتقدم يُحسب من الأقسام المنجزة فعلياً.
+    await Promise.all(jobs.map(async job => {
         try {
-            const res = await jobs[i][1]();
+            const res = await job[1]();
             if (res && res.cloud) anyCloud = true;
-            if (showLoading && typeof setPlatformStatus === 'function') {
-                setPlatformProgress('جارٍ الحفظ…', Math.round((i + 1) / jobs.length * 100));
-            }
         } catch (e) {
-            console.error('saveState', jobs[i][0], e);
-            failures.push(cloudErrorMessage(e, jobs[i][0]));
+            console.error('saveState', job[0], e);
+            failures.push(cloudErrorMessage(e, job[0]));
         }
-    }
+        jobsDone++;
+        if (showLoading && typeof setPlatformStatus === 'function') {
+            setPlatformProgress('جارٍ الحفظ…', Math.round(jobsDone / Math.max(1, jobs.length) * 100));
+        }
+    }));
     if (showLoading) {
         toggleCloudLoading(false);
         allowCloudLoadingOverlay = false;
@@ -9069,8 +9269,16 @@ function syncBatchQuestionsToBank() {
             if (opts.length < 2 || !correctAns) { skipped++; return; }
             qObj.opts = opts; qObj.ans = correctAns; qObj.modelAnswers = [correctAns];
         }
-        if (original) { questionBank[qIndex] = qObj; slotsInDomOrder.push(qIndex); }
-        else questionBank.push(qObj);
+        if (original) {
+            // ختم تحديث فقط لما تغيّر محتواه فعلاً، حتى تفوز نسخته عند الدمج
+            try {
+                const beforeJson = JSON.stringify(Object.assign({}, original, { updatedAt: 0 }));
+                const afterJson = JSON.stringify(Object.assign({}, qObj, { updatedAt: 0 }));
+                if (beforeJson !== afterJson) qObj.updatedAt = Date.now();
+            } catch (e) {}
+            questionBank[qIndex] = qObj; slotsInDomOrder.push(qIndex);
+        }
+        else { qObj.updatedAt = Date.now(); questionBank.push(qObj); }
         saved++;
     });
     // حفظ ترتيب التحريك داخل الصفحة
@@ -9099,16 +9307,36 @@ async function changeAdminQuestionsPage(dir) {
     finishPlatformProgress('تم فتح صفحة بنك الأسئلة');
 }
 
-function deleteBatchRow(rowId) {
+async function deleteBatchRow(rowId) {
     const row = document.getElementById(rowId);
     if (!row) return;
     const qIndex = parseInt(row.dataset.qIndex || '-1');
-    if (qIndex >= 0) {
-        if (!window._pendingBatchDeletions) window._pendingBatchDeletions = new Set();
-        window._pendingBatchDeletions.add(qIndex);
-    }
-    row.remove();
-    updateBatchRowNumbers();
+    // صف جديد لم يُحفظ بعد: إزالته من الواجهة تكفي
+    if (qIndex < 0) { row.remove(); updateBatchRowNumbers(); return; }
+    const victim = questionBank[qIndex];
+    if (!victim) { row.remove(); updateBatchRowNumbers(); return; }
+    // حذف منفرد مؤكَّد وقابل للاستعادة: لا حذف صامت بعد الآن
+    if (!(await platformConfirm('سيُحذف هذا السؤال وينتقل إلى سلة المهملات، ويمكنك استعادته منها لاحقاً. متابعة؟'))) return;
+    // مزامنة تعديلات الصفحة الحالية أولاً حتى لا تضيع، ثم تحديد موضع
+    // السؤال بمعرّف مستنده المستقر (قد يتحرك ترتيبه أثناء المزامنة).
+    try { syncBatchQuestionsToBank(); } catch (e) { console.warn('sync before single delete', e); }
+    let docId = '';
+    try { docId = ensureItemDocId('questions', victim); } catch (e) {}
+    let idx = docId ? questionBank.findIndex(q => { try { return ensureItemDocId('questions', q) === docId; } catch (e) { return false; } }) : -1;
+    if (idx < 0) idx = questionBank.indexOf(victim);
+    if (idx < 0) { showPlatformToast('تعذر تحديد السؤال لحذفه.', 'error'); return; }
+    const removed = questionBank[idx];
+    if (window.__phase4Trash) { try { window.__phase4Trash('questions', [removed], 'حذف سؤال منفرد'); } catch (e) { console.warn('phase4 trash', e); } }
+    // شاهد حذف فوري: لا يعود السؤال من الصيغة القديمة عند أي إعادة تحميل
+    try { recordItemTombstone('questions', ensureItemDocId('questions', removed)); } catch (e) {}
+    questionBank.splice(idx, 1);
+    window._pendingBatchDeletions = new Set();
+    persistLocalBackup('questions', questionBank);
+    // إعادة رسم فورية: يتحدث العدد والترقيم، وإن فرغت الصفحة رجع العرض
+    // للصفحة السابقة تلقائياً بدل بقاء صفحة فارغة.
+    renderAdminQuestionsList();
+    showPlatformToast('حُذف السؤال وانتقل إلى سلة المهملات. جارٍ الحفظ السحابي...');
+    try { await saveQuestionsState(); } catch (e) { /* ظهرت الرسالة */ }
 }
 
 // دالة استيراد أسئلة الدرس بصيغة JSON
@@ -9515,15 +9743,30 @@ async function saveAdminQuestionsDirectly() {
         showPlatformToast("يرجى اختيار الصف الدراسي من الفلاتر أولاً.");
         return;
     }
-    if (!document.querySelectorAll('.batch-row-item').length) {
-        showPlatformToast("يرجى إضافة سؤال واحد على الأقل.");
-        return;
-    }
     setPlatformProgress('جارٍ حفظ بنك الأسئلة…', 30);
     await nextPaint();
-    const res = syncBatchQuestionsToBank();
+    // صفحة فارغة (حُذفت كل صفوفها) ليست خطأ: تُحفظ الحذوفات المعلّقة منها
+    // أيضاً، فلا يضيع حذف أُجري من صفحة فرغت قبل الضغط على الحفظ.
+    let res;
+    if (document.querySelectorAll('.batch-row-item').length) {
+        res = syncBatchQuestionsToBank();
+    } else {
+        let deleted = 0;
+        const pending = window._pendingBatchDeletions ? Array.from(window._pendingBatchDeletions) : [];
+        pending.sort((a, b) => b - a).forEach(idx => {
+            if (idx >= 0 && idx < questionBank.length) { questionBank.splice(idx, 1); deleted++; }
+        });
+        window._pendingBatchDeletions = new Set();
+        if (deleted) persistLocalBackup('questions', questionBank);
+        res = { saved: 0, skipped: 0, deleted };
+    }
     if (res.saved === 0 && res.deleted === 0) {
-        showPlatformToast("لم يتم الحفظ لعدم اكتمال بيانات الحقول أو الخيارات؛ لم يُحذف أي سؤال موجود.", 'warn');
+        if (res.skipped > 0) {
+            showPlatformToast("لم يتم الحفظ لعدم اكتمال بيانات الحقول أو الخيارات؛ لم يُحذف أي سؤال موجود.", 'warn');
+        } else {
+            // لا تغييرات جديدة في هذه الصفحة: البنك كما هو محفوظ، وليست حالة خطأ
+            showPlatformToast("لا توجد تغييرات جديدة لحفظها في هذه الصفحة؛ بنك الأسئلة محفوظ كما هو.");
+        }
         renderAdminQuestionsList();
         return;
     }
@@ -10708,6 +10951,10 @@ function changeAdminQiSectionPage(newIndex) {
         id: existingCard ? existingCard.id : ('qi_' + Date.now()),
         title, titleAlign, stage, grade, branch, topic, img, sections, attachments, active, tashkeel 
     };
+    // ختم تحديث ومعرّف مستند البطاقة القائم نفسه: لا تضيع البطاقة المعدّلة
+    // ولا تُستبدل هويتها عند الحفظ وإعادة التحميل.
+    qiObj.updatedAt = Date.now();
+    if (existingCard && existingCard._docId) qiObj._docId = existingCard._docId;
     
     if (existingCardIndex >= 0) {
         // تحديث البطاقة الحالية مكانها بدقة وحفظ التعديلات
@@ -12126,10 +12373,13 @@ function exportReportHtmlToPDF(reportHtml, filename, overlayText, onDone) {
 // مكتبة html2pdf (وبداخلها html2canvas) تُحمّل كسولاً عند أول استخدام
 // فعلي لهذا المسار فقط، مع مؤشر التحميل الهادئ أثناء جلبها.
 function exportReportImagePDF(reportHtml, filename, overlayText, onDone) {
-    const finish = () => { if (typeof onDone === 'function') onDone(); };
+    let finished = false;
+    const finish = () => { if (finished) return; finished = true; if (typeof onDone === 'function') onDone(); };
     if (typeof html2pdf !== 'undefined') { startImagePdf(); return; }
     setPlatformProgress('جارٍ تحميل مكتبة إنشاء PDF…', 45, 60000);
-    ensureHtml2PdfLib()
+    // مهلة قصوى لتحميل المكتبة: لا انتظار مفتوحاً بعد الآن
+    const libTimeout = new Promise((_, reject) => setTimeout(() => reject(new Error('lib-timeout')), 25000));
+    Promise.race([ensureHtml2PdfLib(), libTimeout])
         .then(() => { finishPlatformProgress('حُمّلت مكتبة إنشاء PDF'); startImagePdf(); })
         .catch(() => {
             finishPlatformProgress('تعذر تحميل مكتبة PDF');
@@ -12175,17 +12425,36 @@ function exportReportImagePDF(reportHtml, filename, overlayText, onDone) {
     loadingOverlay.style.fontSize = '20px';
     loadingOverlay.style.fontWeight = 'bold';
     loadingOverlay.style.zIndex = '99999';
-    loadingOverlay.innerHTML = '<i class="fa-solid fa-spinner fa-spin ml-3 text-3xl text-amber-400"></i> ' + overlayText;
+    loadingOverlay.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:20px;">' +
+        '<div><i class="fa-solid fa-spinner fa-spin ml-3 text-3xl text-amber-400"></i> ' + overlayText + '</div>' +
+        '<button type="button" data-pdf-cancel style="background:#e2e8f0;color:#0f172a;border:0;border-radius:12px;padding:10px 26px;min-height:44px;font-weight:900;font-size:14px;cursor:pointer;">إلغاء وإغلاق</button></div>';
     document.body.appendChild(loadingOverlay);
 
+    // إغلاق مضمون مرة واحدة فقط: عند النجاح أو الخطأ أو الإلغاء أو تجاوز
+    // المهلة، فلا تبقى النافذة معلّقة أبداً كما كان يحدث بعد ٦٠ ثانية.
+    let settled = false;
+    let watchdog = null;
     const cleanup = () => {
+        if (settled) return;
+        settled = true;
+        if (watchdog) clearTimeout(watchdog);
         if (wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
         if (loadingOverlay.parentNode) loadingOverlay.parentNode.removeChild(loadingOverlay);
         finish();
     };
+    const cancelBtn = loadingOverlay.querySelector('[data-pdf-cancel]');
+    if (cancelBtn) cancelBtn.addEventListener('click', () => {
+        showPlatformToast('أُلغي إنشاء ملف PDF الاحتياطي.', 'warn');
+        cleanup();
+    });
+    watchdog = setTimeout(() => {
+        showPlatformToast('تجاوز إنشاء ملف PDF الاحتياطي المهلة (٤٥ ثانية) فأُلغي تلقائياً. جرّب التصدير النصي الأساسي.', 'error');
+        cleanup();
+    }, 45000);
 
     // تأخير بسيط لضمان رسم العناصر وتوليد أنماطها بالكامل قبل التصوير
     setTimeout(() => {
+        if (settled) return;
         const opt = {
             margin:       [10, 10, 10, 10],
             filename:     filename,
@@ -15023,6 +15292,25 @@ window.__phase4Trash = function (section, items, label) {
     safeLocalSet(P4_TRASH_KEY, JSON.stringify(trash.slice(0, 30)));
     p4Audit('حذف جماعي إلى سلة المهملات', (SECTION_LABELS_AR[section] || section) + ': ' + items.length + ' عنصراً — ' + String(label || ''));
 };
+// إزالة إدخال من السلة بقراءة حديثة وقت الإزالة (لا بلقطة قديمة من أول
+// الدالة)، ومع إعادة محاولة بعد تحرير أقدم النسخ المحلية عند امتلاء
+// التخزين — كان فشل الكتابة الصامت يبقي الإدخال فيبقى قابلاً للاستعادة
+// مراراً وتتكرر عناصره.
+function p4RemoveTrashEntry(trashId) {
+    const apply = () => {
+        const cur = p4LoadTrash();
+        const next = cur.filter(t => t.trashId !== trashId);
+        if (next.length === cur.length) return true;
+        return safeLocalSet(P4_TRASH_KEY, JSON.stringify(next));
+    };
+    if (apply()) return true;
+    try {
+        const keys = [];
+        for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(P4_SNAP_PREFIX) === 0) keys.push(k); }
+        keys.sort().slice(0, 2).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    } catch (e) {}
+    return apply();
+}
 // ---------- استعادة سلة المهملات وحذفها النهائي ----------
 async function phase4RestoreTrash(trashId) {
     const trash = p4LoadTrash();
@@ -15041,6 +15329,9 @@ async function phase4RestoreTrash(trashId) {
             added = studentRecords.length - before; updated = items.length - added;
             safeLocalSet('studentRecords', JSON.stringify(studentRecords));
             persistLocalBackup('records', studentRecords);
+            // يُزال الإدخال فور نجاح الدمج وقبل الحفظ السحابي، فلا يتوقف
+            // زواله على اكتمال حفظ قد يطول أو يفشل.
+            p4RemoveTrashEntry(trashId);
             try { await cloudSaveCollection('records', studentRecords); setSectionLoadState('records', 'cloud'); window._recordsLoadedAt = Date.now(); } catch (e) { console.warn('restore records cloud', e); }
             if (typeof renderAdminRecordsTable === 'function') renderAdminRecordsTable();
             if (typeof updateQuickGradingBadge === 'function') updateQuickGradingBadge();
@@ -15058,6 +15349,8 @@ async function phase4RestoreTrash(trashId) {
             if (entry.section === 'quickinfo') prepared = normalizeQuickInfoList(prepared);
             const res = mergeImportedItems(cfg.list(), prepared, cfg.key);
             added = res.added; updated = res.updated;
+            // يُزال الإدخال فور نجاح الدمج وقبل الحفظ السحابي الشامل
+            p4RemoveTrashEntry(trashId);
             try { await saveState(true); } catch (e) { /* ظهرت رسالة الحفظ */ }
             ['renderAdminQuestionsList', 'renderAdminParagraphsList', 'renderPassagesTable', 'renderAdminQuickInfoList', 'renderAdminMonthlyExamsList', 'renderAdminStudentsList'].forEach(fn => { if (typeof window[fn] === 'function') { try { window[fn](); } catch (e) {} } });
         }
@@ -15065,7 +15358,7 @@ async function phase4RestoreTrash(trashId) {
         showPlatformToast('تعذرت الاستعادة: ' + (e.message || e), 'error');
         return;
     }
-    safeLocalSet(P4_TRASH_KEY, JSON.stringify(trash.filter(t => t.trashId !== trashId)));
+    p4RemoveTrashEntry(trashId);
     p4Audit('استعادة من سلة المهملات', label + ': أُضيف ' + added + ' وحُدّث ' + updated);
     phase4RefreshCard();
     showPlatformToast('تمت الاستعادة إلى «' + label + '»: أُضيف ' + added + ' عنصراً' + (updated ? ' وحُدّث ' + updated + ' دون تكرار' : '') + '.');
@@ -15075,7 +15368,7 @@ async function phase4DeleteTrashEntry(trashId) {
     const entry = trash.find(t => t.trashId === trashId);
     if (!entry) return;
     if (!(await platformConfirm('سيُحذف هذا الإدخال من سلة المهملات نهائياً من هذا الجهاز (العناصر نفسها محذوفة أصلاً من المنصة). متابعة؟'))) return;
-    safeLocalSet(P4_TRASH_KEY, JSON.stringify(trash.filter(t => t.trashId !== trashId)));
+    p4RemoveTrashEntry(trashId);
     p4Audit('إفراغ إدخال من سلة المهملات', (SECTION_LABELS_AR[entry.section] || entry.section) + ' — ' + (entry.label || ''));
     phase4RefreshCard();
 }
