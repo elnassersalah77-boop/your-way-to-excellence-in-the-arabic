@@ -346,6 +346,60 @@ select, select option {
         else start();
     })();
     </script>
+
+<style id="mother-plan-display">
+  #student-plan-body table, #plan-entries table { font-size: 16.5px; line-height: 1.55; }
+  #student-plan-body th, #student-plan-body td,
+  #plan-entries th, #plan-entries td {
+    border: 1.5px solid #34d399 !important;
+    padding: 12px 10px !important;
+    font-size: 16.5px !important;
+    vertical-align: top;
+  }
+  #student-plan-body thead th, #plan-entries thead th {
+    border-color: #047857 !important; font-size: 17px !important;
+  }
+  #student-plan-body tbody tr:nth-child(even) td,
+  #plan-entries tbody tr:nth-child(even) td { background-color: #f0fdf4; }
+  /* Branch column: narrower; topic gets the room. */
+  #student-plan-body col:nth-child(1) { width: 11% !important; }
+  #student-plan-body col:nth-child(2) { width: 13% !important; }
+  #student-plan-body col:nth-child(3) { width: 31% !important; }
+  #student-plan-body col:nth-child(4) { width: 45% !important; }
+  #plan-entries col:nth-child(1) { width: 12% !important; }
+  #plan-entries col:nth-child(2) { width: 17% !important; }
+  #plan-entries col:nth-child(3) { width: 38% !important; }
+  #plan-entries col:nth-child(4) { width: 33% !important; }
+  /* Branch cells: calm tint so each branch block reads as one unit. */
+  #student-plan-body td[rowspan].bg-emerald-50,
+  #plan-entries td[rowspan].bg-emerald-50 { background-color: #d1fae5 !important; }
+  #student-plan-body td button, #student-plan-body td span,
+  #plan-entries td button, #plan-entries td span { font-size: 12.5px !important; }
+  #student-plan-body > div, #plan-entries > div { border: 2px solid #059669 !important; }
+  body.dark-mode #student-plan-body table, body.dark-mode #plan-entries table { background-color: #0b1f1a !important; }
+  body.dark-mode #student-plan-body th, body.dark-mode #student-plan-body td,
+  body.dark-mode #plan-entries th, body.dark-mode #plan-entries td {
+    border-color: #3ba37f !important; color: #ffffff !important;
+  }
+  body.dark-mode #student-plan-body tbody tr:nth-child(even) td,
+  body.dark-mode #plan-entries tbody tr:nth-child(even) td { background-color: #10291f !important; }
+  body.dark-mode #student-plan-body td[rowspan].bg-emerald-50,
+  body.dark-mode #plan-entries td[rowspan].bg-emerald-50 { background-color: #14532d !important; }
+  body.dark-mode #student-plan-body > div, body.dark-mode #plan-entries > div { border-color: #3ba37f !important; }
+  /* Fullscreen study-plan window; normal size restores exactly. */
+  #student-plan-panel { transition: width .2s ease, height .2s ease, max-width .2s ease, max-height .2s ease, border-radius .2s ease; }
+  #modal-student-plan.mother-plan-fullscreen { padding: 0 !important; }
+  #modal-student-plan.mother-plan-fullscreen > #student-plan-panel {
+    width: 100vw !important; max-width: none !important;
+    height: 100dvh !important; max-height: none !important;
+    border-radius: 0 !important; border: 0 !important;
+  }
+  @media (max-width: 640px) {
+    #student-plan-body table, #plan-entries table { font-size: 15.5px; }
+    #student-plan-body th, #student-plan-body td,
+    #plan-entries th, #plan-entries td { font-size: 15.5px !important; padding: 10px 8px !important; }
+  }
+</style>
 </head>
 <body id="platform-body" class="min-h-screen text-slate-800 flex flex-col justify-between transition-colors duration-300 bg-slate-100">
 
@@ -1199,10 +1253,10 @@ select, select option {
 
     <!-- أيقونة جانبية عائمة: خطة المنهج السنوية — تفتح نافذة فوق البوابة
          دون أي تبويب جديد، فتبقى تبويبات البوابة الأربعة كما هي. -->
-    <button type="button" id="student-plan-fab" onclick="openStudentPlan()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-full font-black text-sm shadow-2xl transition cursor-pointer flex items-center gap-2" style="position:fixed;left:16px;bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:60;border:3px solid #fff;" title="عرض خطة المنهج السنوية لصفك: الشهر ثم الفرع ثم الموضوعات وحالة كل موضوع">
-        <i class="fa-solid fa-map"></i> خطة المنهج السنوية
+    <button type="button" id="student-plan-fab" onclick="openStudentPlan()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-full font-black text-sm shadow-2xl transition cursor-pointer flex items-center gap-2" style="position:fixed;left:16px;bottom:calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:60;border:3px solid #fff;" title="عرض خطة الدراسة لصفك: الشهر ثم الفرع ثم الموضوعات وحالة كل موضوع">
+        <i class="fa-solid fa-map"></i> خطة الدراسة
     </button>
-    <button type="button" id="student-activity-fab" onclick="openStudentActivity()" class="bg-violet-600 hover:bg-violet-700 text-white px-5 py-3 rounded-full font-black text-sm shadow-2xl transition cursor-pointer flex items-center gap-2" style="position:fixed;left:16px;bottom:calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:60;border:3px solid #fff;" title="لوحة نشاطك وتقدمك: تدريباتك وامتحاناتك ومتوسطك وتحسنك وموضوعات إتقانك واطلاعك على الشروحات وأهدافك وشاراتك">
+    <button type="button" id="student-activity-fab" onclick="openStudentActivity()" class="bg-violet-600 hover:bg-violet-700 text-white px-5 py-3 rounded-full font-black text-sm shadow-2xl transition cursor-pointer flex items-center gap-2" style="position:fixed;left:16px;bottom:calc(134px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:60;border:3px solid #fff;" title="لوحة نشاطك وتقدمك: تدريباتك وامتحاناتك ومتوسطك وتحسنك وموضوعات إتقانك واطلاعك على الشروحات وأهدافك وشاراتك">
         <i class="fa-solid fa-chart-line"></i> نشاطي وتقدمي
     </button>
 
@@ -1218,10 +1272,13 @@ select, select option {
      جديد، تعرض خطة صف الطالب فقط (شهر ← فرع ← موضوعات) مع الحالة
      وبحث وتصفية بالشهر والفرع وطباعة أو حفظ PDF. -->
 <div id="modal-student-plan" class="hidden fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6" style="background:rgba(2,32,24,.72);backdrop-filter:blur(3px);">
-    <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden" style="border:3px solid #047857;">
+    <div id="student-plan-panel" class="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden" style="border:3px solid #047857;">
         <div class="flex justify-between items-center px-5 py-4 flex-wrap gap-2" style="background:linear-gradient(90deg,#065F46,#047857);color:#FFFBEB;">
             <h3 class="font-black text-lg sm:text-xl flex items-center gap-2"><i class="fa-solid fa-map"></i> خطة المنهج السنوية — <span id="student-plan-grade-label">صفي</span></h3>
+            <span class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="student-plan-size-toggle" onclick="toggleStudentPlanSize()" aria-pressed="false" class="font-black px-4 py-2 rounded-xl cursor-pointer" style="background:#065F46;color:#FFFBEB;border:2px solid #FFFBEB;white-space:nowrap;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-left:5px;" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>تكبير</button>
             <button type="button" onclick="closeStudentPlan()" class="font-black px-4 py-2 rounded-xl cursor-pointer" style="background:#FFFBEB;color:#065F46;border:0;white-space:nowrap;"><i class="fa-solid fa-xmark" style="margin-left:5px;"></i>إغلاق</button>
+            </span>
         </div>
         <div class="px-5 py-3 flex flex-wrap gap-2 items-end" style="background:#ECFDF5;border-bottom:2px solid #A7F3D0;">
             <div class="flex-1" style="min-width:150px;"><label class="block text-[11px] font-black text-emerald-900 mb-1">بحث في الموضوعات:</label><input type="text" id="student-plan-search" oninput="renderStudentPlan()" class="w-full p-2 rounded-xl border border-emerald-300 bg-white text-xs font-bold" placeholder="اكتب جزءاً من اسم الموضوع…"></div>
@@ -1616,7 +1673,7 @@ select, select option {
             <button onclick="openAdminSectionPage('view-admin-monthly-exams')" class="p-6 bg-purple-50 rounded-2xl shadow border-2 border-purple-200 hover:border-purple-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer">
                 <span><i class="fa-solid fa-file-lines text-purple-600 ml-2"></i> الامتحانات الشهرية والشاملة</span>
                 <i class="fa-solid fa-chevron-left text-slate-400"></i></button>
-                    <button onclick="openAdminSectionPage('view-admin-quickinfo')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-lightbulb text-sky-600 ml-2"></i> المعلومة السريعة</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
+                    <button onclick="openAdminSectionPage('view-admin-quickinfo')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-lightbulb text-sky-600 ml-2"></i> الشرح</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-students')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-users text-sky-600 ml-2"></i> حسابات الطلاب</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-records')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-chart-bar text-sky-600 ml-2"></i> سجلات النتائج</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-messages')" class="p-6 bg-teal-50 rounded-2xl shadow border-2 border-teal-200 hover:border-teal-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-user-gear text-teal-600 ml-2"></i> رسائل «مساعدك الشخصي» <span id="admin-messages-badge" style="display:none;background:#dc2626;color:#fff;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:900;vertical-align:middle;">0</span></span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
@@ -2686,7 +2743,7 @@ service firebase.storage {
             <!-- شريط الأزرار الثابت العلوي للقسم -->
             <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-slate-200 flex flex-wrap justify-between items-center gap-4">
                 <h2 class="text-2xl font-black text-slate-900 flex items-center gap-3">
-                    <i class="fa-solid fa-lightbulb text-sky-600"></i> إِدَارَةُ بَطَاقَاتِ الْمَعْلُومَةِ السَّرِيعَةِ
+                    <i class="fa-solid fa-lightbulb text-sky-600"></i> إِدَارَةُ بَطَاقَاتِ الشَّرْحِ
                 </h2>
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="confirmAndSaveAdminSection('quickinfo')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-1.5 shadow cursor-pointer">
@@ -2704,7 +2761,7 @@ service firebase.storage {
             <!-- محتوى المعلومة السريعة الأصلي كاملاً كما أرسلته تماماً -->
             <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-md border-2 border-slate-200 space-y-4">
                 <div class="flex justify-between items-center">
-                    <h3 class="font-bold text-slate-800">بطاقات المعلومة السريعة</h3>
+                    <h3 class="font-bold text-slate-800">بطاقات الشرح</h3>
                     <div class="flex gap-2">
                         <button type="button" onclick="saveQuickInfoState()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl cursor-pointer shadow transition"><i class="fa-solid fa-floppy-disk ml-1"></i> حفظ البطاقات فقط</button>
                         <button type="button" onclick="openQuickInfoModalForAdd()" class="bg-sky-600 text-white font-bold text-xs px-3 py-2 rounded-xl cursor-pointer shadow"><i class="fa-solid fa-plus ml-1"></i> إضافة بطاقة جديدة</button>
@@ -3230,7 +3287,7 @@ service firebase.storage {
             <!-- شريط الأزرار الثابت العلوي للقسم (يحتوي كل الأزرار المطلوبة) -->
             <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-slate-200 flex flex-wrap justify-between items-center gap-4">
                 <h2 id="quickinfo-view-title" class="text-2xl font-black text-slate-900 flex items-center gap-3">
-                    <i class="fa-solid fa-lightbulb text-amber-500"></i> إِضَافَةُ / تَعْدِيلُ الْمَعْلُومَةِ السَّرِيعَةِ
+                    <i class="fa-solid fa-lightbulb text-amber-500"></i> إِضَافَةُ / تَعْدِيلُ الشَّرْحِ
                 </h2>
                 <div class="flex flex-wrap items-center gap-2">
                     <label class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-3 py-2.5 rounded-xl text-xs cursor-pointer shadow transition"><i class="fa-solid fa-upload ml-1"></i> استيراد<input type="file" accept=".json" onchange="importSingleQuickInfoJson(event)" class="hidden"></label>
@@ -3330,7 +3387,7 @@ service firebase.storage {
                     <i class="fa-solid fa-eye text-amber-500"></i> مُعَايَنَةُ الْمُحْتَوَى
                 </h2>
                 <div class="flex gap-2 items-center flex-wrap">
-                   <button type="button" id="preview-back-btn" onclick="openAdminSectionPage('view-admin-quickinfo')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold px-3 py-2.5 rounded-xl text-xs cursor-pointer shadow flex items-center gap-1.5"><i class="fa-solid fa-arrow-right"></i> عَوْدَةٌ لِلْمَعْلُومَاتِ السَّرِيعَةِ</button>
+                   <button type="button" id="preview-back-btn" onclick="openAdminSectionPage('view-admin-quickinfo')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold px-3 py-2.5 rounded-xl text-xs cursor-pointer shadow flex items-center gap-1.5"><i class="fa-solid fa-arrow-right"></i> عَوْدَةٌ لِلشَّرْحِ</button>
                     <button type="button" onclick="showAdminDashboardPage()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-3 py-2.5 rounded-xl text-xs cursor-pointer shadow flex items-center gap-1.5"><i class="fa-solid fa-gauge"></i> الْإِدَارَةُ</button>
                 </div>
             </div>
@@ -3500,6 +3557,7 @@ service firebase.storage {
             </div>
             <p id="admin-login-error" class="hidden text-xs font-bold text-rose-600 leading-relaxed">اسم المستخدم أو كلمة المرور غير صحيحة</p>
             <div class="flex justify-end gap-2 pt-3 border-t">
+                <button type="button" id="admin-login-submit-btn" onclick="attemptAdminLogin(true)" class="flex-1 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 disabled:cursor-wait text-white font-black px-4 py-2.5 rounded-xl text-sm cursor-pointer"><i class="fa-solid fa-right-to-bracket ml-1"></i>دخول</button>
                 <button type="button" onclick="closeAdminLoginModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">إلغاء</button>
             </div>
         </div>
@@ -3771,6 +3829,126 @@ function restoreSelectValue(sel, prev) {
     if (!sel || !prev) return;
     if (Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
 }
+// ===== توحيد نص المرحلة والصف ومطابقة مرنة آمنة (ختم الإصدار 20 كما هو) =====
+// إصلاح هشاشة المطابقة الحرفية: مرحلة/صف مكتوبان بصيغة مختلفة قليلاً
+// (همزة، ة/ه، ي/ى، «ال» التعريف، تشكيل، تطويل، مسافات زائدة، «المرحلة»
+// أو «الصف» في أول النص، رقم بدل العدد الترتيبي) كانا يخفيان خطة الصف
+// وموضوعاته عن الطالب والمعلم. التوحيد هنا نصي فقط ولا يحذف أي كلمة
+// لاحقة مميِّزة: «الصف الثالث الإعدادي» لا يطابق «الصف الثالث الإعدادي
+// فصل دراسي أول»، و«الصف الثاني الثانوي» لا يطابق «... بكالوريا»؛ فلا
+// تُدمج صفوف مختلفة بلاحقة أبداً. وإن وُجد في قائمة المراحل/الصفوف
+// صفان مختلفان يتوحّدان نصياً (غموض حقيقي) عادت المطابقة حرفية فقط.
+function canonicalStageGradeText(value, isStage) {
+    let s = String(value === undefined || value === null ? '' : value);
+    try { s = s.normalize('NFKC'); } catch (e) {}
+    s = s.replace(/[\u0640\u064B-\u0652\u0670\u06D6-\u06ED]/g, '')
+        .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+        .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+        .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .toLowerCase()
+        .replace(/[^\u0600-\u06FFa-z0-9]+/g, ' ');
+    const ordinals = { '1': 'اول', '2': 'ثاني', '3': 'ثالث', '4': 'رابع', '5': 'خامس', '6': 'سادس', '7': 'سابع', '8': 'ثامن', '9': 'تاسع', '10': 'عاشر' };
+    let tokens = s.split(/\s+/).filter(Boolean).map(tok => {
+        if (ordinals[tok]) tok = ordinals[tok];
+        if (tok.length > 3 && tok.indexOf('ال') === 0 && tok !== 'الله') tok = tok.slice(2);
+        if (tok === 'اولي') tok = 'اول';
+        // صفة مؤنثة/مذكرة للمرحلة أو الصف: إعدادية/إعدادي، ثانية/ثاني
+        if (tok.length > 3 && tok.slice(-2) === 'يه') tok = tok.slice(0, -1);
+        return tok;
+    });
+    if (isStage) {
+        if (tokens.length > 1 && tokens[0] === 'مرحله') tokens = tokens.slice(1);
+        tokens = tokens.map(tok => (tok.length > 3 && tok.charAt(tok.length - 1) === 'ه') ? tok.slice(0, -1) : tok);
+    } else if (tokens.length > 1 && tokens[0] === 'صف') {
+        tokens = tokens.slice(1);
+    }
+    return tokens.join(' ');
+}
+function canonicalStageText(value) { return canonicalStageGradeText(value, true); }
+function canonicalGradeText(value) { return canonicalStageGradeText(value, false); }
+function stagesGradePairs() {
+    const pairs = [];
+    try {
+        if (typeof stagesData !== 'undefined' && stagesData && typeof stagesData === 'object') {
+            Object.keys(stagesData).forEach(stage => {
+                (Array.isArray(stagesData[stage]) ? stagesData[stage] : []).forEach(grade => pairs.push({ stage, grade }));
+            });
+        }
+    } catch (e) {}
+    return pairs;
+}
+// مطابقة (مرحلة، صف) مرنة آمنة: حرفية أولاً، ثم موحّدة النص بشرط ألا
+// يكون في قائمة الصفوف صفان مختلفان يتوحّدان نصياً مع المطلوب (عندها
+// حرفي فقط حتى لا يُدمج صفان مختلفان). وإن كان الصف فريداً في كل
+// المراحل فمرحلته معلومة من القائمة، فلا يضر اختلاف نص مرحلته المخزنة.
+function stageGradeTextMatches(aStage, aGrade, bStage, bGrade) {
+    const aS = String(aStage || '').trim(), aG = String(aGrade || '').trim();
+    const bS = String(bStage || '').trim(), bG = String(bGrade || '').trim();
+    if (!aG || !bG) return false;
+    if (aS === bS && aG === bG) return true;
+    const cgA = canonicalGradeText(aG), cgB = canonicalGradeText(bG);
+    if (!cgA || cgA !== cgB) return false;
+    const pairs = stagesGradePairs();
+    const keyB = canonicalStageText(bS) + '|' + cgB;
+    const distinct = new Set(pairs
+        .filter(p => canonicalStageText(p.stage) + '|' + canonicalGradeText(p.grade) === keyB)
+        .map(p => p.stage + '|' + p.grade));
+    if (distinct.size > 1) return false;
+    const csA = canonicalStageText(aS), csB = canonicalStageText(bS);
+    if (csA && csB && csA === csB) return true;
+    const gradePairs = new Set(pairs
+        .filter(p => canonicalGradeText(p.grade) === cgB)
+        .map(p => p.stage + '|' + p.grade));
+    return gradePairs.size === 1;
+}
+// حسم (مرحلة، صف) إلى صيغة قائمة المراحل/الصفوف نفسها متى كان الحسم
+// وحيداً لا غموض فيه؛ عند الغموض يبقى النص كما هو ولا يُخمَّن صف آخر.
+function resolveStageGradeCanonical(stage, grade) {
+    const s = String(stage || '').trim(), g = String(grade || '').trim();
+    const pairs = stagesGradePairs();
+    const exact = pairs.find(p => p.stage === s && p.grade === g);
+    if (exact) return { stage: exact.stage, grade: exact.grade, resolved: true };
+    if (!g) return { stage: s, grade: g, resolved: false };
+    const cg = canonicalGradeText(g), cs = canonicalStageText(s);
+    const byGrade = pairs.filter(p => canonicalGradeText(p.grade) === cg);
+    const byBoth = byGrade.filter(p => cs && canonicalStageText(p.stage) === cs);
+    if (byBoth.length === 1) return { stage: byBoth[0].stage, grade: byBoth[0].grade, resolved: true };
+    if (byGrade.length === 1) return { stage: byGrade[0].stage, grade: byGrade[0].grade, resolved: true };
+    return { stage: s, grade: g, resolved: false };
+}
+// حالة تفعيل مرحلة/صف بمفتاح مخزن بصيغة نصية مختلفة: الحرفي يفوز،
+// وإلا بُحث عن مفتاح موحّد النص (لا يغيّر أي مفتاح مخزن).
+function stageActivationState(stage) {
+    try {
+        if (typeof gradeStatus === 'undefined' || !gradeStatus) return undefined;
+        const exact = gradeStatus['stage_active_' + stage];
+        if (exact !== undefined) return exact;
+        const cs = canonicalStageText(stage);
+        let found;
+        Object.keys(gradeStatus).forEach(k => {
+            if (k.indexOf('stage_active_') !== 0) return;
+            if (canonicalStageText(k.slice('stage_active_'.length)) === cs) found = gradeStatus[k];
+        });
+        return found;
+    } catch (e) { return undefined; }
+}
+function gradeActivationState(stage, grade) {
+    try {
+        if (typeof gradeStatus === 'undefined' || !gradeStatus) return undefined;
+        const exact = gradeStatus[stage + '_' + grade];
+        if (exact !== undefined) return exact;
+        let found;
+        Object.keys(gradeStatus).forEach(k => {
+            if (k.indexOf('stage_active_') === 0) return;
+            const i = k.indexOf('_');
+            if (i < 0) return;
+            if (stageGradeTextMatches(k.slice(0, i), k.slice(i + 1), stage, grade)) found = gradeStatus[k];
+        });
+        return found;
+    } catch (e) { return undefined; }
+}
+
 // ===== تسلسل الفلاتر والقوائم المنسدلة المتسلسلة (الإصدار 20) =====
 // كل سلسلة تبدأ من خانة المرحلة، ولا تنشط أي خانة إلا بعد تحديد ما
 // قبلها، وتغيير أي خانة يصفّر ما بعدها (لا استرجاع لقيم سابقة في
@@ -3790,16 +3968,16 @@ function syncChainDisabled(ids) {
 }
 function gradeHasActiveBranches(stage, grade) {
     if (!stage || !grade || typeof branchesData === 'undefined' || !Array.isArray(branchesData)) return false;
-    return branchesData.some(b => b && b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === stage && tg.grade === grade));
+    return branchesData.some(b => b && b.active !== false && b.targetGrades && b.targetGrades.some(tg => stageGradeTextMatches(tg.stage, tg.grade, stage, grade)));
 }
 function chainTopicPool(stage, grade, branch) {
     if (typeof topicsData === 'undefined' || !Array.isArray(topicsData)) return [];
     const active = topicsData.filter(t => t && t.active !== false && t.targetBranches);
     // إخفاء رابط موضوع في صف بعينه (tb.active === false) يخفيه في هذا الصف
     // فقط ولا يؤثر في ظهوره في صفوفه الأخرى (الموضوع المشترك).
-    if (branch) return active.filter(t => t.targetBranches.some(tb => tb.stage === stage && tb.grade === grade && tb.branch === branch && tb.active !== false));
+    if (branch) return active.filter(t => t.targetBranches.some(tb => stageGradeTextMatches(tb.stage, tb.grade, stage, grade) && tb.branch === branch && tb.active !== false));
     // تخطّي الفرع: الموضوعات المرتبطة بالصف مباشرة دون فرع فقط
-    return active.filter(t => t.targetBranches.some(tb => tb.stage === stage && tb.grade === grade && !tb.branch && tb.active !== false));
+    return active.filter(t => t.targetBranches.some(tb => stageGradeTextMatches(tb.stage, tb.grade, stage, grade) && !tb.branch && tb.active !== false));
 }
 // التنبيهات داخلية بالكامل حتى تعمل داخل كل إطارات العرض
 
@@ -4025,7 +4203,9 @@ function safeImgSrc(value) { return safeUrl(value, false); }
 function safeLinkHref(value) { return safeUrl(value, true); }
 
 // ---------- حالة تحميل كل قسم على حدة ----------
-// cloud: من السحابة | local: استُرجع محلياً بعد تعذر السحابة | missing: لا مستند
+// cloud: من السحابة | local: استُرجع محلياً بعد تعذر السحابة |
+// local-unverified: نسخة خطة المنهج المحلية لم تُتحقق من السحابة بعد،
+// فلا تحجب إعادة جلبها ولا تُرفع فوقها (وخاصة وهي فارغة) | missing: لا مستند
 // سحابي ولا محلي (جديد فعلاً) | failed: فشل التحميل ولا نسخة محلية صالحة، فالمعروض
 // افتراضي ولا يجوز الكتابة فوق السحابة به | deferred: لم يُطلب بعد (طلاب/سجلات)
 // imported: استورده المعلم قصداً في هذه الجلسة.
@@ -4034,12 +4214,12 @@ function setSectionLoadState(name, state) { window._sectionLoadState[name] = sta
 function sectionLoadState(name) { return window._sectionLoadState[name] || ''; }
 function isSectionWritable(name) {
     const st = sectionLoadState(name);
-    return st !== 'failed' && st !== 'deferred';
+    return st !== 'failed' && st !== 'deferred' && st !== 'local-unverified';
 }
 const SECTION_LABELS_AR = {
     settings: 'الإعدادات', questions: 'بنك الأسئلة', paragraphs: 'الفقرات النصية',
     passages: 'الفقرات والمقالي', monthlyExams: 'الامتحانات الشهرية',
-    quickinfo: 'المعلومات السريعة', students: 'حسابات الطلاب', records: 'سجلات النتائج',
+    quickinfo: 'الشرح', students: 'حسابات الطلاب', records: 'سجلات النتائج',
     messages: 'رسائل المساعد', curriculumPlan: 'خطة المنهج السنوية', planProgress: 'تقدم الطالب في الخطة', studentGoals: 'أهداف الطالب', studyActivity: 'نشاط الاطلاع على الشروحات'
 };
 // إزالة كلمة مرور الإدارة من أي نسخة إعدادات تُحفظ أو تُصدَّر؛ مكانها مستند
@@ -4177,9 +4357,9 @@ function fireCelebration() {
     loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js').then(launch).catch(() => {});
 }
 
-function adminSecretRecord(password) {
+function adminSecretRecord(password, username) {
     const salt = Date.now().toString(36) + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12);
-    return { adminUser: ADMIN_LOGIN_USERNAME, adminPassHash: sha256Hex(salt + '|' + String(password)), adminPassSalt: salt, updatedAt: Date.now() };
+    return { adminUser: String(username || ADMIN_LOGIN_USERNAME).trim() || ADMIN_LOGIN_USERNAME, adminPassHash: sha256Hex(salt + '|' + String(password)), adminPassSalt: salt, updatedAt: Date.now() };
 }
 function adminPasswordMatches(password, record) {
     if (!record) return false;
@@ -5398,6 +5578,7 @@ function cloudErrorMessage(e, sectionLabel) {
     return 'تعذر الحفظ السحابي لقسم «' + sectionLabel + '» (' + raw + '). بياناتك محفوظة محلياً على هذا الجهاز.';
 }
 async function saveCollectionWithUi(name, label, items, localKey) {
+    if (typeof currentStudentSession !== 'undefined' && currentStudentSession && currentStudentSession.adminTrial && ['records','planProgress','studentGoals','studyActivity','messages'].includes(name)) { showPlatformToast('تجربة الإدارة: هذا الحفظ محلي معزول فقط ولا يُحفظ كبيانات طالب حقيقي.'); return { local: true, trial: true }; }
     // قسم فشل تحميله سحابياً بلا نسخة محلية: المعروض افتراضي، فلا نكتب فوق
     // النسخة السحابية الجيدة به. نحفظ محلياً فقط ونطلب إعادة التحميل.
     if (!isSectionWritable(name)) {
@@ -6221,7 +6402,7 @@ function platformImageRoots() {
     };
     add('الفقرات النصية', () => paragraphs);
     add('الفقرات والمقالي', () => passagesBank);
-    add('المعلومات السريعة', () => quickInfoList);
+    add('الشرح', () => quickInfoList);
     add('الامتحانات الشهرية', () => monthlyExamsBank);
     add('بنك الأسئلة', () => questionBank);
     add('إعدادات المنصة وصورها', () => appSettings);
@@ -7749,7 +7930,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // حالة مستقلة لكل قسم: نجاح قسم لا يلغي استرجاع قسم آخر فشل تحميله،
     // والقسم الفاشل بلا نسخة محلية يبقى افتراضياً في العرض فقط ولا يُكتب
     // فوق نسخته السحابية الجيدة لا محلياً ولا سحابياً.
-    const totalSections = 6;
+    const totalSections = 1;
     let doneSections = 0;
     const attempt = async (name, loader) => {
         if (!cloudAvailable()) return { name, status: 'unavailable', value: null };
@@ -7778,13 +7959,9 @@ document.addEventListener("DOMContentLoaded", () => {
     setSectionLoadState('planProgress', 'deferred');
     setSectionLoadState('studentGoals', 'deferred');
     setSectionLoadState('studyActivity', 'deferred');
+    ['questions', 'paragraphs', 'passages', 'monthlyExams', 'quickinfo'].forEach(name => setSectionLoadState(name, 'deferred'));
     const results = await Promise.all([
-        attempt('settings', () => cloudLoadSettings()),
-        attempt('questions', () => cloudLoadCollection('questions')),
-        attempt('paragraphs', () => cloudLoadCollection('paragraphs')),
-        attempt('passages', () => cloudLoadCollection('passages')),
-        attempt('monthlyExams', () => cloudLoadCollection('monthlyExams')),
-        attempt('quickinfo', () => cloudLoadCollection('quickinfo'))
+        attempt('settings', () => cloudLoadSettings())
     ]);
     const byName = {};
     results.forEach(r => { byName[r.name] = r; });
@@ -7795,6 +7972,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     const resolveCollection = (name, applyCloud, applyLocal) => {
         const r = byName[name];
+        if (!r) return; // مؤجل: يُحمّل كسولاً عند فتح تبويبه
         if (r.status === 'cloud' && Array.isArray(r.value)) {
             applyCloud(r.value);
             setSectionLoadState(name, 'cloud');
@@ -7855,7 +8033,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // فعلي عبر ensureAssistantMessagesLoaded دون كسر أي بيانات.
     // الامتحانات الشهرية: دمج المحلي مع السحابي حتى لا تضيع امتحانات
     // أُنشئت دون اتصال ولم تُرفع بعد
-    {
+    if (byName.monthlyExams) {
         const r = byName.monthlyExams;
         const localExams = safeLocalGetJSON('monthlyExamsBank', null);
         if (r.status === 'cloud' && Array.isArray(r.value)) {
@@ -7983,13 +8161,13 @@ document.addEventListener("DOMContentLoaded", () => {
            const v = safeLocalGetJSON('platform_v3_adminSecret', null);
            return v && (v.adminPassHash || v.adminPass) ? v : null;
        }
-       async function saveAdminSecret(password) {
+       async function saveAdminSecret(password, username) {
            const value = String(password || '');
            if (!value) return { cloud: false };
-           const record = adminSecretRecord(value);
+           const record = adminSecretRecord(value, username);
            safeLocalSet('platform_v3_adminSecret', JSON.stringify(record));
            // كلمة مرور مضبوطة مختلفة عن بذرة الدخول تُقاعد البذرة على هذا الجهاز
-           retireAdminSeedIfDifferent(value);
+           retireAdminSeedIfDifferent(value); if (record.adminUser !== ADMIN_LOGIN_USERNAME) { try { safeLocalSet(ADMIN_SEED_RETIRED_KEY, '1'); } catch (e) {} } window._adminSecretCache = { record }; window._currentAdminUsername = record.adminUser;
            if (!cloudAvailable()) return { cloud: false };
            await enqueueCloudSave(() => window.firebaseSetDoc(
                window.firebaseDoc(window.firebaseDb, 'platformData', 'adminSecret'), record));
@@ -8092,7 +8270,14 @@ async function saveStateNow(showLoading) {
     const settingsObj = currentSettingsObject();
     // قسم فشل تحميله أو لم يُطلب بعد (طلاب/سجلات) لا يُحفظ لا محلياً ولا
     // سحابياً من هنا، فلا تحل بيانات افتراضية أو فارغة محل نسخته الجيدة.
-    const writable = name => isSectionWritable(name);
+    // خطة منهج لم تُتحقق من السحابة بعد (محلية فقط أو فشل جلبها) لا
+    // تُرفع من الحفظ الشامل أبداً — وخاصة وهي فارغة — حتى لا تُستبدل
+    // خطة سحابية موجودة؛ تُحفظ محلياً بدمج مفتاحيها مع الذاكرة فقط.
+    const planStateNow = sectionLoadState('curriculumPlan');
+    const planUnverified = typeof curriculumPlanStateVerified === 'function'
+        ? !curriculumPlanStateVerified(planStateNow)
+        : (planStateNow === 'local-unverified' || planStateNow === 'local' || planStateNow === 'failed');
+    const writable = name => isSectionWritable(name) && !(name === 'curriculumPlan' && planUnverified);
     const skippedFailed = [];
     ['settings','questions','paragraphs','passages','monthlyExams','quickinfo','students','records','messages','curriculumPlan','planProgress','studentGoals','studyActivity'].forEach(name => {
         if (sectionLoadState(name) === 'failed') skippedFailed.push(SECTION_LABELS_AR[name]);
@@ -8107,6 +8292,7 @@ async function saveStateNow(showLoading) {
     if (writable('records')) { persistLocalBackup('records', studentRecords || []); safeLocalSet('studentRecords', JSON.stringify(studentRecords || [])); }
     if (writable('messages')) { persistLocalBackup('messages', assistantMessages || []); safeLocalSet('assistantMessages', JSON.stringify(assistantMessages || [])); }
     if (writable('curriculumPlan')) { persistLocalBackup('curriculumPlan', (typeof curriculumPlan !== 'undefined' ? curriculumPlan : []) || []); safeLocalSet('curriculumPlan', JSON.stringify((typeof curriculumPlan !== 'undefined' ? curriculumPlan : []) || [])); }
+    else if (planUnverified && typeof persistCurriculumPlanLocalMerged === 'function') { try { persistCurriculumPlanLocalMerged((typeof curriculumPlan !== 'undefined' ? curriculumPlan : []) || []); } catch (e) { console.warn('plan local merged persist', e); } }
     if (writable('planProgress')) { persistLocalBackup('planProgress', (typeof planProgress !== 'undefined' ? planProgress : []) || []); safeLocalSet('planProgress', JSON.stringify((typeof planProgress !== 'undefined' ? planProgress : []) || [])); }
     if (writable('studentGoals')) { persistLocalBackup('studentGoals', (typeof studentGoals !== 'undefined' ? studentGoals : []) || []); safeLocalSet('studentGoals', JSON.stringify((typeof studentGoals !== 'undefined' ? studentGoals : []) || [])); }
     if (writable('studyActivity')) { persistLocalBackup('studyActivity', (typeof studyActivity !== 'undefined' ? studyActivity : []) || []); safeLocalSet('studyActivity', JSON.stringify((typeof studyActivity !== 'undefined' ? studyActivity : []) || [])); }
@@ -8120,7 +8306,7 @@ async function saveStateNow(showLoading) {
         ['paragraphs', 'الفقرات النصية', () => cloudSaveCollection('paragraphs', paragraphs || [])],
         ['passages', 'الفقرات والمقالي', () => cloudSaveCollection('passages', passagesBank || [])],
         ['monthlyExams', 'الامتحانات الشهرية', () => cloudSaveCollection('monthlyExams', monthlyExamsBank || [])],
-        ['quickinfo', 'المعلومات السريعة', () => cloudSaveCollection('quickinfo', sanitizeQuickInfoList(quickInfoList || []))],
+        ['quickinfo', 'الشرح', () => cloudSaveCollection('quickinfo', sanitizeQuickInfoList(quickInfoList || []))],
         ['students', 'حسابات الطلاب', () => cloudSaveCollection('students', studentsAccounts || [])],
         ['records', 'سجلات النتائج', () => cloudSaveCollection('records', normalizeStudentRecords(studentRecords || []))],
         ['messages', 'رسائل المساعد', () => cloudSaveCollection('messages', assistantMessages || [])],
@@ -8154,6 +8340,9 @@ async function saveStateNow(showLoading) {
     }
     if (skippedFailed.length) {
         failures.push('لم تُحفظ أقسام تعذر تحميلها أصلاً (' + skippedFailed.join('، ') + ') حتى لا تُستبدل بياناتها السحابية ببيانات افتراضية. أعد فتح المنصة عند عودة الاتصال ثم احفظ مجدداً.');
+    }
+    if (showLoading && planUnverified && (planStateNow === 'local-unverified' || planStateNow === 'local')) {
+        failures.push('تعذّر التحقق من خطة المنهج السنوية في السحابة قبل هذا الحفظ، فلم تُرفع نسختها الحالية' + (((typeof curriculumPlan !== 'undefined' ? curriculumPlan : []) || []).length ? '' : ' الفارغة') + ' فوق السحابة حتى لا تُستبدل خطة موجودة؛ حُفظت محلياً بدمج مفتاحيها، وأعد فتح قسم الخطة عند عودة الاتصال ليُعاد جلب السحابة ثم احفظ مجدداً.');
     }
     if (failures.length) {
         showPlatformToast(failures.join('\n'), 'error');
@@ -8351,7 +8540,7 @@ async function saveStateNow(showLoading) {
                 delete appSettings.adminPass;
 
                 const saveTasks = [saveState(true)];
-                if (newPwd) saveTasks.push(saveAdminSecret(newPwd));
+                if (newPwd) saveTasks.push(saveAdminSecret(newPwd, window._currentAdminUsername));
                 Promise.all(saveTasks).then(() => {
                     if (newPwd && document.getElementById('admin-new-password')) document.getElementById('admin-new-password').value = "";
                     allowCloudLoadingOverlay = false; // إغلاق القفل بعد اتمام الحفظ بنجاح
@@ -8400,7 +8589,7 @@ async function saveQuestionsState() {
 
           async function saveQuickInfoState() {
     // لا تقسيم للبطاقة إلى بطاقتين ولا تقصير للنص: التجزئة تتم على مستوى المستندات فقط
-    return saveCollectionWithUi('quickinfo', 'المعلومات السريعة', sanitizeQuickInfoList(quickInfoList || []));
+    return saveCollectionWithUi('quickinfo', 'الشرح', sanitizeQuickInfoList(quickInfoList || []));
 }
 
         // دالة حفظ "الطلاب" المحسنة لرصد أي طالب جديد أو تعديل فوراً
@@ -8411,6 +8600,7 @@ async function saveQuestionsState() {
 
 // دالة حفظ سجلات الطلاب في الخلفية بصمت تام بدون أي شاشات تحميل
      async function saveStudentRecordsBackground() {
+     if (typeof currentStudentSession !== 'undefined' && currentStudentSession && currentStudentSession.adminTrial) return; // تجربة الإدارة: لا سجل طالب حقيقي
     // مزامنة متسلسلة ومؤجلة قليلاً: تلتقط أحدث حالة دائماً ولا تستبدل تصحيحاً جديداً بنسخة قديمة
     studentRecords = normalizeStudentRecords(studentRecords || []);
     safeLocalSet('studentRecords', JSON.stringify(studentRecords));
@@ -8811,9 +9001,18 @@ async function studentLogin() {
     const studentRecord = studentsAccounts.find(s => s.name === name);
     if (!studentRecord) { showPlatformToast("هذا الاسم غير مسجل أو لم يُفعَّل حسابه بعد. إن كنت جديداً فاستخدم «تسجيل جديد / طلب تفعيل» بالأعلى.", 'error'); return; }
     if (!studentPasswordMatches(studentRecord, pass)) { showPlatformToast("كلمة المرور خاطئة!"); return; }
-    const loginGrade = studentRecord.grade || '';
-    const loginStage = studentRecord.stage || (typeof stageForGrade === 'function' ? stageForGrade(loginGrade) : '') || '';
-    if (!loginGrade) { showPlatformToast("حسابك مفعّل لكن لم يُحدَّد له صف بعد؛ تواصل مع المعلم عبر «مساعدك الشخصي» ليكمل بيانات حسابك.", 'warn'); return; }
+    const rawLoginGrade = studentRecord.grade || '';
+    const rawLoginStage = studentRecord.stage || (typeof stageForGrade === 'function' ? stageForGrade(rawLoginGrade) : '') || '';
+    if (!rawLoginGrade) { showPlatformToast("حسابك مفعّل لكن لم يُحدَّد له صف بعد؛ تواصل مع المعلم عبر «مساعدك الشخصي» ليكمل بيانات حسابك.", 'warn'); return; }
+    // مرحلة/صف الحساب قد يكونان مكتوبين بصيغة نصية مختلفة قليلاً عن
+    // قائمة المراحل/الصفوف (همزة/ة/«ال»...) فكانت خطة صفه وموضوعاته
+    // تخفى عنه بالمطابقة الحرفية؛ تُحسم الجلسة إلى صيغة القائمة متى
+    // كان الحسم وحيداً، دون دمج صفين مختلفين بلاحقة ودون تغيير حسابه.
+    const resolvedLogin = (typeof resolveStageGradeCanonical === 'function')
+        ? resolveStageGradeCanonical(rawLoginStage, rawLoginGrade)
+        : { stage: rawLoginStage, grade: rawLoginGrade };
+    const loginStage = resolvedLogin.stage || rawLoginStage;
+    const loginGrade = resolvedLogin.grade || rawLoginGrade;
 
     currentStudentSession = { name, stage: loginStage, grade: loginGrade };
     enterStudentPortal();
@@ -8854,10 +9053,16 @@ async function showPortalTab(tabName) {
     if (portalView) portalView.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     if (tabName === 'expl') {
+        if (window.__lazyEnsureSections) await window.__lazyEnsureSections(['quickinfo']);
         populatePortalBranches('expl');
     } else if (tabName === 'exam') {
+        if (window.__lazyEnsureSections) {
+            await window.__lazyEnsureSections(['questions', 'passages']);
+            window.__lazyEnsureSections(['quickinfo'], true);
+        }
         populatePortalBranches('exam');
     } else if (tabName === 'monthly-exams') {
+        if (window.__lazyEnsureSections) await window.__lazyEnsureSections(['monthlyExams']);
         // استدعاء دالة عرض الامتحانات الشهرية والشاملة المتاحة للطالب
         if (typeof renderStudentMonthlyExams === 'function') {
             renderStudentMonthlyExams();
@@ -10176,6 +10381,10 @@ function openStudentQuizReview() { showQuizReview(); }
             if (el) el.classList.add('hidden');
        }
        function attachAdminLoginAutoHandlers() {
+            ['admin-login-user-input', 'admin-login-pwd-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && !el._adminEnterAttached) { el._adminEnterAttached = true; el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); attemptAdminLogin(true); } }); }
+            });
             if (_adminLoginHandlersAttached) return;
             _adminLoginHandlersAttached = true;
             ['admin-login-user-input', 'admin-login-pwd-input'].forEach(id => {
@@ -10232,10 +10441,10 @@ function openStudentQuizReview() { showQuizReview(); }
             // القديمة، ثم بذرة بيانات الدخول التي حدّدها صاحب المنصة
             const candidates = [secret.record, localRecord];
             for (const rec of candidates) {
-                if (adminCredentialsMatch(user, pwd, rec)) return { ok: true };
+                if (adminCredentialsMatch(user, pwd, rec)) return { ok: true, username: user, needsMigration: false };
             }
-            if (window._legacyAdminPass && adminUserMatches(user, null) && pwd === window._legacyAdminPass) return { ok: true };
-            if (!adminSeedRetired() && adminCredentialsMatch(user, pwd, ADMIN_SEED_SECRET)) return { ok: true };
+            if (window._legacyAdminPass && adminUserMatches(user, null) && pwd === window._legacyAdminPass) return { ok: true, username: user, needsMigration: true };
+            if (!adminSeedRetired() && adminCredentialsMatch(user, pwd, ADMIN_SEED_SECRET)) return { ok: true, username: user, needsMigration: true };
             return { ok: false };
         }
 
@@ -10245,25 +10454,32 @@ function openStudentQuizReview() { showQuizReview(); }
             const pwdInput = document.getElementById('admin-login-pwd-input');
             const user = userInput ? userInput.value.trim() : "";
             const pwd = pwdInput ? pwdInput.value : "";
-            if (!user || !pwd) return;
+            if (!user || !pwd) { if (showError) showAdminLoginError(); return; }
+            if (_adminAutoTimer) clearTimeout(_adminAutoTimer);
+            if (showError && _adminErrorTimer) clearTimeout(_adminErrorTimer);
+            const loginBtn = document.getElementById('admin-login-submit-btn');
             _adminLoginBusy = true;
+            if (loginBtn) { loginBtn.disabled = true; loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin ml-1"></i>جارٍ الدخول…'; }
             try {
                 const res = await checkAdminCredentials(user, pwd);
-                if (res.ok) { await completeAdminLogin(pwd); return; }
+                if (res.ok) { await completeAdminLogin(pwd, res.username || user, res.needsMigration); return; }
                 if (showError) showAdminLoginError();
             } catch (e) {
                 console.warn('admin login attempt', e);
                 if (showError) showAdminLoginError();
-            } finally { _adminLoginBusy = false; }
+            } finally {
+                _adminLoginBusy = false;
+                if (loginBtn) { loginBtn.disabled = false; loginBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket ml-1"></i>دخول'; }
+            }
         }
 
-        async function completeAdminLogin(pwd) {
+        async function completeAdminLogin(pwd, username, needsMigration) { window._currentAdminUsername = String(username || ADMIN_LOGIN_USERNAME).trim(); window._isAdminSession = true;
             const pwdInput = document.getElementById('admin-login-pwd-input');
             const userInput = document.getElementById('admin-login-user-input');
             // ترحيل أي صيغة قديمة إلى سجل التجزئة المملحة في مستنده المنفصل،
             // ثم إعادة كتابة الإعدادات منقّاة منها إن كانت محملة فعلاً
             try {
-                await saveAdminSecret(pwd);
+                if (needsMigration || window._legacyAdminPass) await saveAdminSecret(pwd, window._currentAdminUsername);
                 if (window._legacyAdminPass && isSectionWritable('settings') && cloudAvailable()) {
                     await enqueueCloudSave(() => cloudSaveSettingsNow(currentSettingsObject()));
                 }
@@ -10272,9 +10488,7 @@ function openStudentQuizReview() { showQuizReview(); }
             }
             window._legacyAdminPass = '';
             delete appSettings.adminPass;
-            // الإدارة وحدها تجلب الإجابات (فردياً لكل عنصر) وتدمجها في البنوك للتحرير والتصحيح
-            if (typeof ensureAllAnswersLoaded === 'function') { try { await ensureAllAnswersLoaded(); } catch (e) {} }
-            if (typeof hydrateAllBanksFromVault === 'function') hydrateAllBanksFromVault();
+            // الإجابات تُجلب لقسم الإدارة المفتوح فقط، لا مسح شامل عند الدخول.
             closeAdminLoginModal();
             if (pwdInput) pwdInput.value = "";
             if (userInput) userInput.value = "";
@@ -10379,7 +10593,7 @@ async function openAdminSectionPage(sectionId) {
         'view-admin-taxonomy': 'الفروع والموضوعات',
         'view-admin-questions': 'بنك الأسئلة', 'view-admin-paragraphs': 'الفقرات النصية',
         'view-admin-passages': 'الفقرات والمقالي', 'view-admin-monthly-exams': 'الامتحانات الشهرية',
-        'view-admin-quickinfo': 'المعلومة السريعة', 'view-admin-students': 'حسابات الطلاب',
+        'view-admin-quickinfo': 'الشرح', 'view-admin-students': 'حسابات الطلاب',
         'view-admin-records': 'سجل النتائج', 'view-quick-grading': 'التصحيح السريع',
         'view-admin-plan': 'خطة المنهج السنوية',
         'view-admin-activity': 'نشاط الطلاب وتقدمهم',
@@ -10400,6 +10614,7 @@ async function openAdminSectionPage(sectionId) {
     targetSection.classList.add('flex');
     setPlatformProgress('جارٍ فتح ' + label + '…', 45);
     await nextPaint();
+    if (window.__lazyEnsureAdminSection) { try { await window.__lazyEnsureAdminSection(sectionId); } catch (e) { console.warn('lazy admin section', sectionId, e); } }
     try {
         if (sectionId === 'view-admin-records') {
             if (typeof populateRecAdminFilters === 'function') populateRecAdminFilters();
@@ -10432,7 +10647,9 @@ async function openAdminSectionPage(sectionId) {
         else if (sectionId === 'view-admin-monthly-exams' && typeof populateAdminMonthlyExamsFilters === 'function') populateAdminMonthlyExamsFilters();
         else if (sectionId === 'view-admin-plan') {
             setPlatformProgress('جارٍ تحميل خطة المنهج السنوية…', 65);
-            if (typeof ensureCurriculumPlanLoaded === 'function') await ensureCurriculumPlanLoaded();
+            let planVerified = true;
+            if (typeof ensureCurriculumPlanLoaded === 'function') planVerified = await ensureCurriculumPlanLoaded();
+            if (!planVerified) showPlatformToast('تعذّر التحقق من خطة المنهج السنوية في السحابة الآن، فالمعروض نسخة هذا الجهاز المحلية (بدمج مفتاحيها) فقط. لن تُرفع أي نسخة — وخاصة فارغة — فوق السحابة قبل التحقق؛ أعد فتح القسم عند عودة الاتصال ليُعاد جلب السحابة.', 'warn');
             if (typeof renderAdminPlanGrades === 'function') renderAdminPlanGrades();
         }
         else if (sectionId === 'view-admin-activity') {
@@ -10481,7 +10698,7 @@ async function openAdminRecordsWithLoader() {
     await openAdminSectionPage('view-admin-records');
 }
         // زر الخروج النهائي والعودة للرئيسية
-        function exitAdmin() {
+        function exitAdmin() { window._isAdminSession = false;
             document.querySelectorAll('.admin-section-view').forEach(el => {
                 el.classList.add('hidden');
                 el.classList.remove('flex');
@@ -12175,7 +12392,7 @@ async function saveAdminQuestionsDirectly() {
             }
             if (await platformConfirm(`هل أنت متأكد من حذف ${selected.length} بطاقة محددة؟`)) {
                 let indicesToDel = Array.from(selected).map(cb => parseInt(cb.value));
-                if (window.__phase4Trash) { try { window.__phase4Trash('quickinfo', quickInfoList.filter((_, idx) => indicesToDel.includes(idx)), 'حذف بطاقات معلومات محددة'); } catch (e) { console.warn('phase4 trash', e); } }
+                if (window.__phase4Trash) { try { window.__phase4Trash('quickinfo', quickInfoList.filter((_, idx) => indicesToDel.includes(idx)), 'حذف بطاقات شرح محددة'); } catch (e) { console.warn('phase4 trash', e); } }
                 quickInfoList = quickInfoList.filter((_, idx) => !indicesToDel.includes(idx));
                 saveState();
                 renderAdminQuickInfoList();
@@ -12231,7 +12448,7 @@ async function saveAdminQuestionsDirectly() {
     // جعل زر العودة ذكياً: يعود بك لبطاقات المعلومات السريعة
     const backBtn = document.getElementById('preview-back-btn');
     if (backBtn) {
-        backBtn.innerHTML = '<i class="fa-solid fa-arrow-right"></i> عَوْدَةٌ لِلْمَعْلُومَاتِ السَّرِيعَةِ';
+        backBtn.innerHTML = '<i class="fa-solid fa-arrow-right"></i> عَوْدَةٌ لِلشَّرْحِ';
         backBtn.onclick = () => openAdminSectionPage('view-admin-quickinfo');
     }
     
@@ -12782,11 +12999,11 @@ function changeAdminQiSectionPage(newIndex) {
     const dataToExport = (quickInfoList || []).filter(q =>
         (!fStage || q.stage === fStage) && (!fGrade || q.grade === fGrade) &&
         (!fBranch || q.branch === fBranch) && (!fTopic || q.topic === fTopic));
-    if (!dataToExport.length) { showPlatformToast('لا توجد بطاقات معلومات سريعة مطابقة للفلاتر الحالية لتصديرها.', 'warn'); return; }
-    setPlatformProgress('جارٍ تصدير المعلومات السريعة…', 50); await nextPaint();
+    if (!dataToExport.length) { showPlatformToast('لا توجد بطاقات شرح مطابقة للفلاتر الحالية لتصديرها.', 'warn'); return; }
+    setPlatformProgress('جارٍ تصدير الشرح…', 50); await nextPaint();
     downloadJsonFile('quickinfo_' + safeFileNamePart(fTopic || fBranch || fGrade || 'all') + '_export.json',
         { platformExportVersion: PLATFORM_FORMAT_VERSION, section: 'quickinfo', exportedAt: new Date().toISOString(), quickInfo: normalizeQuickInfoList(dataToExport) });
-    showPlatformToast('تم تصدير ' + dataToExport.length + ' بطاقة معلومات سريعة بنجاح.');
+    showPlatformToast('تم تصدير ' + dataToExport.length + ' بطاقة شرح بنجاح.');
 }
 
         async function importQuickInfoJsonFile(event) {
@@ -12794,11 +13011,11 @@ function changeAdminQiSectionPage(newIndex) {
     event.target.value = '';
     if (!file) return;
     try {
-        setPlatformProgress('جارٍ استيراد المعلومات السريعة…', 20);
+        setPlatformProgress('جارٍ استيراد الشرح…', 20);
         const imported = await readImportJsonFile(file);
-        setPlatformProgress('جارٍ استيراد المعلومات السريعة…', 55);
+        setPlatformProgress('جارٍ استيراد الشرح…', 55);
         const arr = extractArrayPayload(imported, ['quickInfo', 'quickinfo', 'qiList', 'quickInfoList']);
-        if (!arr || !arr.length) throw new Error('ملف JSON لا يحتوي على بطاقات معلومات سريعة.');
+        if (!arr || !arr.length) throw new Error('ملف JSON لا يحتوي على بطاقات شرح.');
         const defaults = {
             stage: document.getElementById('filter-qi-stage')?.value || '',
             grade: document.getElementById('filter-qi-grade')?.value || '',
@@ -12823,10 +13040,10 @@ function changeAdminQiSectionPage(newIndex) {
         const res = mergeImportedItems(quickInfoList, normalized, qi => [qi.id, importContentKey('qi', [qi.title, qi.stage, qi.grade, qi.branch, qi.topic, JSON.stringify(qi.sections || [])].join('|'))]);
         persistLocalBackup('quickinfo', quickInfoList);
         if (typeof renderAdminQuickInfoList === 'function') renderAdminQuickInfoList();
-        showPlatformToast(importResultMessage('المعلومات السريعة', res.added, res.updated, skipped) + ' جارٍ الحفظ السحابي...');
+        showPlatformToast(importResultMessage('الشرح', res.added, res.updated, skipped) + ' جارٍ الحفظ السحابي...');
         await saveQuickInfoState();
     } catch (e) {
-        showPlatformToast(e.message || 'حدث خطأ أثناء استيراد المعلومات السريعة.', 'error');
+        showPlatformToast(e.message || 'حدث خطأ أثناء استيراد الشرح.', 'error');
     }
 }
 
@@ -12834,11 +13051,11 @@ function changeAdminQiSectionPage(newIndex) {
     const editId = document.getElementById('edit-quickinfo-id')?.value;
     const idx = parseInt(editId);
     const item = !isNaN(idx) && idx >= 0 ? (quickInfoList || [])[idx] : null;
-    if (!item) { showPlatformToast('يرجى فتح بطاقة معلومة سريعة مسجلة لتصديرها.', 'warn'); return; }
-    setPlatformProgress('جارٍ تصدير بطاقة المعلومة السريعة…', 50); await nextPaint();
+    if (!item) { showPlatformToast('يرجى فتح بطاقة شرح مسجلة لتصديرها.', 'warn'); return; }
+    setPlatformProgress('جارٍ تصدير بطاقة الشرح…', 50); await nextPaint();
     downloadJsonFile('quickinfo_' + safeFileNamePart(item.topic || item.title || 'card') + '_export.json',
         { platformExportVersion: PLATFORM_FORMAT_VERSION, section: 'quickinfo', exportedAt: new Date().toISOString(), quickInfo: normalizeQuickInfoList([item]) });
-    showPlatformToast('تم تصدير بطاقة المعلومة السريعة بنجاح.');
+    showPlatformToast('تم تصدير بطاقة الشرح بنجاح.');
 }
 
 async function importSingleQuickInfoJson(event) {
@@ -12846,11 +13063,11 @@ async function importSingleQuickInfoJson(event) {
     event.target.value = '';
     if (!file) return;
     try {
-        setPlatformProgress('جارٍ استيراد بطاقة المعلومة السريعة…', 25);
+        setPlatformProgress('جارٍ استيراد بطاقة الشرح…', 25);
         const imported = await readImportJsonFile(file);
         const arr = extractArrayPayload(imported, ['quickInfo', 'quickinfo', 'qiList', 'quickInfoList']);
         const cardData = arr && arr.length ? normalizeQuickInfoItem(arr[0]) : null;
-        if (!cardData) throw new Error('ملف JSON غير صالح أو لا يمثل بطاقة معلومة سريعة صحيحة.');
+        if (!cardData) throw new Error('ملف JSON غير صالح أو لا يمثل بطاقة شرح صحيحة.');
         const setVal = (id, value) => { const el = document.getElementById(id); if (el) el.value = value || ''; };
         const setSelectVal = (id, value) => {
             const el = document.getElementById(id);
@@ -12883,9 +13100,9 @@ async function importSingleQuickInfoJson(event) {
             (cardData.attachments || []).forEach(att => { if (typeof addQiAttachmentBlock === 'function') addQiAttachmentBlock(att.label || '', att.url || ''); });
         }
         attachImageUploadHelpers();
-        showPlatformToast('تم استيراد بطاقة المعلومة السريعة إلى النموذج. راجعها ثم اضغط الحفظ لاعتمادها.');
+        showPlatformToast('تم استيراد بطاقة الشرح إلى النموذج. راجعها ثم اضغط الحفظ لاعتمادها.');
     } catch (e) {
-        showPlatformToast(e.message || 'حدث خطأ أثناء استيراد بطاقة المعلومة السريعة.', 'error');
+        showPlatformToast(e.message || 'حدث خطأ أثناء استيراد بطاقة الشرح.', 'error');
     }
 }
         // --- STUDENTS ACCOUNTS MANAGEMENT ---
@@ -13922,6 +14139,7 @@ async function deleteSelectedRecords() {
 }
         // --- BACKUP & OFFLINE EXPORT ---
         async function exportFullSystemJson() {
+    if (window.__lazyEnsureSections) await window.__lazyEnsureSections(['questions', 'paragraphs', 'passages', 'quickinfo', 'monthlyExams']);
     setPlatformProgress('جارٍ تجهيز النسخة الاحتياطية الشاملة…', 25); await nextPaint();
     // الطلاب والسجلات لا تُحمّل مع الصفحة؛ تُجلب الآن حتى لا تخرج النسخة ناقصة
     await ensureStudentsLoaded();
@@ -14013,7 +14231,7 @@ async function deleteSelectedRecords() {
             () => { if (Array.isArray(src.paragraphs)) { paragraphs = dedupe(src.paragraphs.map(p => normalizeParagraphItem(p)).filter(Boolean), p => [p.id, importContentKey('para', [p.stage, p.grade, p.branch, p.topic, p.text].join('|'))]); setSectionLoadState('paragraphs', 'imported'); applied.push('الفقرات النصية (' + paragraphs.length + ')'); } },
             () => { if (Array.isArray(src.passagesBank)) { passagesBank = dedupe(src.passagesBank.map(p => normalizePassageItem(p)).filter(Boolean), p => [p.id, importContentKey('pass', [p.stage, p.grade, p.branch, p.topic, p.type, p.content, p.prompt].join('|'))]); setSectionLoadState('passages', 'imported'); applied.push('الفقرات والمقالي (' + passagesBank.length + ')'); } },
             () => { if (Array.isArray(src.monthlyExamsBank)) { monthlyExamsBank = dedupe(src.monthlyExamsBank.map(normalizeMonthlyExamItem).filter(Boolean), ex => [ex.id, importContentKey('mexam', [ex.title, ex.stage, ex.grade, ex.type, JSON.stringify(ex.sections || [])].join('|'))]); setSectionLoadState('monthlyExams', 'imported'); applied.push('الامتحانات الشهرية (' + monthlyExamsBank.length + ')'); } },
-            () => { if (Array.isArray(src.quickInfoList)) { quickInfoList = dedupe(normalizeQuickInfoList(src.quickInfoList), qi => [qi.id, importContentKey('qi', [qi.title, qi.stage, qi.grade, qi.branch, qi.topic, JSON.stringify(qi.sections || [])].join('|'))]); setSectionLoadState('quickinfo', 'imported'); applied.push('المعلومات السريعة (' + quickInfoList.length + ')'); } },
+            () => { if (Array.isArray(src.quickInfoList)) { quickInfoList = dedupe(normalizeQuickInfoList(src.quickInfoList), qi => [qi.id, importContentKey('qi', [qi.title, qi.stage, qi.grade, qi.branch, qi.topic, JSON.stringify(qi.sections || [])].join('|'))]); setSectionLoadState('quickinfo', 'imported'); applied.push('الشرح (' + quickInfoList.length + ')'); } },
             () => { if (Array.isArray(src.studentsAccounts)) { studentsAccounts = dedupe(src.studentsAccounts.map(normalizeStudentItem).filter(Boolean), st => st.name + '|' + st.grade); setSectionLoadState('students', 'imported'); applied.push('حسابات الطلاب (' + studentsAccounts.length + ')'); } },
             () => { if (Array.isArray(src.studentRecords)) { studentRecords = normalizeStudentRecords(src.studentRecords); setSectionLoadState('records', 'imported'); window._recordsLoadedAt = Date.now(); applied.push('سجلات النتائج (' + studentRecords.length + ')'); } },
             () => { if (Array.isArray(src.assistantMessages)) { assistantMessages = dedupe(src.assistantMessages.map(m => normalizeAssistantMessage(m)).filter(Boolean), m => [m.id, importContentKey('msg', [m.senderKey || '', m.createdAt || '', m.text || ''].join('|'))]); setSectionLoadState('messages', 'imported'); applied.push('رسائل المساعد (' + assistantMessages.length + ')'); } },
@@ -14049,6 +14267,7 @@ async function deleteSelectedRecords() {
     }
 }
         async function exportOfflineHtmlFile() {
+    if (window.__lazyEnsureSections) await window.__lazyEnsureSections(['questions', 'paragraphs', 'passages', 'quickinfo', 'monthlyExams']);
     try {
         if (!(await platformConfirm('ملف الأوفلاين سيحتوي بيانات المنصة كاملة ومنها كلمات مرور الطلاب ليعمل دون إنترنت، لكنه لن يحتوي كلمة مرور الإدارة. احفظه في مكان خاص ولا تنشره. هل تريد المتابعة؟'))) { hidePlatformStatus(); return; }
         setPlatformProgress('جارٍ تجهيز ملف المنصة المستقل…', 25); await nextPaint();
@@ -14696,7 +14915,7 @@ function exportRecordDetailsPDF(recordId) {
             const local = safeLocalGetJSON('studentRecords', null);
             if (Array.isArray(local)) pools.push(local);
         } catch (e) {}
-        const rec = [].concat.apply([], pools).find(r => r && r.id === id);
+        const rec = [].concat.apply([], pools).find(r => r && String(r.id) === String(id));
         if (!rec || !Array.isArray(rec.breakdown) || !rec.breakdown.length) {
             showPlatformToast('لا توجد تفاصيل مسجلة لهذه الورقة لتصديرها.', 'warn');
             restore();
@@ -14844,7 +15063,7 @@ function renderStudentPersonalRecords() {
 
         // 💡 تعريف زر عرض التفاصيل بطريقة آمنة باستخدام الـ ID
         let detailsBtnHtml = `
-            <button onclick='openStudentRecordDetailsById("${r.id}")' class="mt-2 px-3 py-1 bg-sky-50 text-sky-700 hover:bg-sky-100 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 mx-auto border border-sky-200 cursor-pointer shadow-xs">
+            <button type="button" data-record-id="${escapeHTML(r.id)}" onclick="openStudentRecordDetailsById(this.dataset.recordId)" class="mt-2 px-3 py-1 bg-sky-50 text-sky-700 hover:bg-sky-100 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 mx-auto border border-sky-200 cursor-pointer shadow-xs">
                 <i class="fa-solid fa-eye"></i> عرض تفاصيل الورقة
             </button>
         `;
@@ -14986,7 +15205,7 @@ function openStudentRecordDetails(record) {
 
 function openStudentFullRecordDetailsPage(recordId) {
     window.__currentDetailsRecordId = recordId;
-    const record = studentRecords.find(r => r.id === recordId);
+    const record = (studentRecords || []).find(r => String(r.id) === String(recordId));
     if (record && typeof getSafeRecordScoreAndPct === 'function') getSafeRecordScoreAndPct(record);
     if (!record) {
         showPlatformToast("عذراً، لم يتم العثور على تفاصيل هذا الاختبار.");
@@ -15144,7 +15363,12 @@ async function openStudentRecordDetailsById(recordId) {
     try {
         const localRecs = localStorage.getItem('studentRecords');
         if (localRecs) {
-            studentRecords = JSON.parse(localRecs);
+            const parsedLocalRecs = JSON.parse(localRecs);
+            if (Array.isArray(parsedLocalRecs)) {
+                studentRecords = (typeof mergeStudentRecords === 'function')
+                    ? mergeStudentRecords(studentRecords || [], parsedLocalRecs)
+                    : (studentRecords || []).concat(parsedLocalRecs);
+            }
         }
     } catch(e) {
         console.log("خطأ في تحديث السجلات المحلية:", e);
@@ -15152,8 +15376,14 @@ async function openStudentRecordDetailsById(recordId) {
 
     if (!studentRecords || !Array.isArray(studentRecords)) return;
     
-    // البحث عن السجل باستخدام المعرف الفرعي (ID)
-    const targetRecord = studentRecords.find(item => item.id === recordId);
+    let targetRecord = studentRecords.find(item => String(item.id) === String(recordId));
+    if ((!targetRecord || !Array.isArray(targetRecord.breakdown) || !targetRecord.breakdown.length)
+        && !(typeof currentStudentSession !== 'undefined' && currentStudentSession && currentStudentSession.adminTrial)
+        && typeof loadAdminRecordsFromCloud === 'function') {
+        try { await loadAdminRecordsFromCloud(true); } catch (e) {}
+        const reloadedRecord = (studentRecords || []).find(item => String(item.id) === String(recordId));
+        if (reloadedRecord && (Array.isArray(reloadedRecord.breakdown) && reloadedRecord.breakdown.length || !targetRecord)) targetRecord = reloadedRecord;
+    }
     
     if (targetRecord) {
         // 💡 تطبيق الحساب الآمن مباشرة على السجل لضمان صحة الدرجة والنسبة ومنع ظهور null
@@ -17510,6 +17740,11 @@ async function phase4RunSelfChecks() {
         try { const d = fn(); results.push({ name, ok: true, detail: String(d || ''), ms: Math.round(performance.now() - s) }); }
         catch (e) { results.push({ name, ok: false, detail: String((e && e.message) || e), ms: Math.round(performance.now() - s) }); }
     };
+    const runAsync = async (name, fn) => {
+        const s = performance.now();
+        try { const d = await fn(); results.push({ name, ok: true, detail: String(d || ''), ms: Math.round(performance.now() - s) }); }
+        catch (e) { results.push({ name, ok: false, detail: String((e && e.message) || e), ms: Math.round(performance.now() - s) }); }
+    };
     setPlatformProgress('جارٍ تشغيل الفحص الذاتي…', 10);
     await nextPaint();
     // تثبيت البيانات قبل أي اختبار: انتظار اكتمال أي تحميل قسم جارٍ
@@ -18169,6 +18404,108 @@ async function phase4RunSelfChecks() {
         if (curriculumPlan.some(x => x.id === 'plan_selftest_c' || x.id === 'plan_selftest_d')) throw new Error('بقيت آثار لعناصر فحص جدول الخطة المؤقتة');
         return 'قسم «curriculumPlan» مسجل بمستندات مستقلة وتسمية عربية وبصمة مستقرة وتجزئة وتخطيط كتابة، وصفحة الإدارة تعرض الصفوف المفعّلة فقط، وعند الضغط على الصف جدول متداخل بسيط (الشهر يمتد على صفوف فروعه، والفرع على صفوف موضوعاته، والحالة «متوفر/غير متوفر» أمام كل موضوع) بُني فعلياً بشهر وفرعين وموضوعات متعددة فتحقق توفر كل موضوع، وإضافة صفوف لأشهر أخرى نزولاً بقوائم منسدلة (شهر/فرع/موضوع من المفعّل فقط) ورفع/خفض وحذف وتكرار لصف آخر أو عام جديد، وأيقونة الطالب العائمة داخل بوابته دون تبويب خامس ونافذته ببحث وتصفية شهر وفرع وجدول متداخل بنفس البنية وجدول طباعة، وبُني بندا خطة بموضوع مشترك واحد فظهر في خطة كل صف، ورأى الطالب خطة صفه فقط، وحدّد حالته الشخصية الجديدة (تم تدريسه/مؤجل/يحتاج إلى تأكيد/تم مراجعته ×٢) بعدّاد ومجموع ظاهرين له وحده ورُحّلت الحالات القديمة دون فقدان مراجعاته فلم تتغير خطة المعلم ولم يرها طالب آخر وعادت إليه بحسابه، وتنبيهات الموضوعات غير المكتملة في نهاية صفحة الشجرة بعدّاد وقابلة للطي وكل تنبيه مهيكل بموضع موضوعه، ونُظّفت عناصر الفحص كلها';
     });
+    await runAsync('هشاشتا خطة المنهج: مطابقة مرحلة/صف موحّدة دون دمج بلاحقة، ونسخة محلية غير موثقة لا تحجب السحابة ولا تُرفع فارغة فوقها مع دمج مفتاحيها', async () => {
+        ['canonicalStageText', 'canonicalGradeText', 'stageGradeTextMatches', 'resolveStageGradeCanonical', 'loadCurriculumPlanLocalMerged', 'persistCurriculumPlanLocalMerged', 'curriculumPlanStateVerified', 'curriculumPlanUnverifiedMessage'].forEach(fn => { if (typeof window[fn] !== 'function') throw new Error('دالة إصلاح الخطة مفقودة: ' + fn); });
+        // ١) صيغ نصية مختلفة للمرحلة/الصف نفسهما تتطابق
+        if (!stageGradeTextMatches('الإعدادية', 'الصف الثالث الإعدادي فصل دراسي أول', 'اعداديه', 'الثالث الاعدادي فصل دراسي الاول')) throw new Error('صيغة همزة/ة/ال/صف للصف نفسه لم تتطابق');
+        if (!stageGradeTextMatches('المرحلة الثانوية', 'الصف 2 الثانوي بكالوريا', 'ثانوية', 'الثاني الثانوي بكالوريا')) throw new Error('صيغة المرحلة/الرقم الترتيبي للصف نفسه لم تتطابق');
+        if (!stageGradeTextMatches('ثانويه', '  الصف   الثاني  الثانوي  بكالوريا ', 'الثانوية', 'الصف الثاني الثانوي بكالوريا')) throw new Error('مسافات زائدة أو ة/ه أخفت الصف نفسه');
+        // ٢) صفوف مختلفة بلاحقة لا تُدمج أبداً
+        if (stageGradeTextMatches('إعدادية', 'الصف الثالث الإعدادي', 'إعدادية', 'الصف الثالث الإعدادي فصل دراسي أول')) throw new Error('دُمج صف بلا لاحقة مع صف فصل دراسي أول');
+        if (stageGradeTextMatches('ثانوية', 'الصف الثاني الثانوي', 'ثانوية', 'الصف الثاني الثانوي بكالوريا')) throw new Error('دُمج صف بلا لاحقة مع صف بكالوريا');
+        if (stageGradeTextMatches('إعدادية', 'الصف الثالث الإعدادي فصل دراسي أول', 'إعدادية', 'الصف الثالث الإعدادي فصل دراسي ثانٍ')) throw new Error('دُمج فصلان دراسيان مختلفان');
+        // حسم وحيد إلى صيغة القائمة متى وُجد الصف فيها بصيغته المعروفة
+        const knownSuffix = (stagesData['إعدادية'] || []).find(g => g.indexOf('فصل دراسي أول') !== -1);
+        if (knownSuffix) {
+            const r = resolveStageGradeCanonical('الإعدادية', knownSuffix.replace('الصف ', ''));
+            if (!r.resolved || r.grade !== knownSuffix || r.stage !== 'إعدادية') throw new Error('حسم صف اللاحقة إلى صيغة القائمة فشل: ' + JSON.stringify(r));
+            const rNoSuffix = resolveStageGradeCanonical('إعدادية', knownSuffix.replace(' فصل دراسي أول', ''));
+            if (rNoSuffix.resolved && rNoSuffix.grade === knownSuffix) throw new Error('حُسم صف بلا لاحقة إلى صف اللاحقة خطأً');
+        }
+        // بند خطة بصيغة مختلفة يظهر لصفه ولا يظهر لصف اللاحقة الآخر
+        const tempEntry = normalizeCurriculumPlanEntry({ id: 'plan_selftest_variant', stage: 'الإعدادية', grade: 'الصف التاسع الإعدادي فصل دراسي أول', year: '2026 / 2027', month: 'سبتمبر', branch: '', topics: ['__موضوع صيغة فحص__'], status: 'upcoming', order: 99, createdAt: 1000, updatedAt: 1000 });
+        const prevPlanList = curriculumPlan;
+        const prevSession2 = { name: currentStudentSession.name, stage: currentStudentSession.stage, grade: currentStudentSession.grade };
+        curriculumPlan = prevPlanList.concat([tempEntry]);
+        try {
+            if (planEntriesFor('اعداديه', 'التاسع الاعدادي فصل دراسي الاول', '2026/2027').indexOf(tempEntry) === -1) throw new Error('بند بصيغة مختلفة لم يظهر لصفه في planEntriesFor');
+            if (planEntriesFor('إعدادية', 'الصف التاسع الإعدادي', '2026/2027').indexOf(tempEntry) !== -1) throw new Error('بند صف اللاحقة ظهر لصف بلا لاحقة');
+            currentStudentSession = { name: 'طالب صيغة فحص', stage: 'المرحلة الإعدادية', grade: 'التاسع الاعدادي فصل دراسي أول' };
+            if (studentPlanEntries().indexOf(tempEntry) === -1) throw new Error('طالب بجلسة بصيغة مختلفة لا يرى خطة صفه');
+            currentStudentSession = { name: 'طالب صيغة فحص', stage: 'إعدادية', grade: 'الصف التاسع الإعدادي' };
+            if (studentPlanEntries().indexOf(tempEntry) !== -1) throw new Error('طالب صف بلا لاحقة رأى خطة صف اللاحقة');
+            // مفتاح حالة الطالب موحّد: صيغتان للصف نفسه مفتاح واحد، واللاحقة تميّز
+            if (planTopicKey('الإعدادية', 'الصف التاسع الإعدادي فصل دراسي أول', '2026/2027', 'سبتمبر', '', 'موضوع') !== planTopicKey('اعدادية', 'التاسع الاعدادي فصل دراسي الاول', '2026 / 2027', 'سبتمبر', '', 'موضوع')) throw new Error('مفتاح موضوع الخطة اختلف باختلاف صيغة المرحلة/الصف');
+            if (planTopicKey('إعدادية', 'الصف التاسع الإعدادي', '2026/2027', 'سبتمبر', '', 'موضوع') === planTopicKey('إعدادية', 'الصف التاسع الإعدادي فصل دراسي أول', '2026/2027', 'سبتمبر', '', 'موضوع')) throw new Error('مفتاح موضوع الخطة دمج صفين مختلفين بلاحقة');
+        } finally {
+            curriculumPlan = prevPlanList;
+            currentStudentSession = prevSession2;
+        }
+        // ٣) نسخة محلية غير موثقة: دمج المفتاحين، لا حجب لإعادة الجلب،
+        //    ولا رفع فارغ فوق السحابة، ورسالة تعذر تحقق مميزة — بمحاكاة
+        //    معزولة لا تلمس السحابة ولا مفاتيح الجهاز الحقيقية.
+        const entryX = normalizeCurriculumPlanEntry({ id: 'plan_selftest_local_x', stage: 'ثانوية', grade: 'صف فحص محلي', year: '2026/2027', month: 'سبتمبر', branch: '', topics: ['موضوع محلي أ'], status: 'upcoming', order: 1, createdAt: 2000, updatedAt: 3000 });
+        const entryXOld = Object.assign({}, entryX, { topics: ['موضوع محلي قديم'], updatedAt: 1000 });
+        const entryY = normalizeCurriculumPlanEntry({ id: 'plan_selftest_local_y', stage: 'ثانوية', grade: 'صف فحص محلي', year: '2026/2027', month: 'أكتوبر', branch: '', topics: ['موضوع محلي ب'], status: 'upcoming', order: 2, createdAt: 2000, updatedAt: 2000 });
+        const entryZ = normalizeCurriculumPlanEntry({ id: 'plan_selftest_cloud_z', stage: 'ثانوية', grade: 'صف فحص محلي', year: '2026/2027', month: 'نوفمبر', branch: '', topics: ['موضوع سحابي'], status: 'upcoming', order: 3, createdAt: 2000, updatedAt: 2000 });
+        const savedFns = {
+            cloudAvailable: window.cloudAvailable, cloudLoadCollection: window.cloudLoadCollection,
+            loadLocalBackup: window.loadLocalBackup, safeLocalGetJSON: window.safeLocalGetJSON,
+            persistLocalBackup: window.persistLocalBackup, safeLocalSet: window.safeLocalSet,
+            refreshSectionSaveBasis: window.refreshSectionSaveBasis, showPlatformToast: window.showPlatformToast,
+            saveCollectionWithUi: window.saveCollectionWithUi
+        };
+        const prevState = sectionLoadState('curriculumPlan');
+        const prevList = curriculumPlan;
+        const persisted = [];
+        const toasts = [];
+        let cloudSaveCalls = 0;
+        let cloudUp = false;
+        try {
+            window.cloudAvailable = () => cloudUp;
+            window.cloudLoadCollection = async () => [entryZ];
+            window.loadLocalBackup = name => name === 'curriculumPlan' ? [entryX] : null;
+            window.safeLocalGetJSON = (key, fallback) => key === 'curriculumPlan' ? [entryY, entryXOld] : fallback;
+            window.persistLocalBackup = (name, data) => { persisted.push({ key: 'platform_v3_' + name, data: JSON.parse(JSON.stringify(data || [])) }); return true; };
+            window.safeLocalSet = (key, value) => { persisted.push({ key, data: JSON.parse(value) }); return true; };
+            window.refreshSectionSaveBasis = async () => null;
+            window.showPlatformToast = (msg, kind) => { toasts.push({ msg: String(msg || ''), kind }); };
+            window.saveCollectionWithUi = async () => { cloudSaveCalls++; return { cloud: true, parts: 1 }; };
+            // حالة محلية قديمة غير موثقة وذاكرة فارغة والسحابة غير متاحة
+            setSectionLoadState('curriculumPlan', 'local');
+            curriculumPlan = [];
+            const okOffline = await ensureCurriculumPlanLoaded();
+            if (okOffline) throw new Error('حالة محلية غير موثقة عُدّت موثقة والسحابة غير متاحة');
+            if (sectionLoadState('curriculumPlan') !== 'local-unverified') throw new Error('الحالة لم تصبح local-unverified: ' + sectionLoadState('curriculumPlan'));
+            const idsOffline = curriculumPlan.map(e => e.id).sort().join(',');
+            if (idsOffline !== 'plan_selftest_local_x,plan_selftest_local_y') throw new Error('مفتاحا المحلي لم يُدمجا: ' + idsOffline);
+            const mergedX = curriculumPlan.find(e => e.id === 'plan_selftest_local_x');
+            if (!mergedX || mergedX.topics[0] !== 'موضوع محلي أ') throw new Error('النسخة الأقدم من بند المفتاح الثاني غلبت الأحدث');
+            if (isSectionWritable('curriculumPlan')) throw new Error('قسم خطة غير موثق ما زال قابلاً للكتابة السحابية');
+            // حفظ خطة فارغة غير موثقة: يُمنع الرفع، ويبقى المحلي المدمج،
+            // وتظهر رسالة تعذر التحقق المميزة
+            curriculumPlan = [];
+            const blockedRes = await saveCurriculumPlanState();
+            if (!blockedRes || !blockedRes.blocked || !blockedRes.unverified || blockedRes.cloud) throw new Error('حفظ فارغ غير موثق لم يُمنع: ' + JSON.stringify(blockedRes));
+            if (cloudSaveCalls !== 0) throw new Error('رُفعت خطة فارغة غير موثقة إلى السحابة');
+            if (!toasts.some(t => t.msg.indexOf('تعذّر التحقق من خطة المنهج السنوية في السحابة') !== -1 && t.msg.indexOf('الفارغة') !== -1)) throw new Error('رسالة تعذر التحقق المميزة للخطة الفارغة لم تظهر: ' + JSON.stringify(toasts));
+            if (curriculumPlan.length !== 2) throw new Error('الحفظ الفارغ الممنوع محا البنود المحلية من الذاكرة');
+            const lastPersisted = persisted[persisted.length - 1];
+            if (!lastPersisted || lastPersisted.data.length !== 2) throw new Error('الحفظ المحلي المدمج كتب نسخة فارغة فوق المفتاحين');
+            // عودة السحابة: الحالة غير الموثقة لا تحجب إعادة الجلب والدمج
+            cloudUp = true;
+            const okOnline = await ensureCurriculumPlanLoaded();
+            if (!okOnline || sectionLoadState('curriculumPlan') !== 'cloud') throw new Error('إعادة جلب السحابة بعد حالة غير موثقة فشلت: ' + sectionLoadState('curriculumPlan'));
+            const idsOnline = curriculumPlan.map(e => e.id).sort().join(',');
+            if (idsOnline !== 'plan_selftest_cloud_z,plan_selftest_local_x,plan_selftest_local_y') throw new Error('دمج السحابة مع المفتاحين المحليين ناقص: ' + idsOnline);
+        } finally {
+            Object.keys(savedFns).forEach(k => { window[k] = savedFns[k]; });
+            curriculumPlan = prevList;
+            setSectionLoadState('curriculumPlan', prevState || 'deferred');
+        }
+        if (curriculumPlan.some(x => String(x.id || '').indexOf('plan_selftest_') === 0)) throw new Error('بقيت آثار عناصر فحص هشاشتي الخطة في البيانات');
+        return 'صيغ مختلفة للمرحلة/الصف نفسهما تطابقت في planEntriesFor وجلسة الطالب ومفتاح حالته، وصفا اللاحقة (فصل دراسي أول/بكالوريا) لم يُدمجا بصفين بلا لاحقة ولا بفصل آخر، وحالة محلية غير موثقة دمجت مفتاحي المحلي بالأحدث زمنياً، ومنعت رفع خطة فارغة فوق السحابة برسالة تعذر تحقق مميزة مع بقاء البنود محلياً، ثم أعادت جلب السحابة عند عودتها ودمجتها بالمفتاحين، ونُظّفت عناصر الفحص واستُعيدت الحالة والدوال';
+    });
     run('نشاط الطالب وتقدمه: مؤشرات ورسوم بيانية خفيفة وأهداف وشارات، وتتبع اطلاع الشرح بوقت نشط وتفاعل ونسبة إكمال، ورقم واتس ولي الأمر إلزامي عند التسجيل ومراسلة بضغطة المعلم فقط', () => {
         if (!ITEM_COLLECTIONS.studentGoals || !ITEM_COLLECTIONS.studyActivity) throw new Error('قسما الأهداف ونشاط الاطلاع غير مسجلين في مجموعات العناصر المستقلة');
         if (!SECTION_LABELS_AR.studentGoals || !SECTION_LABELS_AR.studyActivity) throw new Error('تسميتا قسمي الأهداف ونشاط الاطلاع مفقودتان');
@@ -18653,6 +18990,11 @@ document.addEventListener('DOMContentLoaded', () => {
 function stageForGrade(grade) {
     const g = String(grade || '').trim();
     if (!g || typeof stagesData === 'undefined' || !stagesData) return '';
+    // مطابقة موحّدة النص لا حرفية، وبشرط الحسم الوحيد (لا دمج بلاحقة)
+    if (typeof resolveStageGradeCanonical === 'function') {
+        const r = resolveStageGradeCanonical('', g);
+        return r.resolved ? r.stage : '';
+    }
     for (const stage of Object.keys(stagesData)) {
         if ((stagesData[stage] || []).indexOf(g) !== -1) return stage;
     }
@@ -18704,6 +19046,10 @@ function enterStudentPortal() {
     document.getElementById('view-start').classList.add('hidden');
     document.getElementById('view-student-portal').classList.remove('hidden');
     document.getElementById('view-student-portal').classList.add('flex');
+    ['student-plan-fab', 'student-activity-fab'].forEach(function (fabId) {
+        const fab = document.getElementById(fabId);
+        if (fab) fab.style.display = 'flex';
+    });
     document.getElementById('portal-welcome-msg').textContent = appSettings.portalWelcomeMsg || "أَهْلاً بِكَ يَا بَطَل!";
     document.getElementById('portal-student-name-display').textContent = name;
     document.getElementById('portal-grade-display').textContent = grade;
@@ -18832,6 +19178,10 @@ function examQuickInfoCards(preferTopic, preferBranch) {
     return preferred.concat(rest);
 }
 function openExamQuickInfo(preferTopic, preferBranch, contextLabel) {
+    if (typeof sectionLoadState === 'function' && sectionLoadState('quickinfo') === 'deferred' && window.__lazyEnsureSections) {
+        window.__lazyEnsureSections(['quickinfo']).then(() => openExamQuickInfo(preferTopic, preferBranch, contextLabel));
+        return;
+    }
     const modal = document.getElementById('modal-exam-quick-info');
     const list = document.getElementById('exam-qi-list');
     const content = document.getElementById('exam-qi-content');
@@ -19633,7 +19983,7 @@ function taxonomySharedGrades(t) { const seen = {}; ((t && t.targetBranches) || 
 function taxonomyIsShared(t) { return taxonomySharedGrades(t).length > 1; }
 function taxonomyVisibleTopics(stage, grade, branch) {
     const out = [];
-    (typeof topicsData !== 'undefined' ? topicsData : []).forEach(t => { ((t && t.targetBranches) || []).forEach(tb => { if (tb.stage === stage && tb.grade === grade && (tb.branch || '') === (branch || '') && topicLinkVisible(t, tb)) out.push(t); }); });
+    (typeof topicsData !== 'undefined' ? topicsData : []).forEach(t => { ((t && t.targetBranches) || []).forEach(tb => { if (stageGradeTextMatches(tb.stage, tb.grade, stage, grade) && (tb.branch || '') === (branch || '') && topicLinkVisible(t, tb)) out.push(t); }); });
     return out;
 }
 let _taxonomyMigrated = false;
@@ -19713,8 +20063,8 @@ function taxGoToWarning(stage, grade, branch, topic) {
    (مرحلة وصفاً وفرعاً وموضوعاً). وإن لم توجد فروع مفعّلة للصف
    تُتخطّى خانة الفرع فتنشط خانة الموضوع بعد الصف مباشرة وتعرض
    الموضوعات المفعّلة المرتبطة بالصف مباشرة دون فرع فقط. */
-function taxActiveStages() { return Object.keys(stagesData).filter(s => typeof gradeStatus === 'undefined' || gradeStatus['stage_active_' + s] !== false); }
-function taxActiveGrades(stage) { return ((stage && stagesData[stage]) || []).filter(g => typeof gradeStatus === 'undefined' || gradeStatus[stage + '_' + g] !== false); }
+function taxActiveStages() { return Object.keys(stagesData).filter(s => typeof stageActivationState !== 'function' || stageActivationState(s) !== false); }
+function taxActiveGrades(stage) { return ((stage && stagesData[stage]) || []).filter(g => typeof gradeActivationState !== 'function' || gradeActivationState(stage, g) !== false); }
 function taxFillGradeSelect(id, stage, prev, keepFirst) {
     const sel = document.getElementById(id); if (!sel) return;
     const isFilter = id === 'tax-filter-grade';
@@ -19728,7 +20078,7 @@ function taxFillBranchSelect() {
     const grade = (document.getElementById('tax-filter-grade') || {}).value || '';
     const sel = document.getElementById('tax-filter-branch'); if (!sel) return;
     sel.innerHTML = '<option value="">الكل</option>';
-    if (stage && grade && typeof branchesData !== 'undefined') branchesData.filter(b => b && b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === stage && tg.grade === grade)).forEach(b => addSelectOption(sel, b.branch));
+    if (stage && grade && typeof branchesData !== 'undefined') branchesData.filter(b => b && b.active !== false && b.targetGrades && b.targetGrades.some(tg => stageGradeTextMatches(tg.stage, tg.grade, stage, grade))).forEach(b => addSelectOption(sel, b.branch));
     taxFillTopicSelect();
 }
 function taxFillTopicSelect() {
@@ -20008,7 +20358,16 @@ function renderTaxonomyPreview() {
    من قائمة موضوعات ذلك الصف نفسها، فيظهر في خطتيهما دون إنشاء
    مكرر. الطالب يرى خطة صفه فقط من أيقونة جانبية عائمة في بوابته
    تفتح نافذة فوق البوابة دون تبويب جديد، وبنفس بنية الجدول لكن
-   عمود الحالة عنده شخصي يحدده بنفسه. */
+   عمود الحالة عنده شخصي يحدده بنفسه.
+   إصلاح هشاشتين فقط (ختم الإصدار 20 والتصميم والبنية كما هي):
+   ١) مطابقة المرحلة/الصف موحّدة النص ومرنة آمنة (stageGradeTextMatches)
+      في planEntriesFor ودخول الطالب والفلاتر ذات الصلة، دون دمج
+      صفين مختلفين بلاحقة (فصل دراسي أول/بكالوريا) ودون تخمين عند
+      الغموض. ٢) النسخة المحلية غير الموثقة (local-unverified) لا
+      تحجب إعادة جلب السحابة في كل فتح/حفظ، ولا تُرفع خطة — وخاصة
+      فارغة — فوق السحابة قبل التحقق منها، وتُدمج نسختا المفتاحين
+      المحليين (platform_v3_curriculumPlan وcurriculumPlan) دائماً،
+      مع رسالة «تعذّر التحقق» مميزة عن رسائل فشل الحفظ المعتادة. */
 const PLAN_MONTHS = ['سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس'];
 const PLAN_STATUS_LABELS = { done: 'تم تدريسه', current: 'جارٍ الآن', upcoming: 'قادم' };
 const PLAN_STATUS_CLASSES = { done: 'bg-emerald-100 text-emerald-800 border-emerald-300', current: 'bg-amber-100 text-amber-900 border-amber-300', upcoming: 'bg-slate-100 text-slate-600 border-slate-300' };
@@ -20016,9 +20375,16 @@ function planMonthIndex(m) { const i = PLAN_MONTHS.indexOf(m); return i < 0 ? 99
 function planDefaultYear() { const now = new Date(); const y = now.getMonth() >= 8 ? now.getFullYear() : now.getFullYear() - 1; return y + '/' + (y + 1); }
 function normalizeCurriculumPlanEntry(e) {
     if (!e || typeof e !== 'object') return null;
-    const stage = String(e.stage || '').trim();
-    const grade = String(e.grade || '').trim();
+    let stage = String(e.stage || '').trim();
+    let grade = String(e.grade || '').trim();
     if (!stage || !grade) return null;
+    // بند مخزن بصيغة نصية مختلفة للمرحلة/الصف يُحسم إلى صيغة قائمة
+    // المراحل/الصفوف متى كان الحسم وحيداً؛ عند الغموض يبقى كما هو
+    // وتتكفل المطابقة الموحّدة بعرضه دون دمج صفين مختلفين بلاحقة.
+    if (typeof resolveStageGradeCanonical === 'function') {
+        const resolvedEntry = resolveStageGradeCanonical(stage, grade);
+        if (resolvedEntry.resolved) { stage = resolvedEntry.stage; grade = resolvedEntry.grade; }
+    }
     const topics = Array.from(new Set((Array.isArray(e.topics) ? e.topics : []).map(x => String(x || '').trim()).filter(Boolean)));
     let id = String(e.id || '');
     if (!id) id = stableImportId('plan', [stage, grade, e.year || '', e.month || '', e.branch || '', topics.join('~')].join('|'));
@@ -20036,15 +20402,6 @@ function normalizeCurriculumPlanEntry(e) {
         updatedAt: parseFloat(e.updatedAt) || createdAt
     };
 }
-var curriculumPlan = (function () {
-    try {
-        const local = (typeof loadLocalBackup === 'function') ? loadLocalBackup('curriculumPlan') : null;
-        if (Array.isArray(local)) return local.map(e => normalizeCurriculumPlanEntry(e)).filter(Boolean);
-        const raw = safeLocalGetJSON('curriculumPlan', null);
-        if (Array.isArray(raw)) return raw.map(e => normalizeCurriculumPlanEntry(e)).filter(Boolean);
-    } catch (e) {}
-    return [];
-})();
 function mergeCurriculumPlanLists(cloudList, localList) {
     const byId = new Map();
     const add = item => {
@@ -20057,43 +20414,114 @@ function mergeCurriculumPlanLists(cloudList, localList) {
     (Array.isArray(cloudList) ? cloudList : []).forEach(add);
     return Array.from(byId.values());
 }
+// مفتاحا النسخة المحلية للخطة معاً دائماً: platform_v3_curriculumPlan
+// (persistLocalBackup) وcurriculumPlan الصريح. كان أحدهما — ولو فارغاً
+// — يحجب الآخر، فتختفي بنود موجودة في المفتاح الثاني أو تُكتب فوقها
+// نسخة فارغة. الدمج بالمعرف والأحدث زمنياً، وعند التساوي يفوز
+// platform_v3 لأنه المفتاح الأساسي في بقية الأقسام.
+function loadCurriculumPlanLocalMerged() {
+    let backup = null, plain = null;
+    try { backup = (typeof loadLocalBackup === 'function') ? loadLocalBackup('curriculumPlan') : null; } catch (e) {}
+    try { plain = safeLocalGetJSON('curriculumPlan', null); } catch (e) {}
+    return {
+        list: mergeCurriculumPlanLists(backup, plain),
+        hasLocal: Array.isArray(backup) || Array.isArray(plain)
+    };
+}
+// حفظ محلي لا يُنقص أبداً: تُدمج الذاكرة مع مفتاحي المحلي ثم تُكتب
+// النتيجة في المفتاحين معاً، فلا تمحو نسخة فارغة غير موثقة بنوداً
+// محلية موجودة في أيٍّ منهما.
+function persistCurriculumPlanLocalMerged(extraList) {
+    const merged = mergeCurriculumPlanLists(extraList, loadCurriculumPlanLocalMerged().list);
+    persistLocalBackup('curriculumPlan', merged);
+    safeLocalSet('curriculumPlan', JSON.stringify(merged));
+    return merged;
+}
+// حالات موثقة فقط يجوز معها الرفع إلى السحابة: جُلبت منها فعلاً
+// (cloud)، أو تحقق غيابها منها (missing)، أو استوردها المعلم قصداً
+// في هذه الجلسة (imported). ما عداها (local/local-unverified/failed/
+// deferred/فارغة) غير موثق: لا يحجب إعادة الجلب ولا يُرفع فوق سحابة.
+function curriculumPlanStateVerified(state) {
+    return state === 'cloud' || state === 'missing' || state === 'imported';
+}
+function curriculumPlanUnverifiedMessage(isEmpty) {
+    return 'تعذّر التحقق من خطة المنهج السنوية في السحابة قبل الحفظ، فلم تُرفع النسخة الحالية' +
+        (isEmpty ? ' الفارغة' : '') +
+        ' فوق السحابة حتى لا تُستبدل خطة موجودة بها. حُفظت نسختك محلياً على هذا الجهاز بدمج مفتاحيها؛ أعد فتح قسم الخطة عند عودة الاتصال ليُعاد جلب السحابة والتحقق منها ثم احفظ مجدداً.';
+}
+var curriculumPlan = (function () {
+    try { return loadCurriculumPlanLocalMerged().list; } catch (e) {}
+    return [];
+})();
 let _planLoadPromise = null;
 async function ensureCurriculumPlanLoaded() {
-    const st = sectionLoadState('curriculumPlan');
-    if (st === 'cloud' || st === 'local' || st === 'missing' || st === 'imported') return true;
+    // الحالة المحلية غير الموثقة لا تحجب إعادة جلب السحابة أبداً:
+    // كل فتح لقسم الخطة أو نافذة الطالب أو محاولة حفظ يعيد المحاولة
+    // ما دامت السحابة متاحة، ولا يُكتفى بنسخة محلية — وخاصة فارغة.
+    if (curriculumPlanStateVerified(sectionLoadState('curriculumPlan'))) return true;
     if (_planLoadPromise) return _planLoadPromise;
     _planLoadPromise = (async () => {
+        const localInfo = loadCurriculumPlanLocalMerged();
+        // الذاكرة الحالية (تعديلات لم تُرفع بعد) تُدمج مع المفتاحين
+        // المحليين قبل أي حسم، فلا يضيع تعديل ولا يعود محذوف محلياً
+        // من مفتاح قديم أقدم زمنياً من نسخته في الذاكرة.
+        const baseLocal = mergeCurriculumPlanLists(curriculumPlan, localInfo.list);
         let cloudList = null, status = 'unavailable';
         if (cloudAvailable()) {
             try { cloudList = await cloudLoadCollection('curriculumPlan'); status = Array.isArray(cloudList) ? 'cloud' : 'missing'; }
             catch (e) { console.warn('curriculumPlan cloud load', e); status = 'failed'; }
         }
         if (status === 'cloud') {
-            curriculumPlan = mergeCurriculumPlanLists(cloudList, loadLocalBackup('curriculumPlan'));
+            curriculumPlan = mergeCurriculumPlanLists(cloudList, baseLocal);
             setSectionLoadState('curriculumPlan', 'cloud');
             persistLocalBackup('curriculumPlan', curriculumPlan);
             safeLocalSet('curriculumPlan', JSON.stringify(curriculumPlan));
             try { await refreshSectionSaveBasis('curriculumPlan', curriculumPlan); } catch (e) {}
             return true;
         }
-        const local = loadLocalBackup('curriculumPlan');
-        if (Array.isArray(local)) {
-            curriculumPlan = mergeCurriculumPlanLists(null, local);
-            setSectionLoadState('curriculumPlan', status === 'failed' ? 'failed' : 'local');
-            return status !== 'failed';
+        if (status === 'missing') {
+            // تحقق غياب الخطة من السحابة: المحلي المدموج هو الأساس
+            // الصالح لأول رفع، وفراغه عندها فراغ موثق لا خطر منه.
+            curriculumPlan = baseLocal;
+            setSectionLoadState('curriculumPlan', 'missing');
+            persistLocalBackup('curriculumPlan', curriculumPlan);
+            safeLocalSet('curriculumPlan', JSON.stringify(curriculumPlan));
+            return true;
         }
-        if (status === 'missing') { setSectionLoadState('curriculumPlan', 'missing'); return true; }
-        setSectionLoadState('curriculumPlan', 'failed');
+        // سحابة غير متاحة أو فشل جلبها: المعروض محلي مدمج غير موثق،
+        // وحالته تسمح بإعادة الجلب لاحقاً وتمنع الرفع فوق السحابة.
+        curriculumPlan = baseLocal;
+        if (localInfo.hasLocal || curriculumPlan.length) {
+            setSectionLoadState('curriculumPlan', 'local-unverified');
+        } else {
+            setSectionLoadState('curriculumPlan', 'failed');
+        }
         return false;
     })();
     try { return await _planLoadPromise; } finally { _planLoadPromise = null; }
 }
 async function saveCurriculumPlanState() {
+    const attemptedEmpty = !(curriculumPlan || []).length;
+    if (!curriculumPlanStateVerified(sectionLoadState('curriculumPlan'))) {
+        // محاولة أخيرة للتحقق من السحابة ودمجها قبل أي رفع؛ فإن تعذر
+        // التحقق حُفظت النسخة محلياً بدمج مفتاحيها فقط ولم تُرفع —
+        // وخاصة إن كانت فارغة — فوق خطة سحابية قد تكون موجودة.
+        await ensureCurriculumPlanLoaded();
+    }
+    if (!curriculumPlanStateVerified(sectionLoadState('curriculumPlan'))) {
+        curriculumPlan = persistCurriculumPlanLocalMerged(curriculumPlan);
+        showPlatformToast(curriculumPlanUnverifiedMessage(attemptedEmpty), 'error');
+        return { cloud: false, blocked: true, unverified: true, parts: 0 };
+    }
     return saveCollectionWithUi('curriculumPlan', 'خطة المنهج السنوية', curriculumPlan, 'curriculumPlan');
+}
+function planYearMatches(entryYear, year) {
+    if (year === undefined || year === null || String(year).trim() === '') return true;
+    return String(entryYear || '').replace(/\s+/g, '') === String(year).replace(/\s+/g, '');
 }
 function planEntriesFor(stage, grade, year) {
     return (curriculumPlan || [])
-        .filter(e => e.stage === stage && e.grade === grade && (year === undefined || year === null || year === '' || e.year === year))
+        .filter(e => stageGradeTextMatches(e.stage, e.grade, stage, grade) && planYearMatches(e.year, year))
         .slice()
         .sort((a, b) => (String(a.year).localeCompare(String(b.year))) || (planMonthIndex(a.month) - planMonthIndex(b.month)) || ((a.order || 0) - (b.order || 0)));
 }
@@ -20107,10 +20535,8 @@ let planAdminStage = '', planAdminGrade = '', planAdminYear = '';
 // (gradeStatus) لا يظهر في قائمة خطة المنهج إطلاقاً.
 function planGradeEnabled(stage, grade) {
     try {
-        if (typeof gradeStatus !== 'undefined' && gradeStatus) {
-            if (gradeStatus['stage_active_' + stage] === false) return false;
-            if (gradeStatus[stage + '_' + grade] === false) return false;
-        }
+        if (typeof stageActivationState === 'function' && stageActivationState(stage) === false) return false;
+        if (typeof gradeActivationState === 'function' && gradeActivationState(stage, grade) === false) return false;
     } catch (e) {}
     return true;
 }
@@ -20134,12 +20560,15 @@ function planYearsFor(stage, grade) {
     return Array.from(new Set(planEntriesFor(stage, grade).map(e => e.year))).sort();
 }
 function openPlanEditor(stage, grade) {
-    planAdminStage = stage; planAdminGrade = grade;
+    const resolvedEditor = (typeof resolveStageGradeCanonical === 'function')
+        ? resolveStageGradeCanonical(stage, grade) : { stage, grade };
+    planAdminStage = resolvedEditor.stage || stage;
+    planAdminGrade = resolvedEditor.grade || grade;
     const years = planYearsFor(stage, grade);
     planAdminYear = years.length ? years[years.length - 1] : planDefaultYear();
     const ed = document.getElementById('plan-editor'); if (!ed) return;
     ed.classList.remove('hidden');
-    document.getElementById('plan-editor-title').textContent = stage + ' ➔ ' + grade;
+    document.getElementById('plan-editor-title').textContent = planAdminStage + ' ➔ ' + planAdminGrade;
     const yearInput = document.getElementById('plan-year'); yearInput.value = planAdminYear;
     const dl = document.getElementById('plan-years-list');
     dl.innerHTML = ''; years.forEach(y => { const o = document.createElement('option'); o.value = y; dl.appendChild(o); });
@@ -20156,7 +20585,7 @@ function planYearChange() {
     renderPlanEntries();
 }
 function planActiveBranchesFor(stage, grade) {
-    return (typeof branchesData !== 'undefined' ? branchesData : []).filter(b => b && b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === stage && tg.grade === grade));
+    return (typeof branchesData !== 'undefined' ? branchesData : []).filter(b => b && b.active !== false && b.targetGrades && b.targetGrades.some(tg => stageGradeTextMatches(tg.stage, tg.grade, stage, grade)));
 }
 function planFillBranchSelect() {
     const sel = document.getElementById('plan-branch'); if (!sel) return;
@@ -20234,18 +20663,21 @@ async function planRemoveTopic(id, topic) {
     if ((e.topics || []).length <= 1) { return planDeleteEntry(id); }
     e.topics = (e.topics || []).filter(t => t !== topic);
     e.updatedAt = Date.now();
-    try { await saveCurriculumPlanState(); } catch (err) { /* ظهرت رسالة الحفظ */ }
+    let saveRes = null;
+    try { saveRes = await saveCurriculumPlanState(); } catch (err) { /* ظهرت رسالة الحفظ */ }
     renderPlanEntries(); renderAdminPlanGrades();
-    showPlatformToast('أُزيل الموضوع «' + topic + '» من خطة شهر ' + e.month + '.');
+    // حفظ ممنوع لتعذر التحقق: رسالته المميزة ظهرت، فلا رسالة نجاح فوقها
+    if (!(saveRes && saveRes.unverified)) showPlatformToast('أُزيل الموضوع «' + topic + '» من خطة شهر ' + e.month + '.');
 }
 async function planDeleteEntry(id) {
     const e = curriculumPlan.find(x => x.id === id); if (!e) return;
     if (!(await platformConfirm('سيُحذف بند خطة «' + e.month + ' — ' + (e.branch || 'مرتبط بالصف مباشرة') + '» لصف «' + e.grade + '» (' + e.year + ') وينتقل إلى سلة المهملات، ويمكنك استعادته منها. متابعة؟'))) return;
     if (window.__phase4Trash) { try { window.__phase4Trash('curriculumPlan', [e], 'حذف بند من خطة ' + e.grade); } catch (err) { console.warn('plan trash', err); } }
     curriculumPlan = curriculumPlan.filter(x => x.id !== id);
-    try { await saveCurriculumPlanState(); } catch (err) { /* ظهرت رسالة الحفظ */ }
+    let saveRes = null;
+    try { saveRes = await saveCurriculumPlanState(); } catch (err) { /* ظهرت رسالة الحفظ */ }
     renderPlanEntries(); renderAdminPlanGrades();
-    showPlatformToast('حُذف بند الخطة وانتقل إلى سلة المهملات.');
+    if (!(saveRes && saveRes.unverified)) showPlatformToast('حُذف بند الخطة وانتقل إلى سلة المهملات.');
 }
 async function planMoveEntry(id, dir) {
     const list = planEntriesFor(planAdminStage, planAdminGrade, planAdminYear);
@@ -20344,7 +20776,7 @@ async function planDuplicateTo() {
     const newYear = ((document.getElementById('plan-dup-year') || {}).value || '').trim();
     if (!tStage || !tGrade) { showPlatformToast('اختر مرحلة الهدف وصف الهدف أولاً.'); return; }
     const targetYear = newYear || planAdminYear;
-    if (tStage === planAdminStage && tGrade === planAdminGrade && targetYear === planAdminYear) { showPlatformToast('الهدف هو الخطة نفسها؛ اختر صفاً آخر أو عاماً جديداً.'); return; }
+    if (stageGradeTextMatches(tStage, tGrade, planAdminStage, planAdminGrade) && planYearMatches(targetYear, planAdminYear)) { showPlatformToast('الهدف هو الخطة نفسها؛ اختر صفاً آخر أو عاماً جديداً.'); return; }
     const src = planEntriesFor(planAdminStage, planAdminGrade, planAdminYear);
     if (!src.length) { showPlatformToast('لا بنود في خطة العام المعروض لتكرارها.'); return; }
     const existingKeys = new Set(planEntriesFor(tStage, tGrade, targetYear).map(x => x.month + '|' + (x.branch || '')));
@@ -20357,21 +20789,34 @@ async function planDuplicateTo() {
         added++;
     });
     if (!added) { showPlatformToast('لم يُنسخ شيء: كل بنود المصدر موجودة أصلاً في الهدف بنفس (الشهر والفرع).'); return; }
-    try { await saveCurriculumPlanState(); } catch (e) { /* ظهرت رسالة الحفظ */ }
+    let saveRes = null;
+    try { saveRes = await saveCurriculumPlanState(); } catch (e) { /* ظهرت رسالة الحفظ */ }
     renderAdminPlanGrades();
-    if (tStage === planAdminStage && tGrade === planAdminGrade) { planAdminYear = targetYear; document.getElementById('plan-year').value = targetYear; renderPlanEntries(); }
+    if (stageGradeTextMatches(tStage, tGrade, planAdminStage, planAdminGrade)) { planAdminYear = targetYear; document.getElementById('plan-year').value = targetYear; renderPlanEntries(); }
+    if (saveRes && saveRes.unverified) return;
     showPlatformToast('اكتمل التكرار: نُسخ ' + added + ' بنداً إلى «' + tGrade + '» (' + targetYear + ')' + (skipped ? '، وتُخطّي ' + skipped + ' بنداً موجوداً أصلاً' : '') + '.');
 }
 
 /* ---------- خطة الطالب (نافذة فوق البوابة) ---------- */
 function studentPlanEntries() {
-    const stage = (typeof currentStudentSession !== 'undefined' && currentStudentSession && currentStudentSession.stage) || '';
-    const grade = (typeof currentStudentSession !== 'undefined' && currentStudentSession && currentStudentSession.grade) || '';
-    if (!grade) return [];
+    const rawStage = (typeof currentStudentSession !== 'undefined' && currentStudentSession && currentStudentSession.stage) || '';
+    const rawGrade = (typeof currentStudentSession !== 'undefined' && currentStudentSession && currentStudentSession.grade) || '';
+    if (!rawGrade) return [];
+    // جلسة بصيغة نصية مختلفة للمرحلة/الصف (حساب قديم أو مسار دخول
+    // آخر) تُحسم إلى صيغة القائمة متى كان الحسم وحيداً، وplanEntriesFor
+    // نفسها تطابق موحّد النص؛ فلا تخفى خطة صفه ولا تظهر خطة صف آخر
+    // مختلف بلاحقة.
+    const resolved = (typeof resolveStageGradeCanonical === 'function')
+        ? resolveStageGradeCanonical(rawStage, rawGrade) : { stage: rawStage, grade: rawGrade };
+    const stage = resolved.stage || rawStage || ((typeof stageForGrade === 'function') ? stageForGrade(rawGrade) : '');
+    const grade = resolved.grade || rawGrade;
     return planEntriesFor(stage, grade);
 }
 async function openStudentPlan() {
-    await ensureCurriculumPlanLoaded();
+    const planVerified = await ensureCurriculumPlanLoaded();
+    if (!planVerified) {
+        showPlatformToast('تعذّر التحقق من خطة المنهج السنوية في السحابة الآن؛ المعروض نسخة هذا الجهاز المحلية إن وجدت، وسيُعاد جلب السحابة عند فتح الخطة مجدداً بعد عودة الاتصال.', 'warn');
+    }
     const grade = (typeof currentStudentSession !== 'undefined' && currentStudentSession && currentStudentSession.grade) || '';
     const lbl = document.getElementById('student-plan-grade-label'); if (lbl) lbl.textContent = grade || 'صفي';
     const entries = studentPlanEntries();
@@ -20393,7 +20838,13 @@ function closeStudentPlan() {
 function renderStudentPlan() {
     const box = document.getElementById('student-plan-body'); if (!box) return;
     const all = studentPlanEntries();
-    if (!all.length) { box.innerHTML = '<p class="text-slate-500 text-sm font-bold text-center py-6">لم تُبنَ خطة منهج سنوية لصفك بعد. اسأل معلمك عنها قريباً.</p>'; return; }
+    if (!all.length) {
+        const unverified = typeof curriculumPlanStateVerified === 'function' && !curriculumPlanStateVerified(sectionLoadState('curriculumPlan'));
+        box.innerHTML = '<p class="text-slate-500 text-sm font-bold text-center py-6">' + (unverified
+            ? 'تعذّر التحقق من خطة المنهج السنوية في السحابة الآن، ولا توجد نسخة محلية على هذا الجهاز؛ أعد فتح الخطة عند عودة الاتصال قبل الحكم بأن لا خطة لصفك.'
+            : 'لم تُبنَ خطة منهج سنوية لصفك بعد. اسأل معلمك عنها قريباً.') + '</p>';
+        return;
+    }
     const q = ((document.getElementById('student-plan-search') || {}).value || '').trim();
     const fMonth = (document.getElementById('student-plan-month') || {}).value || '';
     const brSel = document.getElementById('student-plan-branch');
@@ -20451,10 +20902,10 @@ function buildStudentPlanPrintHtml(entries, grade, stage) {
             const tops = (e.topics || []).length ? e.topics : [null];
             tops.forEach((tp, ti) => {
                 rows += '<tr>' +
-                    (monthPending ? '<td rowspan="' + monthRows + '" style="padding:8px;border:1px solid #A7F3D0;font-weight:900;background:#ECFDF5;vertical-align:top;">' + escapeHTML(month) + '</td>' : '') +
-                    (ti === 0 ? '<td rowspan="' + tops.length + '" style="padding:8px;border:1px solid #A7F3D0;font-weight:700;vertical-align:top;">' + escapeHTML(e.branch || 'مرتبط بالصف مباشرة') + '</td>' : '') +
-                    '<td style="padding:8px;border:1px solid #A7F3D0;">' + (tp === null ? '—' : escapeHTML(tp)) + '</td>' +
-                    '<td style="padding:8px;border:1px solid #A7F3D0;font-weight:700;">' + (tp === null ? '—' : (planTopicAvailable(e.stage, e.grade, e.branch || '', tp) ? 'متوفر' : 'غير متوفر')) + '</td></tr>';
+                    (monthPending ? '<td rowspan="' + monthRows + '" style="padding:10px;border:1.5px solid #059669;font-weight:900;background:#ECFDF5;vertical-align:top;">' + escapeHTML(month) + '</td>' : '') +
+                    (ti === 0 ? '<td rowspan="' + tops.length + '" style="padding:10px;border:1.5px solid #059669;font-weight:700;vertical-align:top;">' + escapeHTML(e.branch || 'مرتبط بالصف مباشرة') + '</td>' : '') +
+                    '<td style="padding:10px;border:1.5px solid #059669;">' + (tp === null ? '—' : escapeHTML(tp)) + '</td>' +
+                    '<td style="padding:10px;border:1.5px solid #059669;font-weight:700;">' + (tp === null ? '—' : (planTopicAvailable(e.stage, e.grade, e.branch || '', tp) ? 'متوفر' : 'غير متوفر')) + '</td></tr>';
                 monthPending = false;
             });
         });
@@ -20463,7 +20914,7 @@ function buildStudentPlanPrintHtml(entries, grade, stage) {
     return '<div style="direction:rtl;text-align:right;font-family:\'IBM Plex Sans Arabic\',sans-serif;">' +
         '<h2 style="font-size:20px;font-weight:900;color:#065F46;margin:0 0 4px;">خطة المنهج السنوية — اللغة العربية</h2>' +
         '<p style="font-size:13px;font-weight:700;color:#334155;margin:0 0 12px;">' + escapeHTML(stage || '') + ' ➔ ' + escapeHTML(grade || '') + (years.length ? ' — العام الدراسي: ' + escapeHTML(years.join('، ')) : '') + '</p>' +
-        '<table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#ECFDF5;"><th style="padding:8px;border:1px solid #A7F3D0;text-align:right;">الشهر</th><th style="padding:8px;border:1px solid #A7F3D0;text-align:right;">الفرع</th><th style="padding:8px;border:1px solid #A7F3D0;text-align:right;">الموضوع</th><th style="padding:8px;border:1px solid #A7F3D0;text-align:right;">الحالة (التوفر)</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+        '<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;table-layout:fixed;"><colgroup><col style="width:12%"><col style="width:16%"><col style="width:40%"><col style="width:32%"></colgroup><thead><tr style="background:#ECFDF5;"><th style="padding:10px;border:1.5px solid #059669;text-align:right;">الشهر</th><th style="padding:10px;border:1.5px solid #059669;text-align:right;">الفرع</th><th style="padding:10px;border:1.5px solid #059669;text-align:right;">الموضوع</th><th style="padding:10px;border:1.5px solid #059669;text-align:right;">الحالة (التوفر)</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
 }
 function printStudentPlan() {
     const entries = studentPlanEntries();
@@ -20499,7 +20950,26 @@ function planPersonalStatusOf(raw) {
     return PLAN_PERSONAL_MIGRATE[raw] || 'postponed';
 }
 function planTopicKey(stage, grade, year, month, branch, topic) {
-    return [stage || '', grade || '', year || '', month || '', branch || '', topic || ''].join('|');
+    // المرحلة/الصف في المفتاح موحّدا النص، فحالة الطالب الشخصية لا
+    // تضيع إن اختلفت صيغة كتابتهما بين حسابه وبند الخطة؛ واللاحقة
+    // المميزة للصف تبقى في المفتاح فلا تختلط حالة صفين مختلفين.
+    const cs = (typeof canonicalStageText === 'function') ? canonicalStageText(stage) : String(stage || '').trim();
+    const cg = (typeof canonicalGradeText === 'function') ? canonicalGradeText(grade) : String(grade || '').trim();
+    return [cs, cg, String(year || '').replace(/\s+/g, ''), month || '', branch || '', topic || ''].join('|');
+}
+function canonicalPlanTopicKey(rawKey) {
+    const parts = String(rawKey || '').split('|');
+    if (parts.length < 6) return String(rawKey || '');
+    return planTopicKey(parts[0], parts[1], parts[2], parts[3], parts[4], parts.slice(5).join('|'));
+}
+function planStudentKeyMatches(storedKey, currentKey) {
+    if (storedKey === currentKey) return true;
+    const a = String(storedKey || '').split('|'), b = String(currentKey || '').split('|');
+    if (a.length < 2 || b.length < 2 || a[0].trim() !== b[0].trim()) return false;
+    const ga = a.slice(1).join('|'), gb = b.slice(1).join('|');
+    if (typeof canonicalGradeText !== 'function') return ga.trim() === gb.trim();
+    const ca = canonicalGradeText(ga), cb = canonicalGradeText(gb);
+    return !!ca && ca === cb;
 }
 function myStudentKey() {
     const s = (typeof currentStudentSession !== 'undefined' && currentStudentSession) || {};
@@ -20583,13 +21053,22 @@ async function savePlanProgressState() {
 function myPlanProgressMap() {
     const k = myStudentKey();
     const map = {};
-    (planProgress || []).forEach(e => { if (e.studentKey === k) map[e.planKey] = e; });
+    (planProgress || []).forEach(e => {
+        if (!planStudentKeyMatches(e.studentKey, k)) return;
+        map[e.planKey] = e;
+        // حالة مخزنة بمفتاح قديم حرفي الصيغة تُفهرس أيضاً بمفتاحها
+        // الموحّد حتى تظهر لصاحبها بعد توحيد المفاتيح.
+        const ck = canonicalPlanTopicKey(e.planKey);
+        if (ck && !map[ck]) map[ck] = e;
+    });
     return map;
 }
 function upsertMyPlanProgress(planKey, meta, patch) {
     const sk = myStudentKey();
     const s = (typeof currentStudentSession !== 'undefined' && currentStudentSession) || {};
-    let e = (planProgress || []).find(x => x.studentKey === sk && x.planKey === planKey);
+    let e = (planProgress || []).find(x => planStudentKeyMatches(x.studentKey, sk) &&
+        (x.planKey === planKey || canonicalPlanTopicKey(x.planKey) === planKey));
+    if (e) { e.studentKey = sk; e.planKey = planKey; }
     if (!e) {
         e = normalizePlanProgressEntry({ studentKey: sk, name: s.name || '', stage: (meta && meta.stage) || s.stage || '', grade: (meta && meta.grade) || s.grade || '', planKey, year: (meta && meta.year) || '', month: (meta && meta.month) || '', branch: (meta && meta.branch) || '', topic: (meta && meta.topic) || '', status: 'upcoming', reviews: 0, createdAt: Date.now(), updatedAt: Date.now() });
         if (!e) return null;
@@ -21824,6 +22303,7 @@ function cloudBackupDiffReport(payload) {
     return { ok: v.ok, errors: v.errors, rows };
 }
 async function collectCloudBackupPayload() {
+    if (window.__lazyEnsureSections) await window.__lazyEnsureSections(['questions', 'paragraphs', 'passages', 'quickinfo', 'monthlyExams']);
     try { await ensureStudentsLoaded(); } catch (e) {}
     try { if (typeof loadAdminRecordsFromCloud === 'function') await loadAdminRecordsFromCloud(); } catch (e) {}
     try { if (typeof ensureAssistantMessagesLoaded === 'function') await ensureAssistantMessagesLoaded(); } catch (e) {}
@@ -22118,5 +22598,250 @@ function refreshStorageCard() {
 
 </body>
 
+
+<script>
+// تحسينات المنصة الأم: تحميل كسول، حساب الإدارة، دخول الطلاب للتجربة، خطة الدراسة
+window.toggleStudentPlanSize = function () {
+  var modal = document.getElementById('modal-student-plan');
+  var btn = document.getElementById('student-plan-size-toggle');
+  if (!modal) return;
+  var full = modal.classList.toggle('mother-plan-fullscreen');
+  if (btn) {
+    btn.setAttribute('aria-pressed', full ? 'true' : 'false');
+    btn.innerHTML = full
+      ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-left:5px;" aria-hidden="true"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg>تصغير'
+      : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-left:5px;" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>تكبير';
+  }
+};
+(function () {
+  var SECTION_ASSIGN = {
+    questions: function (v) { questionBank = v.map(function (q) { return normalizeQuestionItem(q); }).filter(Boolean); return questionBank; },
+    paragraphs: function (v) { paragraphs = v.map(function (x) { return normalizeParagraphItem(x); }).filter(Boolean); return paragraphs; },
+    passages: function (v) { passagesBank = v.map(function (x) { return normalizePassageItem(x); }).filter(Boolean); return passagesBank; },
+    quickinfo: function (v) { quickInfoList = normalizeQuickInfoList(v); return quickInfoList; },
+    monthlyExams: function (v) { monthlyExamsBank = v.map(function (x) { return normalizeMonthlyExamItem(x); }).filter(Boolean); return monthlyExamsBank; }
+  };
+  var promises = {};
+  async function ensureSection(name, quiet) {
+    if (!SECTION_ASSIGN[name]) return true;
+    var state = '';
+    try { state = sectionLoadState(name); } catch (e) {}
+    if (state === 'cloud' || state === 'imported') return true;
+    if (promises[name]) return promises[name];
+    promises[name] = (async function () {
+      if (!quiet) { try { setPlatformProgress('جارٍ تحميل ' + ((typeof SECTION_LABELS_AR !== 'undefined' && SECTION_LABELS_AR[name]) || name) + '…', 40); } catch (e) {} }
+      try {
+        var value = await cloudLoadCollection(name);
+        if (Array.isArray(value)) {
+          var list = SECTION_ASSIGN[name](value);
+          setSectionLoadState(name, 'cloud');
+          try { persistLocalBackup(name, list); } catch (e) {}
+          try { sequesterAllLoadedAnswers(); } catch (e) {}
+          try { if (typeof refreshSectionSaveBasis === 'function') await refreshSectionSaveBasis(name, list); } catch (e) {}
+          return true;
+        }
+        throw new Error('section missing');
+      } catch (e) {
+        console.warn('lazy section', name, e);
+        var local = null;
+        try { local = loadLocalBackup(name); } catch (err) {}
+        if (Array.isArray(local)) {
+          SECTION_ASSIGN[name](local);
+          setSectionLoadState(name, 'local');
+          try { sequesterAllLoadedAnswers(); } catch (err) {}
+          return true;
+        }
+        setSectionLoadState(name, 'failed');
+        return false;
+      } finally {
+        delete promises[name];
+        if (!quiet) { try { hidePlatformStatus(); } catch (e) {} }
+      }
+    })();
+    return promises[name];
+  }
+  window.__lazyEnsureSections = async function (names, quiet) {
+    var r = await Promise.all((names || []).map(function (n) { return ensureSection(n, quiet); }));
+    return r.every(Boolean);
+  };
+  var ADMIN_DATA = {
+    'view-admin-questions': ['questions'], 'view-admin-paragraphs': ['paragraphs'],
+    'view-admin-passages': ['passages'], 'view-admin-monthly-exams': ['monthlyExams'],
+    'view-admin-quickinfo': ['quickinfo'],
+    'view-admin-taxonomy': ['questions', 'passages', 'quickinfo', 'monthlyExams'],
+    'view-admin-insights': ['questions']
+  };
+  window.__lazyEnsureAdminSection = async function (sectionId) {
+    var names = ADMIN_DATA[sectionId];
+    if (names && names.length) await window.__lazyEnsureSections(names);
+    if (names && names.length && typeof ensureAnswersLoadedForItems === 'function') {
+      var banks = { questions: function () { return questionBank; }, passages: function () { return passagesBank; }, monthlyExams: function () { return monthlyExamsBank; } };
+      for (var i = 0; i < names.length; i++) {
+        if (banks[names[i]]) { try { await ensureAnswersLoadedForItems(names[i], banks[names[i]]()); } catch (e) {} }
+      }
+      try { hydrateAllBanksFromVault(); } catch (e) {}
+    }
+  };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function trialChoices() {
+    var out = [];
+    try {
+      var stages = (typeof stagesData !== 'undefined' && stagesData) || {};
+      Object.keys(stages).forEach(function (stage) {
+        (stages[stage] || []).forEach(function (grade) {
+          var enabled = true;
+          try { if (typeof gradeStatus !== 'undefined' && gradeStatus && gradeStatus[stage + '_' + grade] === false) enabled = false; } catch (e) {}
+          if (enabled) out.push({ stage: stage, grade: grade });
+        });
+      });
+    } catch (e) {}
+    return out;
+  }
+  window.__motherTrialChoices = trialChoices;
+  function fillTrial() {
+    var stageSel = document.getElementById('mother-trial-stage');
+    var gradeSel = document.getElementById('mother-trial-grade');
+    if (!stageSel || !gradeSel) return;
+    var choices = trialChoices();
+    var stages = [];
+    choices.forEach(function (c) { if (stages.indexOf(c.stage) < 0) stages.push(c.stage); });
+    stageSel.innerHTML = stages.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
+    function fillGrades() {
+      gradeSel.innerHTML = choices.filter(function (c) { return c.stage === stageSel.value; })
+        .map(function (c) { return '<option value="' + esc(c.grade) + '">' + esc(c.grade) + '</option>'; }).join('');
+    }
+    stageSel.onchange = fillGrades;
+    fillGrades();
+  }
+  window.__motherTogglePanel = function (which) {
+    ['mother-admin-username-panel','mother-admin-password-panel','mother-admin-trial-panel'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = (id.indexOf(which) >= 0 && el.style.display === 'none') ? 'flex' : 'none';
+    });
+    if (which === 'trial') fillTrial();
+  };
+  async function verifyCurrent(pwd) {
+    var user = window._currentAdminUsername || ADMIN_LOGIN_USERNAME;
+    var res = await checkAdminCredentials(user, pwd);
+    return !!res.ok;
+  }
+  window.__motherChangeUsername = async function () {
+    var cur = document.getElementById('mother-admin-current-pwd-user').value;
+    var next = document.getElementById('mother-admin-new-username').value.trim();
+    try {
+      if (!next) { showPlatformToast('اكتب اسم المستخدم الجديد أولاً.', 'warn'); return; }
+      if (next === (window._currentAdminUsername || '')) { showPlatformToast('اسم المستخدم الجديد هو الحالي نفسه.', 'warn'); return; }
+      try { await ensureStudentsLoaded(); } catch (e) {}
+      if ((studentsAccounts || []).some(function (s) { return String(s.username || s.name || '').trim() === next; })) {
+        showPlatformToast('اسم المستخدم مستخدم لحساب طالب؛ اختر اسماً آخر.', 'warn'); return;
+      }
+      if (!(await verifyCurrent(cur))) { showPlatformToast('كلمة المرور الحالية غير صحيحة.', 'error'); return; }
+      await saveAdminSecret(cur, next);
+      showPlatformToast('تم تغيير اسم مستخدم الإدارة. استخدمه في الدخول القادم.');
+    } catch (e) { showPlatformToast('تعذر تغيير اسم المستخدم الآن؛ لم يتغير شيء.', 'error'); }
+    finally {
+      document.getElementById('mother-admin-current-pwd-user').value = '';
+      document.getElementById('mother-admin-new-username').value = '';
+    }
+  };
+  window.__motherChangePassword = async function () {
+    var cur = document.getElementById('mother-admin-current-pwd').value;
+    var next = document.getElementById('mother-admin-new-pwd').value;
+    var confirm = document.getElementById('mother-admin-confirm-pwd').value;
+    try {
+      if (!next || next.length < 6) { showPlatformToast('كلمة المرور الجديدة يجب أن تكون 6 أحرف أو أرقام على الأقل.', 'warn'); return; }
+      if (next !== confirm) { showPlatformToast('كلمتا المرور الجديدتان غير متطابقتين.', 'warn'); return; }
+      if (!(await verifyCurrent(cur))) { showPlatformToast('كلمة المرور الحالية غير صحيحة.', 'error'); return; }
+      await saveAdminSecret(next, window._currentAdminUsername);
+      showPlatformToast('تم تغيير كلمة مرور الإدارة.');
+    } catch (e) { showPlatformToast('تعذر تغيير كلمة المرور الآن؛ لم يتغير شيء.', 'error'); }
+    finally {
+      ['mother-admin-current-pwd','mother-admin-new-pwd','mother-admin-confirm-pwd'].forEach(function (id) { document.getElementById(id).value = ''; });
+    }
+  };
+  window.__motherEnterTrial = async function () {
+    if (!window._isAdminSession) { showPlatformToast('دخول الطلاب للتجربة للإدارة فقط؛ سجّل دخول الإدارة أولاً.', 'warn'); return; }
+    var stage = document.getElementById('mother-trial-stage').value;
+    var grade = document.getElementById('mother-trial-grade').value;
+    if (!stage || !grade) { showPlatformToast('اختر المرحلة والصف أولاً.', 'warn'); return; }
+    try {
+      window._answerVault = {}; window._answersReady = {};
+      try { sequesterAllLoadedAnswers(); } catch (e) {}
+      if (typeof ensureCurriculumPlanLoaded === 'function') { try { await ensureCurriculumPlanLoaded(); } catch (e) {} }
+      currentStudentSession = { name: 'تجربة الإدارة', stage: stage, grade: grade, adminTrial: true };
+      document.querySelectorAll('.admin-section-view').forEach(function (el) { el.classList.add('hidden'); el.classList.remove('flex'); });
+      enterStudentPortal();
+      showTrialReturn(stage, grade);
+      showPlatformToast('تجربة الإدارة في ' + stage + ' / ' + grade + ': بوابة الطالب كاملة للتجربة، ولا يُحفظ شيء كسجل طالب حقيقي.');
+    } catch (e) { showPlatformToast('تعذر فتح دخول الطلاب للتجربة الآن.', 'error'); }
+  };
+  function showTrialReturn(stage, grade) {
+    var bar = document.getElementById('mother-trial-return');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'mother-trial-return';
+      bar.setAttribute('dir', 'rtl');
+      bar.style.cssText = 'position:sticky;top:0;z-index:80;background:#ecfdf5;border-bottom:2px solid #059669;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between';
+      var portal = document.getElementById('view-student-portal');
+      if (portal) portal.insertBefore(bar, portal.firstChild);
+    }
+    bar.innerHTML = '<strong style="font-size:14px;color:#065f46"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> تجربة الإدارة — ' + esc(stage) + ' / ' + esc(grade) + '</strong>' +
+      '<button type="button" onclick="window.__motherExitTrial()" style="background:#065f46;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:900;cursor:pointer"><i class="fa-solid fa-gauge" aria-hidden="true"></i> عودة إلى لوحة الإدارة</button>';
+    bar.style.display = 'flex';
+  }
+  window.__motherExitTrial = function () {
+    var bar = document.getElementById('mother-trial-return');
+    if (bar) bar.style.display = 'none';
+    currentStudentSession = { name: '', stage: '', grade: '' };
+    ['view-student-portal','view-quiz','view-result','view-student-monthly-exam','view-quick-info'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+    });
+    showAdminDashboardPage();
+    if (typeof loadAdminData === 'function') loadAdminData();
+    showPlatformToast('عدت إلى لوحة الإدارة؛ لم تُحفظ التجربة كسجل طالب حقيقي.');
+  };
+  function injectAdminCard() {
+    var dash = document.getElementById('view-admin-dashboard');
+    if (!dash || document.getElementById('mother-admin-account-card')) return;
+    var wrap = dash.querySelector('.max-w-6xl');
+    if (!wrap) return;
+    var btn = 'border:0;border-radius:12px;padding:11px 16px;color:#fff;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:8px';
+    var panel = 'display:none;flex-wrap:wrap;gap:10px;align-items:end;background:#f8fafc;border:2px solid #cbd5e1;border-radius:16px;padding:14px;margin-top:12px';
+    var label = 'display:flex;flex-direction:column;gap:5px;font-weight:800;font-size:13px;color:#0f172a';
+    var input = 'min-height:42px;border:2px solid #cbd5e1;border-radius:10px;padding:8px 10px;font-weight:700;background:#fff;color:#0f172a';
+    var card = document.createElement('section');
+    card.id = 'mother-admin-account-card';
+    card.setAttribute('dir', 'rtl');
+    card.style.cssText = 'background:#fff;border:2px solid #cbd5e1;border-radius:24px;padding:18px;box-shadow:0 4px 14px rgba(15,23,42,.08)';
+    card.innerHTML =
+      '<strong style="font-size:16px;color:#0f172a"><i class="fa-solid fa-user-gear" aria-hidden="true"></i> حساب الإدارة</strong>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">' +
+      '<button type="button" onclick="window.__motherTogglePanel(\'trial\')" style="' + btn + ';background:#059669"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> دخول الطلاب للتجربة</button>' +
+      '<button type="button" onclick="window.__motherTogglePanel(\'username\')" style="' + btn + ';background:#0369a1"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> تغيير اسم المستخدم</button>' +
+      '<button type="button" onclick="window.__motherTogglePanel(\'password\')" style="' + btn + ';background:#7c3aed"><i class="fa-solid fa-key" aria-hidden="true"></i> تغيير كلمة المرور</button>' +
+      '</div>' +
+      '<div id="mother-admin-trial-panel" style="' + panel + '">' +
+      '<strong style="flex-basis:100%;font-size:14px">دخول الطلاب للتجربة — اختر أي مرحلة وصف مفعّلين، وادخل بوابة الطالب كاملة دون انتحال طالب حقيقي ودون حفظ محاولاتك كسجل طالب</strong>' +
+      '<label style="' + label + '">المرحلة<select id="mother-trial-stage" aria-label="مرحلة دخول الطلاب للتجربة" style="' + input + '"></select></label>' +
+      '<label style="' + label + '">الصف<select id="mother-trial-grade" aria-label="صف دخول الطلاب للتجربة" style="' + input + '"></select></label>' +
+      '<button type="button" onclick="window.__motherEnterTrial()" style="' + btn + ';background:#059669"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> دخول بوابة الطالب للتجربة</button></div>' +
+      '<div id="mother-admin-username-panel" style="' + panel + '">' +
+      '<label style="' + label + '">كلمة المرور الحالية<input id="mother-admin-current-pwd-user" type="password" autocomplete="current-password" style="' + input + '"></label>' +
+      '<label style="' + label + '">اسم المستخدم الجديد<input id="mother-admin-new-username" type="text" autocomplete="username" style="' + input + '"></label>' +
+      '<button type="button" onclick="window.__motherChangeUsername()" style="' + btn + ';background:#0369a1"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> تغيير اسم المستخدم</button></div>' +
+      '<div id="mother-admin-password-panel" style="' + panel + '">' +
+      '<label style="' + label + '">كلمة المرور الحالية<input id="mother-admin-current-pwd" type="password" autocomplete="current-password" style="' + input + '"></label>' +
+      '<label style="' + label + '">كلمة المرور الجديدة<input id="mother-admin-new-pwd" type="password" autocomplete="new-password" style="' + input + '"></label>' +
+      '<label style="' + label + '">تأكيد كلمة المرور الجديدة<input id="mother-admin-confirm-pwd" type="password" autocomplete="new-password" style="' + input + '"></label>' +
+      '<button type="button" onclick="window.__motherChangePassword()" style="' + btn + ';background:#7c3aed"><i class="fa-solid fa-key" aria-hidden="true"></i> تغيير كلمة المرور</button></div>';
+    var grid = wrap.querySelector('.grid');
+    if (grid) wrap.insertBefore(card, grid); else wrap.appendChild(card);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectAdminCard);
+  else injectAdminCard();
+})();
+</script>
 </body>
 </html>
