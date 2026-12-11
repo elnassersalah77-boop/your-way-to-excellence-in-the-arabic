@@ -715,6 +715,21 @@ select, select option {
         background-color: #7c3aed !important; color: #ffffff !important; border-color: #c4b5fd !important;
     }
     body.dark-mode .admin-section-view button[onclick*="openAdminStudentReport"]:hover, body.dark-mode button[onclick*="openAdminStudentReport"]:hover { background-color: #8b5cf6 !important; }
+    /* إغلاق نافذة «نشاطي وتقدمي» والعودة منها: نفس لون التنقّل الموحّد
+       (عودة / رئيسية / لوحة إدارة) في الوضعين الفاتح والمظلم، بأيقونة
+       ونص أبيضين وتباين مضمون، ظاهر دائماً أعلى النافذة وأسفلها */
+    body button.activity-close-btn {
+        background-color: #075985 !important; background-image: none !important;
+        color: #ffffff !important; border: 2px solid #0c4a6e !important;
+        box-shadow: 0 6px 16px -6px rgba(7,89,133,.55) !important; opacity: 1 !important;
+    }
+    body button.activity-close-btn:hover { background-color: #0c4a6e !important; }
+    body button.activity-close-btn i, body button.activity-close-btn span { color: #ffffff !important; }
+    body.dark-mode button.activity-close-btn {
+        background-color: #0369a1 !important; border-color: #7dd3fc !important;
+        box-shadow: 0 6px 16px -6px rgba(3,105,161,.7) !important;
+    }
+    body.dark-mode button.activity-close-btn:hover { background-color: #0284c7 !important; }
     /* اسم الطالب القابل للضغط في القوائم: رابط واضح مقروء في الوضعين */
     body button.student-name-link { color: #5b21b6 !important; }
     body.dark-mode button.student-name-link { color: #c4b5fd !important; }
@@ -1165,11 +1180,11 @@ select, select option {
 <!-- نافذة نشاط الطالب وتقدمه: طبقة فوق البوابة دون تبويب جديد، تعرض
      مؤشرات الطالب وحده من سجلاته ومراجعات خطته واطلاعه على الشروحات
      بتصفية فترة وموضوع ورسم بياني خفيف وأهداف وشارات وتقرير طباعة. -->
-<div id="modal-student-activity" class="hidden fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6" style="background:rgba(46,16,101,.72);backdrop-filter:blur(3px);">
+<div id="modal-student-activity" class="hidden fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6" style="background:rgba(46,16,101,.72);" onclick="if(event.target===this)closeStudentActivity()">
     <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden" style="border:3px solid #7C3AED;">
-        <div class="flex justify-between items-center px-5 py-4 flex-wrap gap-2" style="background:linear-gradient(90deg,#5B21B6,#7C3AED);color:#F5F3FF;">
+        <div class="flex justify-between items-center px-5 py-4 flex-wrap gap-2" style="background:linear-gradient(90deg,#5B21B6,#7C3AED);color:#F5F3FF;position:sticky;top:0;z-index:6;">
             <h3 class="font-black text-lg sm:text-xl flex items-center gap-2"><i class="fa-solid fa-chart-line"></i> نشاطي وتقدمي — <span id="student-activity-name-label">طالب</span></h3>
-            <button type="button" onclick="closeStudentActivity()" class="font-black px-4 py-2 rounded-xl cursor-pointer" style="background:#F5F3FF;color:#5B21B6;border:0;white-space:nowrap;"><i class="fa-solid fa-xmark" style="margin-left:5px;"></i>إغلاق</button>
+            <button type="button" id="student-activity-close-top" onclick="closeStudentActivity()" class="activity-close-btn font-black px-4 py-2 rounded-xl cursor-pointer" style="white-space:nowrap;"><i class="fa-solid fa-arrow-right" style="margin-left:5px;"></i>إغلاق والعودة إلى بوابتي</button>
         </div>
         <div class="px-5 py-3 flex flex-wrap gap-2 items-end" style="background:#F5F3FF;border-bottom:2px solid #DDD6FE;">
             <div><label class="block text-[11px] font-black text-violet-900 mb-1">الفترة:</label><select id="student-activity-period" onchange="renderStudentActivity()" class="p-2 rounded-xl border border-violet-300 bg-white text-xs font-bold"><option value="0">كل الفترات</option><option value="30">آخر ٣٠ يوماً</option><option value="7">آخر ٧ أيام</option></select></div>
@@ -1180,7 +1195,7 @@ select, select option {
             <div id="student-activity-body" class="space-y-4"></div>
         </div>
         <div class="px-5 py-3 flex justify-center" style="background:#F5F3FF;border-top:2px solid #DDD6FE;padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));">
-            <button type="button" onclick="closeStudentActivity()" class="font-black px-6 py-2.5 rounded-xl cursor-pointer" style="background:#5B21B6;color:#F5F3FF;border:0;white-space:nowrap;"><i class="fa-solid fa-arrow-right" style="margin-left:5px;"></i>عودة إلى بوابتي</button>
+            <button type="button" id="student-activity-close-bottom" onclick="closeStudentActivity()" class="activity-close-btn font-black px-6 py-2.5 rounded-xl cursor-pointer" style="white-space:nowrap;"><i class="fa-solid fa-arrow-right" style="margin-left:5px;"></i>إغلاق والعودة إلى بوابتي</button>
         </div>
     </div>
 </div>
@@ -18338,6 +18353,42 @@ async function phase4RunSelfChecks() {
         if (!document.getElementById('storage-plan-status') || !document.getElementById('storage-provider-status')) throw new Error('واجهة طبقة التخزين وخطة الترحيل مفقودة من الإعدادات');
         return 'طبقة PlatformStorage تعمل بمزوّد firebase الحالي كما هو (حفظ وتحميل يمرّان عبرها)، وبيان التوافق يغطي ' + manifest.sections.length + ' قسماً و' + Object.keys(manifest.collections).length + ' مجموعة ويدخل في النسخة الاحتياطية الشاملة، والتجربة الجافة حصرت ' + dry.totalItems + ' عنصراً وخطوات الترحيل الست دون أي كتابة أو تبديل للمزوّد';
     });
+    run('نافذة «نشاطي وتقدمي» في بوابة الطالب: إغلاق وعودة واضح أعلى النافذة وأسفلها بلون التنقّل الموحّد، وEscape يغلقها، وفتح وإغلاق مرتين بلا تجميد', () => {
+        const modal = document.getElementById('modal-student-activity');
+        if (!modal) throw new Error('نافذة نشاط الطالب مفقودة من الصفحة');
+        const topBtn = document.getElementById('student-activity-close-top');
+        const botBtn = document.getElementById('student-activity-close-bottom');
+        if (!topBtn || !botBtn) throw new Error('زر إغلاق وعودة أعلى النافذة أو أسفلها مفقود');
+        [topBtn, botBtn].forEach(b => {
+            if (!b.querySelector('i') || !/إغلاق/.test(b.textContent)) throw new Error('زر إغلاق بلا أيقونة أو بلا نص صريح');
+            const cs = getComputedStyle(b);
+            if (cs.backgroundColor === 'rgba(0, 0, 0, 0)' || cs.backgroundColor === 'transparent') throw new Error('زر إغلاق شفاف كأنه غير موجود');
+            if (cs.color !== 'rgb(255, 255, 255)') throw new Error('نص زر الإغلاق ليس أبيض واضحاً على لونه');
+        });
+        if (typeof openStudentActivity !== 'function' || typeof closeStudentActivity !== 'function') throw new Error('دالتا فتح نافذة النشاط وإغلاقها مفقودتان');
+        const prevSession = (typeof currentStudentSession !== 'undefined') ? currentStudentSession : null;
+        try {
+            currentStudentSession = { name: 'طالب فحص النافذة', grade: 'الصف الثالث الإعدادي', stage: 'الإعدادية' };
+            openStudentActivity();
+            if (modal.classList.contains('hidden')) throw new Error('النافذة لم تُفتح في المرة الأولى');
+            const bodyEl = document.getElementById('student-activity-body');
+            if (!bodyEl || !bodyEl.innerHTML.trim() || /جارٍ تجهيز/.test(bodyEl.innerHTML)) throw new Error('محتوى النافذة عالق على شاشة التجهيز عند الفتح');
+            closeStudentActivity();
+            if (!modal.classList.contains('hidden')) throw new Error('زر الإغلاق لم يغلق النافذة في المرة الأولى');
+            openStudentActivity();
+            if (modal.classList.contains('hidden')) throw new Error('النافذة لم تُفتح في المرة الثانية');
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+            if (!modal.classList.contains('hidden')) throw new Error('مفتاح Escape لم يغلق النافذة');
+            openStudentActivity();
+            if (modal.classList.contains('hidden')) throw new Error('النافذة لم تُفتح في المرة الثالثة');
+            botBtn.click();
+            if (!modal.classList.contains('hidden')) throw new Error('زر الإغلاق أسفل النافذة لم يغلقها');
+        } finally {
+            try { closeStudentActivity(); } catch (e) {}
+            currentStudentSession = prevSession;
+        }
+        return 'أزرار إغلاق وعودة بأيقونة ونص ولون التنقّل الموحّد أعلى النافذة وأسفلها، وعرض فوري بلا انتظار تحميل سحابي، وفتح وإغلاق متكرران وEscape يعمل — بلا تجميد ولا شاشة تجهيز عالقة';
+    });
     const passed = results.filter(r => r.ok).length;
     safeLocalSet(P4_CHECK_KEY, JSON.stringify({ at: new Date().toISOString(), passed, total: results.length, results }));
     p4Audit('فحص ذاتي شامل', 'ناجح ' + passed + ' من ' + results.length);
@@ -21132,37 +21183,78 @@ function activityFilterTopics(name, grade) {
     studyEntriesFor(name, grade).forEach(e => { if (e.topic) set.add(e.topic); });
     return Array.from(set).sort();
 }
+let _studentActivityOpenToken = 0;
+// تحميل خلفي بسقف زمني قصير: طلب سحابي عالق (حصة مستنفدة أو شبكة
+// بطيئة) لا يجمّد النافذة أبداً؛ تُعرض اللوحة فوراً من بيانات الذاكرة
+// والنسخة المحلية، ثم تُحدَّث عند وصول البيانات إن بقيت مفتوحة.
+function _activityLoadWithTimeout(loader) {
+    return Promise.race([
+        Promise.resolve().then(loader).catch(() => false),
+        new Promise(res => setTimeout(() => res(false), 2500))
+    ]);
+}
 async function openStudentActivity() {
     const modal = document.getElementById('modal-student-activity');
     if (!modal) return;
+    const token = ++_studentActivityOpenToken;
     modal.classList.remove('hidden'); modal.classList.add('flex');
-    const body = document.getElementById('student-activity-body');
-    if (body) body.innerHTML = '<p class="text-center font-black text-slate-500 py-8">جارٍ تجهيز لوحة نشاطك…</p>';
-    try { await ensureStudentGoalsLoaded(); } catch (e) {}
-    try { await ensureStudyActivityLoaded(); } catch (e) {}
-    try { await ensurePlanProgressLoaded(); } catch (e) {}
+    modal.style.display = 'flex';
     const s = (typeof currentStudentSession !== 'undefined' && currentStudentSession) || {};
     const label = document.getElementById('student-activity-name-label');
     if (label) label.textContent = (s.name || 'طالب') + ' — ' + (s.grade || '');
+    // عرض فوري بلا انتظار أي تحميل سحابي: المحتوى وزر الإغلاق والعودة
+    // ظاهران من أول لحظة، فلا تبقى النافذة عالقة على شاشة تجهيز.
+    renderStudentActivity();
+    const topBtn = document.getElementById('student-activity-close-top');
+    if (topBtn) { try { topBtn.focus({ preventScroll: true }); } catch (e) {} }
+    // تحديث خلفي بسقوف زمنية؛ إغلاق النافذة أو إعادة فتحها يلغي أثره
+    await Promise.all([
+        (typeof ensureStudentGoalsLoaded === 'function') ? _activityLoadWithTimeout(ensureStudentGoalsLoaded) : Promise.resolve(false),
+        (typeof ensureStudyActivityLoaded === 'function') ? _activityLoadWithTimeout(ensureStudyActivityLoaded) : Promise.resolve(false),
+        (typeof ensurePlanProgressLoaded === 'function') ? _activityLoadWithTimeout(ensurePlanProgressLoaded) : Promise.resolve(false)
+    ]);
+    if (token !== _studentActivityOpenToken) return;
+    if (modal.classList.contains('hidden')) return;
     const topicSel = document.getElementById('student-activity-topic');
-    if (topicSel) {
+    if (topicSel && s.name) {
         const cur = topicSel.value;
-        topicSel.innerHTML = '<option value="">كل الموضوعات</option>' + activityFilterTopics(s.name, s.grade).map(t => '<option value="' + escapeHTML(t) + '">' + escapeHTML(t) + '</option>').join('');
-        topicSel.value = cur;
+        try {
+            topicSel.innerHTML = '<option value="">كل الموضوعات</option>' + activityFilterTopics(s.name, s.grade).map(t => '<option value="' + escapeHTML(t) + '">' + escapeHTML(t) + '</option>').join('');
+            topicSel.value = cur;
+        } catch (e) {}
     }
     renderStudentActivity();
 }
 function closeStudentActivity() {
+    _studentActivityOpenToken++;
     const modal = document.getElementById('modal-student-activity');
-    if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+    if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); modal.style.display = 'none'; }
+    if (document.body) document.body.style.overflow = '';
+    const fab = document.getElementById('student-activity-fab');
+    if (fab) { try { fab.focus({ preventScroll: true }); } catch (e) {} }
+}
+// مفتاح Escape يغلق النافذة دائماً ما دامت مفتوحة (يُسجَّل مرة واحدة فقط)
+if (!window._studentActivityEscBound) {
+    window._studentActivityEscBound = true;
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' && e.key !== 'Esc') return;
+        const m = document.getElementById('modal-student-activity');
+        if (m && !m.classList.contains('hidden')) { e.preventDefault(); closeStudentActivity(); }
+    });
 }
 function renderStudentActivity() {
     const s = (typeof currentStudentSession !== 'undefined' && currentStudentSession) || {};
     const body = document.getElementById('student-activity-body');
-    if (!body || !s.name) return;
+    if (!body) return;
+    if (!s.name) { body.innerHTML = '<p class="text-center font-black text-slate-500 py-8">سجّل دخولك بحسابك أولاً لعرض نشاطك وتقدمك، أو أغلق النافذة وعد إلى بوابتك.</p>'; return; }
     const days = parseInt((document.getElementById('student-activity-period') || {}).value || '0') || 0;
     const topic = (document.getElementById('student-activity-topic') || {}).value || '';
-    body.innerHTML = activityDashboardHtml(s.name, s.grade, { days, topic }, true);
+    try {
+        body.innerHTML = activityDashboardHtml(s.name, s.grade, { days, topic }, true);
+    } catch (e) {
+        console.warn('renderStudentActivity', e);
+        body.innerHTML = '<p class="text-center font-black text-rose-700 py-8">تعذّر تجهيز لوحة نشاطك هذه المرة؛ أغلق النافذة وعد إلى بوابتك ثم حاول مجدداً.</p>';
+    }
 }
 function saveMyActivityGoal() {
     const w = parseInt((document.getElementById('activity-goal-weekly') || {}).value || '3');
