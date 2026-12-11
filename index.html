@@ -885,6 +885,69 @@ select, select option {
     body button[onclick*="planRemoveTopic"] i{color:#FFFFFF !important;}
     body.dark-mode button[onclick*="planRemoveTopic"]{background-color:#E11D48 !important;border-color:#FDA4AF !important;color:#FFFFFF !important;}
 </style>
+
+<!-- إصلاح تجمّد نافذة «نشاطي وتقدمي» (ختم الإصدار 20 كما هو):
+     سبب التجمد أن صنفي max-h-[92vh] و z-[90] غير موجودين في ملف
+     الأنماط المجهّز مسبقاً، فبقيت النافذة بلا حدّ لارتفاعها: امتدت
+     فوق الشاشة وأسفلها واختفى زرّا الإغلاق خارجها، ولم تتقيّد منطقة
+     التمرير الداخلية فبدت الصفحة متجمدة لا تصعد ولا تنزل.
+     هنا أنماط صريحة لا تعتمد على أصناف مولّدة: النافذة طبقة ثابتة
+     فوق كل شيء، ولوحتها لا تتجاوز ارتفاع الشاشة أبداً، والترويسة
+     والتذييل (وفيهما زر الإغلاق والعودة) ثابتان خارج منطقة التمرير
+     فيبقيان ظاهرين دائماً، والمحتوى وحده يتمرر عمودياً بسلاسة
+     بعجلة الفأرة واللمس. وينطبق الإصلاح نفسه على النوافذ الثلاث
+     المشابهة البنية (خطة المنهج، المعلومة السريعة، تقرير الإدارة)
+     لأنها تحمل الخلل نفسه. -->
+<style id="v20-modal-scroll-fix">
+    #modal-student-activity, #modal-student-plan,
+    #modal-exam-quick-info, #modal-admin-activity {
+        position: fixed !important; inset: 0 !important;
+        display: flex; align-items: center; justify-content: center;
+        padding: 12px; box-sizing: border-box;
+    }
+    #modal-student-activity { z-index: 1000 !important; }
+    #modal-exam-quick-info { z-index: 1010 !important; }
+    #modal-student-plan { z-index: 990 !important; }
+    #modal-admin-activity { z-index: 980 !important; }
+    #modal-student-activity.hidden, #modal-student-plan.hidden,
+    #modal-exam-quick-info.hidden, #modal-admin-activity.hidden {
+        display: none !important;
+    }
+    #modal-student-activity > div, #modal-student-plan > div,
+    #modal-exam-quick-info > div, #modal-admin-activity > div {
+        display: flex; flex-direction: column;
+        width: 100%; min-height: 0; overflow: hidden;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+    /* الترويسة وشريط التصفية والتذييل: ثابتة لا تتمدد ولا تختفي مع التمرير */
+    #modal-student-activity > div > *, #modal-student-plan > div > *,
+    #modal-exam-quick-info > div > *, #modal-admin-activity > div > * {
+        flex: 0 0 auto; min-height: 0;
+    }
+    /* المحتوى وحده يتمرر عمودياً: min-height:0 شرط تقييد منطقة التمرير
+       داخل العمود المرن، واللمس والعجلة يعملان دون تمرير الصفحة خلفها */
+    #modal-student-activity > div > .overflow-y-auto,
+    #modal-student-plan > div > .overflow-y-auto,
+    #modal-exam-quick-info > div > .overflow-y-auto,
+    #modal-admin-activity > div > .overflow-y-auto {
+        flex: 1 1 auto; min-height: 0;
+        overflow-y: auto; overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain; touch-action: pan-y;
+        scrollbar-gutter: stable;
+    }
+    #student-activity-close-top, #student-activity-close-bottom { flex: 0 0 auto; }
+    @media (max-width: 640px) {
+        #modal-student-activity, #modal-student-plan,
+        #modal-exam-quick-info, #modal-admin-activity { padding: 8px; }
+        #modal-student-activity > div, #modal-student-plan > div,
+        #modal-exam-quick-info > div, #modal-admin-activity > div {
+            max-height: calc(100vh - 16px);
+            max-height: calc(100dvh - 16px);
+        }
+    }
+</style>
 <!-- VIEW 1: START SCREEN (الشاشة الرئيسية للبداية الأصلية والمنضبطة) -->
 <div id="view-start" class="bg-white rounded-3xl p-6 sm:p-12 shadow-xl border border-slate-200 text-center space-y-8 relative overflow-hidden">
     
@@ -1191,7 +1254,7 @@ select, select option {
             <div><label class="block text-[11px] font-black text-violet-900 mb-1">الموضوع:</label><select id="student-activity-topic" onchange="renderStudentActivity()" class="p-2 rounded-xl border border-violet-300 bg-white text-xs font-bold"><option value="">كل الموضوعات</option></select></div>
             <button type="button" onclick="printMyActivityReport()" class="bg-violet-600 hover:bg-violet-700 text-white font-black px-4 py-2 rounded-xl text-xs cursor-pointer shadow"><i class="fa-solid fa-print ml-1"></i> طباعة تقريري / PDF</button>
         </div>
-        <div class="overflow-y-auto p-4 sm:p-6 flex-grow" style="background:#FFFEF6;">
+        <div id="student-activity-scroll" class="overflow-y-auto p-4 sm:p-6 flex-grow" style="background:#FFFEF6;">
             <div id="student-activity-body" class="space-y-4"></div>
         </div>
         <div class="px-5 py-3 flex justify-center" style="background:#F5F3FF;border-top:2px solid #DDD6FE;padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));">
@@ -18353,7 +18416,7 @@ async function phase4RunSelfChecks() {
         if (!document.getElementById('storage-plan-status') || !document.getElementById('storage-provider-status')) throw new Error('واجهة طبقة التخزين وخطة الترحيل مفقودة من الإعدادات');
         return 'طبقة PlatformStorage تعمل بمزوّد firebase الحالي كما هو (حفظ وتحميل يمرّان عبرها)، وبيان التوافق يغطي ' + manifest.sections.length + ' قسماً و' + Object.keys(manifest.collections).length + ' مجموعة ويدخل في النسخة الاحتياطية الشاملة، والتجربة الجافة حصرت ' + dry.totalItems + ' عنصراً وخطوات الترحيل الست دون أي كتابة أو تبديل للمزوّد';
     });
-    run('نافذة «نشاطي وتقدمي» في بوابة الطالب: إغلاق وعودة واضح أعلى النافذة وأسفلها بلون التنقّل الموحّد، وEscape يغلقها، وفتح وإغلاق مرتين بلا تجميد', () => {
+    run('نافذة «نشاطي وتقدمي» في بوابة الطالب: ارتفاع مقيّد داخل الشاشة ومحتوى يتمرر صعوداً ونزولاً وزر إغلاق وعودة ظاهر دائماً أعلاها وأسفلها، وEscape والضغط خارجها يغلقانها، وفتح وإغلاق متكرران بلا تجميد', () => {
         const modal = document.getElementById('modal-student-activity');
         if (!modal) throw new Error('نافذة نشاط الطالب مفقودة من الصفحة');
         const topBtn = document.getElementById('student-activity-close-top');
@@ -18373,6 +18436,36 @@ async function phase4RunSelfChecks() {
             if (modal.classList.contains('hidden')) throw new Error('النافذة لم تُفتح في المرة الأولى');
             const bodyEl = document.getElementById('student-activity-body');
             if (!bodyEl || !bodyEl.innerHTML.trim() || /جارٍ تجهيز/.test(bodyEl.innerHTML)) throw new Error('محتوى النافذة عالق على شاشة التجهيز عند الفتح');
+            // الارتفاع مقيّد داخل الشاشة ومنطقة المحتوى قابلة للتمرير فعلياً:
+            // لوحة النافذة وزرّا الإغلاق داخل حدود الشاشة، والتمرير لأسفل
+            // المحتوى ثم لأعلاه يعمل، وزر الإغلاق العلوي يبقى ظاهراً أثناءه
+            const panel = modal.firstElementChild;
+            const scrollEl = document.getElementById('student-activity-scroll');
+            if (!panel || !scrollEl) throw new Error('لوحة النافذة أو منطقة تمريرها مفقودة');
+            if (getComputedStyle(scrollEl).overflowY !== 'auto') throw new Error('منطقة محتوى النافذة ليست قابلة للتمرير عمودياً');
+            const spacer = document.createElement('div');
+            spacer.style.height = '2400px';
+            bodyEl.appendChild(spacer);
+            try {
+                const pr = panel.getBoundingClientRect();
+                if (pr.top < -1 || pr.bottom > window.innerHeight + 1) throw new Error('لوحة النافذة تتجاوز ارتفاع الشاشة فيختفي زرّا الإغلاق خارجها');
+                [topBtn, botBtn].forEach(b => {
+                    const r = b.getBoundingClientRect();
+                    if (r.top < 0 || r.bottom > window.innerHeight || r.height === 0) throw new Error('زر إغلاق خارج الشاشة أو مختفٍ عند فتح النافذة');
+                });
+                if (scrollEl.scrollHeight <= scrollEl.clientHeight) throw new Error('محتوى النافذة لا يتمرر رغم طوله');
+                scrollEl.scrollTop = scrollEl.scrollHeight;
+                if (scrollEl.scrollTop <= 0) throw new Error('التمرير لأسفل محتوى النافذة لا يعمل');
+                const tr = topBtn.getBoundingClientRect();
+                if (tr.top < 0 || tr.bottom > window.innerHeight) throw new Error('زر الإغلاق العلوي اختفى أثناء تمرير المحتوى');
+                scrollEl.scrollTop = 0;
+                if (scrollEl.scrollTop !== 0) throw new Error('التمرير لأعلى محتوى النافذة لا يعمل');
+            } finally { spacer.remove(); }
+            // الضغط خارج اللوحة (على خلفية النافذة) يغلقها أيضاً
+            modal.click();
+            if (!modal.classList.contains('hidden')) throw new Error('الضغط خارج النافذة لم يغلقها');
+            openStudentActivity();
+            if (modal.classList.contains('hidden')) throw new Error('النافذة لم تُعد فتحها بعد إغلاقها بالضغط خارجها');
             closeStudentActivity();
             if (!modal.classList.contains('hidden')) throw new Error('زر الإغلاق لم يغلق النافذة في المرة الأولى');
             openStudentActivity();
@@ -18383,11 +18476,12 @@ async function phase4RunSelfChecks() {
             if (modal.classList.contains('hidden')) throw new Error('النافذة لم تُفتح في المرة الثالثة');
             botBtn.click();
             if (!modal.classList.contains('hidden')) throw new Error('زر الإغلاق أسفل النافذة لم يغلقها');
+            if (document.body.style.overflow === 'hidden') throw new Error('تمرير الصفحة لم يُستعد بعد إغلاق النافذة فتتجمد البوابة');
         } finally {
             try { closeStudentActivity(); } catch (e) {}
             currentStudentSession = prevSession;
         }
-        return 'أزرار إغلاق وعودة بأيقونة ونص ولون التنقّل الموحّد أعلى النافذة وأسفلها، وعرض فوري بلا انتظار تحميل سحابي، وفتح وإغلاق متكرران وEscape يعمل — بلا تجميد ولا شاشة تجهيز عالقة';
+        return 'لوحة النافذة مقيّدة داخل الشاشة ومحتواها يتمرر لأسفله وأعلاه فعلياً، وزرّا إغلاق وعودة بأيقونة ونص ولون التنقّل الموحّد ظاهران دائماً أعلاها وأسفلها حتى أثناء التمرير، وعرض فوري بلا انتظار تحميل سحابي، وEscape والضغط خارجها يغلقانها وفتح وإغلاق متكرران — بلا تجميد ولا شاشة تجهيز عالقة';
     });
     const passed = results.filter(r => r.ok).length;
     safeLocalSet(P4_CHECK_KEY, JSON.stringify({ at: new Date().toISOString(), passed, total: results.length, results }));
@@ -21199,6 +21293,11 @@ async function openStudentActivity() {
     const token = ++_studentActivityOpenToken;
     modal.classList.remove('hidden'); modal.classList.add('flex');
     modal.style.display = 'flex';
+    // الصفحة خلف النافذة لا تتمدد؛ التمرير داخل محتوى النافذة وحده،
+    // ويبدأ دائماً من أعلى المحتوى عند كل فتح
+    if (document.body) document.body.style.overflow = 'hidden';
+    const scrollEl = document.getElementById('student-activity-scroll');
+    if (scrollEl) scrollEl.scrollTop = 0;
     const s = (typeof currentStudentSession !== 'undefined' && currentStudentSession) || {};
     const label = document.getElementById('student-activity-name-label');
     if (label) label.textContent = (s.name || 'طالب') + ' — ' + (s.grade || '');
@@ -21229,6 +21328,8 @@ function closeStudentActivity() {
     _studentActivityOpenToken++;
     const modal = document.getElementById('modal-student-activity');
     if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); modal.style.display = 'none'; }
+    // استعادة تمرير الصفحة دائماً: كل مسارات الإغلاق (الزرّان وEscape
+    // والضغط خارج النافذة) تمرّ من هنا فلا تتجمد البوابة بعد الخروج
     if (document.body) document.body.style.overflow = '';
     const fab = document.getElementById('student-activity-fab');
     if (fab) { try { fab.focus({ preventScroll: true }); } catch (e) {} }
