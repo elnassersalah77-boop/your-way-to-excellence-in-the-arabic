@@ -404,6 +404,10 @@ select, select option {
     .ei-reg-btn:hover{background:linear-gradient(90deg,#059669,#047857);}
     #reg-fields:not(.hidden){display:flex;}
     #quick-info-top-btn{display:none !important;}
+    /* الفلاتر المتسلسلة: الخانة غير النشطة (بانتظار تحديد ما قبلها في
+       السلسلة) تظهر باهتة بسطح رمادي ونص رمادي مقروء في الوضعين ولا
+       تقبل النقر حتى تنشط. */
+    select:disabled{opacity:.5 !important;cursor:not-allowed !important;background-color:#e2e8f0 !important;color:#64748b !important;}
     body.dark-mode #view-start{background:linear-gradient(180deg,#FFFEF6 0%,#FBF7E7 55%,#F5EFDB 100%) !important;}
 </style>
 <!-- إصلاحات المراجعة الحية للإصدار 20 — الوضع المظلم: بطاقة البداية عاجية
@@ -425,6 +429,141 @@ select, select option {
     body.dark-mode #view-start .ei-mode-btn { background: #FFFEF9 !important; color: #065F46 !important; }
     body.dark-mode #view-start .ei-mode-btn.active { background: linear-gradient(135deg,#047857,#065F46) !important; color: #FFFBEB !important; }
     body.dark-mode #view-start .ei-reg-btn, body.dark-mode #view-start #start-form-container > button { color: #ffffff !important; }
+</style>
+<!-- إصلاح شامل لمقروئية الوضع المظلم (استكمال إصلاحات المراجعة الحية،
+     ختم الإصدار 20 كما هو): القواعد القديمة كانت تغطي درجات لونية قليلة
+     فقط، فبقيت عناصر مثل زر «الامتحانات الشهرية» (بنفسجي فاتح) أبيض
+     على أبيض، ومؤقت الامتحان أبيض على أصفر باهت، وسطور حالة الترحيل
+     وتسميات التصفية داكنة على داكن. هذه الكتلة تعمّم التحويل على كل
+     الدرجات اللونية وكل العناصر، وتحمي الحاويات المصممة فاتحة عمداً
+     (نوافذ وبطاقات بخلفيات مضمنة) فتبقى نصوصها داكنة مقروءة. -->
+<style id="v20-dark-mode-full-readability">
+    /* ١) كل الخلفيات الفاتحة (50/100) من كل الدرجات اللونية -> سطح داكن */
+    body.dark-mode .bg-slate-50, body.dark-mode .bg-gray-50, body.dark-mode .bg-sky-50, body.dark-mode .bg-blue-50, body.dark-mode .bg-indigo-50, body.dark-mode .bg-violet-50, body.dark-mode .bg-purple-50, body.dark-mode .bg-fuchsia-50, body.dark-mode .bg-pink-50, body.dark-mode .bg-rose-50, body.dark-mode .bg-red-50, body.dark-mode .bg-orange-50, body.dark-mode .bg-amber-50, body.dark-mode .bg-yellow-50, body.dark-mode .bg-lime-50, body.dark-mode .bg-green-50, body.dark-mode .bg-emerald-50, body.dark-mode .bg-teal-50, body.dark-mode .bg-cyan-50,
+    body.dark-mode .bg-slate-100, body.dark-mode .bg-gray-100, body.dark-mode .bg-sky-100, body.dark-mode .bg-blue-100, body.dark-mode .bg-indigo-100, body.dark-mode .bg-violet-100, body.dark-mode .bg-purple-100, body.dark-mode .bg-fuchsia-100, body.dark-mode .bg-pink-100, body.dark-mode .bg-rose-100, body.dark-mode .bg-red-100, body.dark-mode .bg-orange-100, body.dark-mode .bg-amber-100, body.dark-mode .bg-yellow-100, body.dark-mode .bg-lime-100, body.dark-mode .bg-green-100, body.dark-mode .bg-emerald-100, body.dark-mode .bg-teal-100, body.dark-mode .bg-cyan-100 {
+        background-color: #1e293b !important;
+    }
+    /* ٢) الخلفيات الفاتحة (200) -> سطح داكن أفتح قليلاً للتمييز */
+    body.dark-mode .bg-slate-200, body.dark-mode .bg-gray-200, body.dark-mode .bg-sky-200, body.dark-mode .bg-blue-200, body.dark-mode .bg-indigo-200, body.dark-mode .bg-violet-200, body.dark-mode .bg-purple-200, body.dark-mode .bg-fuchsia-200, body.dark-mode .bg-pink-200, body.dark-mode .bg-rose-200, body.dark-mode .bg-red-200, body.dark-mode .bg-orange-200, body.dark-mode .bg-amber-200, body.dark-mode .bg-yellow-200, body.dark-mode .bg-lime-200, body.dark-mode .bg-green-200, body.dark-mode .bg-emerald-200, body.dark-mode .bg-teal-200, body.dark-mode .bg-cyan-200 {
+        background-color: #334155 !important;
+    }
+    /* ٣) كل النصوص الداكنة (700/800/900/950) من كل الدرجات -> فاتحة مقروءة */
+    body.dark-mode .text-slate-700, body.dark-mode .text-slate-800, body.dark-mode .text-slate-900, body.dark-mode .text-slate-950,
+    body.dark-mode .text-gray-700, body.dark-mode .text-gray-800, body.dark-mode .text-gray-900, body.dark-mode .text-gray-950,
+    body.dark-mode .text-sky-700, body.dark-mode .text-sky-800, body.dark-mode .text-sky-900, body.dark-mode .text-sky-950,
+    body.dark-mode .text-blue-700, body.dark-mode .text-blue-800, body.dark-mode .text-blue-900, body.dark-mode .text-blue-950,
+    body.dark-mode .text-indigo-700, body.dark-mode .text-indigo-800, body.dark-mode .text-indigo-900, body.dark-mode .text-indigo-950,
+    body.dark-mode .text-violet-700, body.dark-mode .text-violet-800, body.dark-mode .text-violet-900, body.dark-mode .text-violet-950,
+    body.dark-mode .text-purple-700, body.dark-mode .text-purple-800, body.dark-mode .text-purple-900, body.dark-mode .text-purple-950,
+    body.dark-mode .text-fuchsia-700, body.dark-mode .text-fuchsia-800, body.dark-mode .text-fuchsia-900, body.dark-mode .text-fuchsia-950,
+    body.dark-mode .text-pink-700, body.dark-mode .text-pink-800, body.dark-mode .text-pink-900, body.dark-mode .text-pink-950,
+    body.dark-mode .text-rose-700, body.dark-mode .text-rose-800, body.dark-mode .text-rose-900, body.dark-mode .text-rose-950,
+    body.dark-mode .text-red-700, body.dark-mode .text-red-800, body.dark-mode .text-red-900, body.dark-mode .text-red-950,
+    body.dark-mode .text-orange-700, body.dark-mode .text-orange-800, body.dark-mode .text-orange-900, body.dark-mode .text-orange-950,
+    body.dark-mode .text-amber-700, body.dark-mode .text-amber-800, body.dark-mode .text-amber-900, body.dark-mode .text-amber-950,
+    body.dark-mode .text-yellow-700, body.dark-mode .text-yellow-800, body.dark-mode .text-yellow-900, body.dark-mode .text-yellow-950,
+    body.dark-mode .text-lime-700, body.dark-mode .text-lime-800, body.dark-mode .text-lime-900, body.dark-mode .text-lime-950,
+    body.dark-mode .text-green-700, body.dark-mode .text-green-800, body.dark-mode .text-green-900, body.dark-mode .text-green-950,
+    body.dark-mode .text-emerald-700, body.dark-mode .text-emerald-800, body.dark-mode .text-emerald-900, body.dark-mode .text-emerald-950,
+    body.dark-mode .text-teal-700, body.dark-mode .text-teal-800, body.dark-mode .text-teal-900, body.dark-mode .text-teal-950,
+    body.dark-mode .text-cyan-700, body.dark-mode .text-cyan-800, body.dark-mode .text-cyan-900, body.dark-mode .text-cyan-950 {
+        color: #f1f5f9 !important;
+    }
+    /* ٤) نصوص الدرجة 600 (أيقونات وعناوين ملوّنة) -> درجة فاتحة من لونها */
+    body.dark-mode .text-sky-600 { color: #7dd3fc !important; }
+    body.dark-mode .text-blue-600 { color: #93c5fd !important; }
+    body.dark-mode .text-indigo-600 { color: #a5b4fc !important; }
+    body.dark-mode .text-violet-600, body.dark-mode .text-purple-600 { color: #d8b4fe !important; }
+    body.dark-mode .text-fuchsia-600, body.dark-mode .text-pink-600 { color: #f0abfc !important; }
+    body.dark-mode .text-rose-600, body.dark-mode .text-red-600 { color: #fda4af !important; }
+    body.dark-mode .text-orange-600 { color: #fdba74 !important; }
+    body.dark-mode .text-amber-600, body.dark-mode .text-yellow-600 { color: #fcd34d !important; }
+    body.dark-mode .text-lime-600, body.dark-mode .text-green-600 { color: #86efac !important; }
+    body.dark-mode .text-emerald-600 { color: #6ee7b7 !important; }
+    body.dark-mode .text-teal-600, body.dark-mode .text-cyan-600 { color: #5eead4 !important; }
+    body.dark-mode .text-slate-600, body.dark-mode .text-gray-600 { color: #cbd5e1 !important; }
+    body.dark-mode .text-slate-500, body.dark-mode .text-gray-500 { color: #cbd5e1 !important; }
+    /* ٥) الحدود الفاتحة (100/200/300) من كل الدرجات -> حدود داكنة واضحة */
+    body.dark-mode .border-slate-100, body.dark-mode .border-slate-200, body.dark-mode .border-slate-300,
+    body.dark-mode .border-gray-100, body.dark-mode .border-gray-200, body.dark-mode .border-gray-300,
+    body.dark-mode .border-sky-100, body.dark-mode .border-sky-200, body.dark-mode .border-sky-300,
+    body.dark-mode .border-blue-100, body.dark-mode .border-blue-200, body.dark-mode .border-blue-300,
+    body.dark-mode .border-indigo-100, body.dark-mode .border-indigo-200, body.dark-mode .border-indigo-300,
+    body.dark-mode .border-violet-100, body.dark-mode .border-violet-200, body.dark-mode .border-violet-300,
+    body.dark-mode .border-purple-100, body.dark-mode .border-purple-200, body.dark-mode .border-purple-300,
+    body.dark-mode .border-fuchsia-100, body.dark-mode .border-fuchsia-200, body.dark-mode .border-fuchsia-300,
+    body.dark-mode .border-pink-100, body.dark-mode .border-pink-200, body.dark-mode .border-pink-300,
+    body.dark-mode .border-rose-100, body.dark-mode .border-rose-200, body.dark-mode .border-rose-300,
+    body.dark-mode .border-red-100, body.dark-mode .border-red-200, body.dark-mode .border-red-300,
+    body.dark-mode .border-orange-100, body.dark-mode .border-orange-200, body.dark-mode .border-orange-300,
+    body.dark-mode .border-amber-100, body.dark-mode .border-amber-200, body.dark-mode .border-amber-300,
+    body.dark-mode .border-yellow-100, body.dark-mode .border-yellow-200, body.dark-mode .border-yellow-300,
+    body.dark-mode .border-lime-100, body.dark-mode .border-lime-200, body.dark-mode .border-lime-300,
+    body.dark-mode .border-green-100, body.dark-mode .border-green-200, body.dark-mode .border-green-300,
+    body.dark-mode .border-emerald-100, body.dark-mode .border-emerald-200, body.dark-mode .border-emerald-300,
+    body.dark-mode .border-teal-100, body.dark-mode .border-teal-200, body.dark-mode .border-teal-300,
+    body.dark-mode .border-cyan-100, body.dark-mode .border-cyan-200, body.dark-mode .border-cyan-300 {
+        border-color: #475569 !important;
+    }
+    /* ٦) حالات التحويم الفاتحة -> لا يومض زر فاتح بنص فاتح عند التحويم */
+    body.dark-mode .hover\:bg-slate-50:hover, body.dark-mode .hover\:bg-slate-100:hover, body.dark-mode .hover\:bg-slate-200:hover, body.dark-mode .hover\:bg-slate-300:hover,
+    body.dark-mode .hover\:bg-sky-50:hover, body.dark-mode .hover\:bg-sky-100:hover, body.dark-mode .hover\:bg-sky-200:hover,
+    body.dark-mode .hover\:bg-indigo-100:hover, body.dark-mode .hover\:bg-indigo-200:hover,
+    body.dark-mode .hover\:bg-purple-50:hover, body.dark-mode .hover\:bg-purple-100:hover,
+    body.dark-mode .hover\:bg-rose-100:hover, body.dark-mode .hover\:bg-rose-200:hover,
+    body.dark-mode .hover\:bg-emerald-100:hover, body.dark-mode .hover\:bg-amber-100:hover, body.dark-mode .hover\:bg-teal-100:hover {
+        background-color: #334155 !important;
+    }
+    /* ٧) نصوص داكنة بألوان مضمنة inline على أسطح داكنة -> تُفتّح
+       (سطور حالة الترحيل، عدّادات وملحوظات رمادية، عناوين مضمنة) */
+    body.dark-mode [style*="color:#0f172a" i], body.dark-mode [style*="color:#1e293b" i], body.dark-mode [style*="color:#334155" i] { color: #f1f5f9 !important; }
+    body.dark-mode [style*="color:#475569" i], body.dark-mode [style*="color:#64748b" i] { color: #cbd5e1 !important; }
+    body.dark-mode [style*="color:#0369a1" i], body.dark-mode [style*="color:#1d4ed8" i] { color: #7dd3fc !important; }
+    body.dark-mode [style*="color:#065f46" i], body.dark-mode [style*="color:#064e3b" i], body.dark-mode [style*="color:#0f766e" i], body.dark-mode [style*="color:#166534" i] { color: #6ee7b7 !important; }
+    body.dark-mode [style*="color:#854d0e" i], body.dark-mode [style*="color:#92400e" i] { color: #fcd34d !important; }
+    body.dark-mode [style*="color:#991b1b" i], body.dark-mode [style*="color:#be123c" i] { color: #fda4af !important; }
+    /* ٨) حماية الحاويات الفاتحة عمداً (خلفيات مضمنة inline فاتحة: نوافذ
+       تأكيد، بطاقات رسائل الإدارة، نافذة المعلومة السريعة، رقائق الحالة):
+       تبقى فاتحة كما صُممت، وتُستعاد نصوصها الداكنة بدل الأبيض المفروض
+       عليها من القاعدة العامة. حقول الإدخال والأزرار مستثناة: تبقى
+       بقواعدها الخاصة المقروءة في الوضعين. */
+    body.dark-mode [style*="background:#fff" i], body.dark-mode [style*="background:#f8fafc" i], body.dark-mode [style*="background:#f1f5f9" i], body.dark-mode [style*="background:#e2e8f0" i],
+    body.dark-mode [style*="background:#f0fdfa" i], body.dark-mode [style*="background:#eff6ff" i], body.dark-mode [style*="background:#fef9c3" i], body.dark-mode [style*="background:#fee2e2" i],
+    body.dark-mode [style*="background:#fff1f2" i], body.dark-mode [style*="background:#dcfce7" i], body.dark-mode [style*="background:#fffbeb" i], body.dark-mode [style*="background:#fef3c7" i],
+    body.dark-mode [style*="background:#ecfdf5" i] {
+        color: #0f172a !important;
+    }
+    body.dark-mode [style*="background:#fff" i] span, body.dark-mode [style*="background:#fff" i] p, body.dark-mode [style*="background:#fff" i] div, body.dark-mode [style*="background:#fff" i] label, body.dark-mode [style*="background:#fff" i] h1, body.dark-mode [style*="background:#fff" i] h2, body.dark-mode [style*="background:#fff" i] h3, body.dark-mode [style*="background:#fff" i] h4, body.dark-mode [style*="background:#fff" i] h5, body.dark-mode [style*="background:#fff" i] h6, body.dark-mode [style*="background:#fff" i] td, body.dark-mode [style*="background:#fff" i] th, body.dark-mode [style*="background:#fff" i] li, body.dark-mode [style*="background:#fff" i] strong, body.dark-mode [style*="background:#fff" i] small,
+    body.dark-mode [style*="background:#f8fafc" i] span, body.dark-mode [style*="background:#f8fafc" i] p, body.dark-mode [style*="background:#f8fafc" i] div, body.dark-mode [style*="background:#f8fafc" i] label, body.dark-mode [style*="background:#f8fafc" i] h3, body.dark-mode [style*="background:#f8fafc" i] h4, body.dark-mode [style*="background:#f8fafc" i] strong, body.dark-mode [style*="background:#f8fafc" i] small,
+    body.dark-mode [style*="background:#f1f5f9" i] span, body.dark-mode [style*="background:#f1f5f9" i] p, body.dark-mode [style*="background:#f1f5f9" i] div, body.dark-mode [style*="background:#f1f5f9" i] label, body.dark-mode [style*="background:#f1f5f9" i] strong, body.dark-mode [style*="background:#f1f5f9" i] small,
+    body.dark-mode [style*="background:#e2e8f0" i] span, body.dark-mode [style*="background:#e2e8f0" i] p, body.dark-mode [style*="background:#e2e8f0" i] div, body.dark-mode [style*="background:#e2e8f0" i] label, body.dark-mode [style*="background:#e2e8f0" i] strong, body.dark-mode [style*="background:#e2e8f0" i] small,
+    body.dark-mode [style*="background:#f0fdfa" i] span, body.dark-mode [style*="background:#f0fdfa" i] p, body.dark-mode [style*="background:#f0fdfa" i] div, body.dark-mode [style*="background:#f0fdfa" i] label, body.dark-mode [style*="background:#f0fdfa" i] strong, body.dark-mode [style*="background:#f0fdfa" i] small,
+    body.dark-mode [style*="background:#eff6ff" i] span, body.dark-mode [style*="background:#eff6ff" i] p, body.dark-mode [style*="background:#eff6ff" i] div, body.dark-mode [style*="background:#eff6ff" i] label, body.dark-mode [style*="background:#eff6ff" i] strong, body.dark-mode [style*="background:#eff6ff" i] small,
+    body.dark-mode [style*="background:#fef9c3" i] span, body.dark-mode [style*="background:#fef9c3" i] p, body.dark-mode [style*="background:#fef9c3" i] div, body.dark-mode [style*="background:#fef9c3" i] label, body.dark-mode [style*="background:#fef9c3" i] strong, body.dark-mode [style*="background:#fef9c3" i] small,
+    body.dark-mode [style*="background:#fee2e2" i] span, body.dark-mode [style*="background:#fee2e2" i] p, body.dark-mode [style*="background:#fee2e2" i] div, body.dark-mode [style*="background:#fee2e2" i] label, body.dark-mode [style*="background:#fee2e2" i] strong, body.dark-mode [style*="background:#fee2e2" i] small,
+    body.dark-mode [style*="background:#fff1f2" i] span, body.dark-mode [style*="background:#fff1f2" i] p, body.dark-mode [style*="background:#fff1f2" i] div, body.dark-mode [style*="background:#fff1f2" i] label, body.dark-mode [style*="background:#fff1f2" i] strong, body.dark-mode [style*="background:#fff1f2" i] small,
+    body.dark-mode [style*="background:#dcfce7" i] span, body.dark-mode [style*="background:#dcfce7" i] p, body.dark-mode [style*="background:#dcfce7" i] div, body.dark-mode [style*="background:#dcfce7" i] label, body.dark-mode [style*="background:#dcfce7" i] strong, body.dark-mode [style*="background:#dcfce7" i] small,
+    body.dark-mode [style*="background:#fffbeb" i] span, body.dark-mode [style*="background:#fffbeb" i] p, body.dark-mode [style*="background:#fffbeb" i] div, body.dark-mode [style*="background:#fffbeb" i] label, body.dark-mode [style*="background:#fffbeb" i] strong, body.dark-mode [style*="background:#fffbeb" i] small,
+    body.dark-mode [style*="background:#fef3c7" i] span, body.dark-mode [style*="background:#fef3c7" i] p, body.dark-mode [style*="background:#fef3c7" i] div, body.dark-mode [style*="background:#fef3c7" i] label, body.dark-mode [style*="background:#fef3c7" i] strong, body.dark-mode [style*="background:#fef3c7" i] small,
+    body.dark-mode [style*="background:#ecfdf5" i] span, body.dark-mode [style*="background:#ecfdf5" i] p, body.dark-mode [style*="background:#ecfdf5" i] div, body.dark-mode [style*="background:#ecfdf5" i] label, body.dark-mode [style*="background:#ecfdf5" i] strong, body.dark-mode [style*="background:#ecfdf5" i] small {
+        color: #0f172a !important;
+    }
+    /* ٩) نافذة المعلومة السريعة داخل الاختبار/الامتحان: جسمها فاتح عمداً
+       بخلفيات مضمنة (#FFFEF6/#FFFBEB) فتُستعاد نصوص محتواها الداكنة،
+       وتبقى أزرار الترويسة والعودة بألوانها المصممة. */
+    body.dark-mode #modal-exam-quick-info [style*="background:#fffef6" i] span, body.dark-mode #modal-exam-quick-info [style*="background:#fffef6" i] p, body.dark-mode #modal-exam-quick-info [style*="background:#fffef6" i] div, body.dark-mode #modal-exam-quick-info [style*="background:#fffef6" i] h3, body.dark-mode #modal-exam-quick-info [style*="background:#fffef6" i] h4, body.dark-mode #modal-exam-quick-info [style*="background:#fffef6" i] strong, body.dark-mode #modal-exam-quick-info [style*="background:#fffef6" i] small,
+    body.dark-mode #modal-exam-quick-info [style*="background:#fffbeb" i] span, body.dark-mode #modal-exam-quick-info [style*="background:#fffbeb" i] p, body.dark-mode #modal-exam-quick-info [style*="background:#fffbeb" i] div, body.dark-mode #modal-exam-quick-info [style*="background:#fffbeb" i] strong, body.dark-mode #modal-exam-quick-info [style*="background:#fffbeb" i] small {
+        color: #0f172a !important;
+    }
+    /* بطاقات قائمة المعلومة السريعة نفسها بخلفية #FFFEF9 مضمنة */
+    body.dark-mode #exam-qi-list button[style*="background:#fffef9" i] span { color: #064e3b !important; }
+    /* ١٠) مؤقتا التدريب والامتحان الشهري: شريحة كهرمانية داكنة بنص فاتح
+       بدل الأبيض على الأصفر الباهت */
+    body.dark-mode #display-timer, body.dark-mode #student-mexam-timer { color: #fde68a !important; }
+    /* ١١) تسميات التصفية في الإدارة: أي label داخل شريط تصفية أو بطاقة
+       إدارة بلا خلفية فاتحة مضمنة يبقى فاتحاً (تغطيه القاعدة العامة)،
+       وهذه قاعدة تأكيد للعناوين الفرعية الداكنة الدرجة داخل البطاقات */
+    body.dark-mode .admin-section-view .text-slate-500, body.dark-mode .admin-section-view .text-slate-400 { color: #cbd5e1 !important; }
 </style>
 <!-- VIEW 1: START SCREEN (الشاشة الرئيسية للبداية الأصلية والمنضبطة) -->
 <div id="view-start" class="bg-white rounded-3xl p-6 sm:p-12 shadow-xl border border-slate-200 text-center space-y-8 relative overflow-hidden">
@@ -1022,8 +1161,7 @@ select, select option {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <button onclick="openAdminSectionPage('view-admin-settings')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-gear text-sky-600 ml-2"></i> الإعدادات العامة</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-stages')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-layer-group text-sky-600 ml-2"></i> الصفوف والمراحل</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
-            <button onclick="openAdminSectionPage('view-admin-branches')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-code-branch text-sky-600 ml-2"></i> الفروع الدراسية</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
-            <button onclick="openAdminSectionPage('view-admin-topics')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-book text-sky-600 ml-2"></i> الموضوعات الدراسية</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
+            <button onclick="openAdminSectionPage('view-admin-taxonomy')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-sitemap text-sky-600 ml-2"></i> الفروع والموضوعات</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-questions')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-clipboard-question text-sky-600 ml-2"></i> بنك الأسئلة</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-passages')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-indigo-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-book-open-reader text-indigo-600 ml-2"></i> إدارة الفقرات والمقالي</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-monthly-exams')" class="p-6 bg-purple-50 rounded-2xl shadow border-2 border-purple-200 hover:border-purple-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer">
@@ -1590,6 +1728,89 @@ service firebase.storage {
                     </div>
                 </div>
                 <div id="admin-topics-list" class="space-y-4 max-h-[450px] overflow-y-auto pr-1"></div>
+            </div>
+        </div>
+    </div>
+
+                <!-- 5.5 صفحة «الفروع والموضوعات» الموحدة: شجرة واحدة مرحلة ← صف ← فرع ← موضوعاته،
+                     وموضوعات الصف المباشرة في مجموعة مستقلة، وموضوع مشترك بين الصفوف -->
+    <div id="view-admin-taxonomy" class="admin-section-view hidden flex-col min-h-screen bg-slate-50 p-4 sm:p-8 w-full fixed inset-0 z-50 overflow-y-auto">
+        <div class="max-w-6xl mx-auto w-full space-y-6">
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-slate-200 flex flex-wrap justify-between items-center gap-4">
+                <h2 class="text-2xl font-black text-slate-900 flex items-center gap-3">
+                    <i class="fa-solid fa-sitemap text-sky-600"></i> الْفُرُوعُ وَالْمَوْضُوعَاتُ
+                </h2>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="confirmAndSaveAdminSection('taxonomy')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-1.5 shadow cursor-pointer">
+                        <i class="fa-solid fa-floppy-disk"></i> حِفْظُ التَّغْيِيرَاتِ
+                    </button>
+                    <button type="button" onclick="showAdminDashboardPage()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-1.5 shadow cursor-pointer">
+                        <i class="fa-solid fa-gauge"></i> لَوْحَةُ الْإِدَارَةِ
+                    </button>
+                    <button type="button" onclick="restartHome()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-1.5 shadow cursor-pointer">
+                        <i class="fa-solid fa-house"></i> الرَّئِيسِيَّةُ
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-md border-2 border-slate-200 space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <h3 class="font-bold text-slate-800">شجرة الفروع والموضوعات كما تُبنى للطالب: مرحلة ← صف ← فرع ← موضوعاته، وموضوعات مرتبطة بالصف مباشرة في مجموعة مستقلة</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="openBranchModalForAdd(); renderTaxonomyTreeSoon();" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-3 py-2 rounded-xl cursor-pointer shadow"><i class="fa-solid fa-code-branch ml-1"></i> إضافة فرع جديد</button>
+                        <button type="button" onclick="openTopicModalForAdd(); renderTaxonomyTreeSoon();" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl cursor-pointer shadow"><i class="fa-solid fa-book ml-1"></i> إضافة موضوع جديد</button>
+                    </div>
+                </div>
+                <p class="text-xs font-bold text-slate-600 leading-relaxed">الموضوع الواحد يُنشأ مرة واحدة ويمكن ربطه بأكثر من صف — في المرحلة نفسها أو مرحلتين مختلفتين — فيظهر تحت كل صف بعلامة «موضوع مشترك». تفعيل الموضوع أو إخفاؤه يتم لكل صف على حدة من زر العين بجوار رابط الصف، فلا يتأثر الصف الآخر. وأسئلة الموضوع وبطاقات شرحه مرتبطة بالموضوع والصف معاً، فلا تظهر أسئلة صف لصف آخر. قبل أول تحويل لبنية الروابط تُحفظ نسخة احتياطية محلية تلقائياً، والترحيل تدريجي لا يحذف ولا يكرر شيئاً.</p>
+                <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200 space-y-3">
+                    <h3 class="font-black text-sky-950 text-sm flex items-center gap-2"><i class="fa-solid fa-filter text-sky-600"></i> بحث وتصفية الشجرة:</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                        <div><label class="block text-xs font-bold text-sky-900 mb-1">بحث فوري (فرع أو موضوع):</label><input type="text" id="tax-search" oninput="renderTaxonomyTree()" class="w-full p-2 rounded-xl border text-xs bg-white font-bold" placeholder="اكتب جزءاً من الاسم…"></div>
+                        <div><label class="block text-xs font-bold text-sky-900 mb-1">المرحلة:</label><select id="tax-filter-stage" onchange="taxFilterStageChange()" class="w-full p-2 rounded-xl border text-xs bg-white font-bold"></select></div>
+                        <div><label class="block text-xs font-bold text-sky-900 mb-1">الصف:</label><select id="tax-filter-grade" onchange="taxFilterGradeChange()" class="w-full p-2 rounded-xl border text-xs bg-white font-bold"></select></div>
+                        <div><label class="block text-xs font-bold text-sky-900 mb-1">الفرع:</label><select id="tax-filter-branch" onchange="taxFilterBranchChange()" class="w-full p-2 rounded-xl border text-xs bg-white font-bold"></select></div>
+                        <div><label class="block text-xs font-bold text-sky-900 mb-1">الموضوع:</label><select id="tax-filter-topic" onchange="renderTaxonomyTree()" class="w-full p-2 rounded-xl border text-xs bg-white font-bold"></select></div>
+                        <div><label class="block text-xs font-bold text-sky-900 mb-1">الحالة:</label><select id="tax-filter-status" onchange="renderTaxonomyTree()" class="w-full p-2 rounded-xl border text-xs bg-white font-bold"><option value="">الكل (مفعّل ومخفي)</option><option value="active">المفعّل فقط</option><option value="hidden">المخفي فقط</option></select></div>
+                    </div>
+                    <p class="text-[11px] font-bold text-sky-900 leading-relaxed">فلاتر متسلسلة كما في بقية الأقسام: تبدأ من «الكل» في المرحلة، ولا تنشط خانة إلا بعد تحديد ما قبلها (المرحلة ← الصف ← الفرع ← الموضوع)، وتغيير أي خانة يصفّر ما بعدها، ولا يظهر في قوائم التصفية إلا المفعّل فقط. وإن لم توجد فروع مفعّلة للصف المختار تُتخطّى خانة الفرع تلقائياً فتنشط خانة الموضوع بعد الصف مباشرة وتعرض الموضوعات المفعّلة المرتبطة بالصف مباشرة دون فرع فقط.</p>
+                </div>
+                <div id="taxonomy-warnings" class="space-y-1.5"></div>
+                <div id="taxonomy-tree" class="space-y-4"></div>
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
+                    <span class="text-xs font-black text-slate-500 self-center">الإدارة التفصيلية السابقة (تبقى تعمل كما هي):</span>
+                    <button type="button" onclick="openAdminSectionPage('view-admin-branches')" class="bg-white hover:bg-indigo-50 text-indigo-900 font-extrabold px-3 py-2 rounded-xl text-xs cursor-pointer shadow border border-indigo-200"><i class="fa-solid fa-code-branch ml-1"></i> صفحة الفروع الدراسية</button>
+                    <button type="button" onclick="openAdminSectionPage('view-admin-topics')" class="bg-white hover:bg-emerald-50 text-emerald-900 font-extrabold px-3 py-2 rounded-xl text-xs cursor-pointer shadow border border-emerald-200"><i class="fa-solid fa-book ml-1"></i> صفحة الموضوعات الدراسية</button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-md border-2 border-slate-200 space-y-4">
+                <h3 class="font-black text-slate-900 text-base flex items-center gap-2"><i class="fa-solid fa-eye text-sky-600"></i> معاينة كما يراها الطالب</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div><label class="block text-xs font-bold text-slate-700 mb-1">المرحلة:</label><select id="tax-preview-stage" onchange="taxPreviewStageChange()" class="w-full p-2 rounded-xl border text-xs bg-white font-bold"></select></div>
+                    <div><label class="block text-xs font-bold text-slate-700 mb-1">الصف:</label><select id="tax-preview-grade" onchange="renderTaxonomyPreview()" class="w-full p-2 rounded-xl border text-xs bg-white font-bold"></select></div>
+                    <div class="flex items-end"><button type="button" onclick="renderTaxonomyPreview()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs cursor-pointer shadow w-full"><i class="fa-solid fa-eye ml-1"></i> عرض المعاينة</button></div>
+                </div>
+                <div id="taxonomy-preview" class="space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة نقل رابط موضوع إلى فرع آخر أو إلى الصف مباشرة -->
+    <div id="modal-topic-move" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl modal-animate-in max-h-[90vh] overflow-y-auto">
+            <h3 class="font-black text-sky-900 text-lg border-b pb-2">نقل موضوع إلى موضع آخر</h3>
+            <input type="hidden" id="move-topic-index" value="-1">
+            <input type="hidden" id="move-topic-link-index" value="-1">
+            <p id="move-topic-summary" class="text-xs font-bold text-slate-600 leading-relaxed"></p>
+            <div class="space-y-3 text-sm font-bold">
+                <div><label class="block text-slate-700 mb-1">المرحلة الجديدة:</label><select id="move-topic-stage" onchange="taxMoveStageChange()" class="w-full p-2.5 rounded-xl border border-sky-200 bg-white"></select></div>
+                <div><label class="block text-slate-700 mb-1">الصف الجديد:</label><select id="move-topic-grade" onchange="taxMoveGradeChange()" class="w-full p-2.5 rounded-xl border border-sky-200 bg-white"></select></div>
+                <div><label class="block text-slate-700 mb-1">الارتباط الجديد:</label><select id="move-topic-branch" class="w-full p-2.5 rounded-xl border border-sky-200 bg-white"></select></div>
+            </div>
+            <p class="text-[11px] font-bold text-slate-500 leading-relaxed">تنتقل مع الرابط أسئلة الموضوع وبطاقات شرحه وفقراته المرتبطة بالصف والفرع الحاليين إلى الموضع الجديد، فلا ينكسر أي ربط.</p>
+            <div class="flex justify-end gap-2 pt-2 border-t">
+                <button type="button" onclick="document.getElementById('modal-topic-move').classList.add('hidden'); document.getElementById('modal-topic-move').classList.remove('flex');" class="bg-slate-200 px-4 py-2 rounded-xl text-xs cursor-pointer">إلغاء</button>
+                <button type="button" onclick="saveTopicMoveFromModal()" class="bg-sky-600 text-white px-4 py-2 rounded-xl text-xs cursor-pointer">نقل الموضوع</button>
             </div>
         </div>
     </div>
@@ -2292,7 +2513,7 @@ service firebase.storage {
                     <label for="edit-topic-active" class="cursor-pointer text-emerald-950">تفعيل هذا الموضوع</label>
                 </div>
                 <div>
-                    <label class="block text-slate-700 mb-1">اختر الفروع المستهدفة (المرحلة ➔ الصف ➔ الفرع):</label>
+                    <label class="block text-slate-700 mb-1">اختر ارتباطات الموضوع: بفرع (المرحلة ➔ الصف ➔ الفرع) أو بالصف مباشرة دون فرع. اختيار أكثر من صف يجعل الموضوع مشتركاً بينها ويُدار مرة واحدة:</label>
                     <div id="all-branches-checkboxes-container" class="space-y-3 p-3 bg-slate-50 border rounded-xl max-h-56 overflow-y-auto"></div>
                 </div>
             </div>
@@ -2899,6 +3120,36 @@ function nextPaint() {
 function restoreSelectValue(sel, prev) {
     if (!sel || !prev) return;
     if (Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+}
+// ===== تسلسل الفلاتر والقوائم المنسدلة المتسلسلة (الإصدار 20) =====
+// كل سلسلة تبدأ من خانة المرحلة، ولا تنشط أي خانة إلا بعد تحديد ما
+// قبلها، وتغيير أي خانة يصفّر ما بعدها (لا استرجاع لقيم سابقة في
+// الخانات التالية). استثناء واحد: إن لم توجد فروع مفعّلة للصف
+// المختار تُتخطّى خانة الفرع تلقائياً، فتنشط خانة الموضوع بعد الصف
+// مباشرة وتعرض الموضوعات المفعّلة المرتبطة بالصف مباشرة دون فرع
+// (موضوعات الفروع غير المفعّلة لا تظهر في هذا التخطّي).
+function syncChainDisabled(ids) {
+    const els = (ids || []).map(id => document.getElementById(id)).filter(Boolean);
+    let blocked = false;
+    els.forEach((el, idx) => {
+        el.disabled = idx === 0 ? false : blocked;
+        if (el.disabled) { blocked = true; return; }
+        const satisfied = !!el.value || el.options.length <= 1;
+        if (!satisfied) blocked = true;
+    });
+}
+function gradeHasActiveBranches(stage, grade) {
+    if (!stage || !grade || typeof branchesData === 'undefined' || !Array.isArray(branchesData)) return false;
+    return branchesData.some(b => b && b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === stage && tg.grade === grade));
+}
+function chainTopicPool(stage, grade, branch) {
+    if (typeof topicsData === 'undefined' || !Array.isArray(topicsData)) return [];
+    const active = topicsData.filter(t => t && t.active !== false && t.targetBranches);
+    // إخفاء رابط موضوع في صف بعينه (tb.active === false) يخفيه في هذا الصف
+    // فقط ولا يؤثر في ظهوره في صفوفه الأخرى (الموضوع المشترك).
+    if (branch) return active.filter(t => t.targetBranches.some(tb => tb.stage === stage && tb.grade === grade && tb.branch === branch && tb.active !== false));
+    // تخطّي الفرع: الموضوعات المرتبطة بالصف مباشرة دون فرع فقط
+    return active.filter(t => t.targetBranches.some(tb => tb.stage === stage && tb.grade === grade && !tb.branch && tb.active !== false));
 }
 // التنبيهات داخلية بالكامل حتى تعمل داخل كل إطارات العرض
 
@@ -5630,7 +5881,12 @@ function populateModalTopics() {
     if (stage && grade && branch) {
         topicsData.filter(t => t.active !== false && t.targetBranches && t.targetBranches.some(tb => tb.stage === stage && tb.grade === grade && tb.branch === branch))
             .forEach(t => { sel.innerHTML += '<option value="' + escapeHTML(t.topic) + '">' + escapeHTML(t.topic) + '</option>'; });
+    } else if (stage && grade && !gradeHasActiveBranches(stage, grade)) {
+        // لا فروع مفعّلة للصف: تُتخطّى خانة الفرع وتظهر موضوعات الصف المباشرة
+        chainTopicPool(stage, grade, '')
+            .forEach(t => { sel.innerHTML += '<option value="' + escapeHTML(t.topic) + '">' + escapeHTML(t.topic) + '</option>'; });
     }
+    syncChainDisabled(['modal-q-stage', 'modal-q-grade', 'modal-q-branch', 'modal-q-topic']);
 }
 
 function populateModalParagraphs() {
@@ -5881,13 +6137,13 @@ function filterPassagesByStage() {
     const stage = document.getElementById('filter-pass-stage').value;
     const gradeSel = document.getElementById('filter-pass-grade'); 
     if (!gradeSel) return;
-    const _prev_gradeSel = gradeSel.value; gradeSel.innerHTML = '<option value="">الكل</option>';
+    gradeSel.innerHTML = '<option value="">الكل</option>';
     if (stage && stagesData[stage]) {
         stagesData[stage].forEach(g => { 
             if(gradeStatus[`${stage}_${g}`] !== false) addSelectOption(gradeSel, g); 
         });
     }
-    restoreSelectValue(gradeSel, _prev_gradeSel); filterPassagesByGrade();
+    filterPassagesByGrade();
 }
 
 function filterPassagesByGrade() {
@@ -5895,13 +6151,13 @@ function filterPassagesByGrade() {
     const grade = document.getElementById('filter-pass-grade').value;
     const branchSel = document.getElementById('filter-pass-branch'); 
     if (!branchSel) return;
-    const _prev_branchSel = branchSel.value; branchSel.innerHTML = '<option value="">الكل</option>';
-    let pool = branchesData.filter(b => b.active !== false);
-    if (stage || grade) {
-        pool = pool.filter(b => b.targetGrades && b.targetGrades.some(tg => (!stage || tg.stage === stage) && (!grade || tg.grade === grade)));
+    branchSel.innerHTML = '<option value="">الكل</option>';
+    let pool = [];
+    if (grade) {
+        pool = branchesData.filter(b => b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === stage && tg.grade === grade));
     }
     pool.forEach(b => addSelectOption(branchSel, b.branch));
-    restoreSelectValue(branchSel, _prev_branchSel); filterPassagesByBranch();
+    filterPassagesByBranch();
 }
 
 function filterPassagesByBranch() {
@@ -5910,14 +6166,13 @@ function filterPassagesByBranch() {
     const branch = document.getElementById('filter-pass-branch').value;
     const topicSel = document.getElementById('filter-pass-topic'); 
     if (!topicSel) return;
-    const _prev_topicSel = topicSel.value; topicSel.innerHTML = '<option value="">الكل</option>';
-    let pool = topicsData.filter(t => t.active !== false);
-    if (stage || grade || branch) {
-        pool = pool.filter(t => t.targetBranches && t.targetBranches.some(tb => (!stage || tb.stage === stage) && (!grade || tb.grade === grade) && (!branch || tb.branch === branch)));
-    }
+    topicSel.innerHTML = '<option value="">الكل</option>';
+    let pool = [];
+    if (branch) pool = chainTopicPool(stage, grade, branch);
+    else if (grade && !gradeHasActiveBranches(stage, grade)) pool = chainTopicPool(stage, grade, '');
     pool.forEach(t => addSelectOption(topicSel, t.topic));
     currentAdminPassagesPage = 1;
-    restoreSelectValue(topicSel, _prev_topicSel); renderPassagesTable();
+    syncChainDisabled(['filter-pass-stage', 'filter-pass-grade', 'filter-pass-branch', 'filter-pass-topic']); renderPassagesTable();
 }
 
 function changePassagesPage(direction) {
@@ -5952,6 +6207,7 @@ function populateAdminDropdowns() {
                 }
             });
         }
+        syncChainDisabled(['passage-stage-input', 'passage-grade-input', 'passage-branch-input', 'passage-topic-input']);
     };
 
     gradeSel.onchange = () => {
@@ -5965,7 +6221,12 @@ function populateAdminDropdowns() {
             activeBranches.forEach(b => {
                 if(branchSel) addSelectOption(branchSel, b.branch);
             });
+            // لا فروع مفعّلة للصف: تُتخطّى خانة الفرع وتظهر موضوعات الصف المباشرة في خانة الموضوع
+            if (topicSel && !activeBranches.length) {
+                chainTopicPool(st, gr, '').forEach(t => addSelectOption(topicSel, t.topic));
+            }
         }
+        syncChainDisabled(['passage-stage-input', 'passage-grade-input', 'passage-branch-input', 'passage-topic-input']);
     };
 
     if(branchSel) {
@@ -5980,8 +6241,10 @@ function populateAdminDropdowns() {
                     addSelectOption(topicSel, t.topic);
                 });
             }
+            syncChainDisabled(['passage-stage-input', 'passage-grade-input', 'passage-branch-input', 'passage-topic-input']);
         };
     }
+    syncChainDisabled(['passage-stage-input', 'passage-grade-input', 'passage-branch-input', 'passage-topic-input']);
 }
 
 function openPassageForm(editId = null) {
@@ -7771,6 +8034,7 @@ window.goToQiPage = function(pageIndex) {
             } else {
                 gradeSel.classList.add('hidden');
             }
+            syncChainDisabled(['start-stage-select', 'start-grade-select']);
             onGradeChange();
         }
         
@@ -7982,6 +8246,7 @@ function populatePortalBranches(type) {
     branchSel.innerHTML = '<option value="">اختر الفرع</option>';
     topicSel.innerHTML = '<option value="">اختر الموضوع</option>';
     topicSel.classList.add('hidden');
+    topicSel.disabled = true;
     if (actionBtn) actionBtn.classList.add('hidden');
     if (type === 'exam') { const tb = document.getElementById('portal-train-btn'); if (tb) tb.classList.add('hidden'); }
     if (statsCard) statsCard.classList.add('hidden');
@@ -8022,15 +8287,19 @@ function populatePortalTopics(type, branch) {
     // تبديل الفرع يمسح ملخص الدرس السابق فوراً حتى لا يظهر درس فرع آخر
     if (type === 'expl') { const sum1 = document.getElementById('portal-expl-summary'); if (sum1) { sum1.classList.add('hidden'); sum1.innerHTML = ''; } }
 
-    const filteredTopics = topicsData.filter(t => t.active !== false && t.targetBranches && t.targetBranches.some(tb => tb.stage === stage && tb.grade === grade && (!branch || tb.branch === branch)));
+    // بلا فرع محدد (لا فروع مفعّلة للصف): موضوعات الصف المرتبطة به مباشرة دون فرع فقط، لا موضوعات الفروع.
+    // ورابط مخفي في هذا الصف (tb.active === false) لا يظهر لطالبه ولو كان الموضوع مفعّلاً في صفوف أخرى.
+    const filteredTopics = topicsData.filter(t => t.active !== false && t.targetBranches && t.targetBranches.some(tb => tb.stage === stage && tb.grade === grade && (branch ? tb.branch === branch : !tb.branch) && tb.active !== false));
     
     if (filteredTopics.length > 0) {
         topicSel.classList.remove('hidden');
+        topicSel.disabled = false;
         filteredTopics.forEach(t => {
             const opt = document.createElement('option'); opt.value = t.topic; opt.textContent = t.topic; topicSel.appendChild(opt);
         });
     } else {
         topicSel.classList.add('hidden');
+        topicSel.disabled = true;
     }
 }
 
@@ -9433,6 +9702,7 @@ async function openAdminSectionPage(sectionId) {
     const labels = {
         'view-admin-settings': 'الإعدادات العامة', 'view-admin-stages': 'الصفوف والمراحل',
         'view-admin-branches': 'الفروع الدراسية', 'view-admin-topics': 'الموضوعات الدراسية',
+        'view-admin-taxonomy': 'الفروع والموضوعات',
         'view-admin-questions': 'بنك الأسئلة', 'view-admin-paragraphs': 'الفقرات النصية',
         'view-admin-passages': 'الفقرات والمقالي', 'view-admin-monthly-exams': 'الامتحانات الشهرية',
         'view-admin-quickinfo': 'المعلومة السريعة', 'view-admin-students': 'حسابات الطلاب',
@@ -9466,6 +9736,7 @@ async function openAdminSectionPage(sectionId) {
             if (document.getElementById('admin-enable-monthly-correction')) document.getElementById('admin-enable-monthly-correction').checked = appSettings.enableMonthlyLinguisticCorrection !== false;
         }
         else if (sectionId === 'view-admin-stages' && typeof renderAdminStagesList === 'function') renderAdminStagesList();
+        else if (sectionId === 'view-admin-taxonomy' && typeof initTaxonomyPage === 'function') initTaxonomyPage();
         else if (sectionId === 'view-admin-branches' && typeof populateBranchAdminFilters === 'function') populateBranchAdminFilters();
         else if (sectionId === 'view-admin-topics' && typeof populateTopicAdminFilters === 'function') populateTopicAdminFilters();
         else if (sectionId === 'view-admin-questions' && typeof populateQuestionAdminFilters === 'function') populateQuestionAdminFilters();
@@ -9571,7 +9842,7 @@ async function confirmAndSaveAdminSection(sectionType) {
 
 // --- BRANCHES ---
         function populateBranchAdminFilters() { const stageSel = document.getElementById('filter-branch-stage'); const _prev_stageSel = stageSel.value; stageSel.innerHTML = '<option value="">الكل</option>'; Object.keys(stagesData).forEach(stage => { if(gradeStatus[`stage_active_${stage}`] !== false) addSelectOption(stageSel, stage); }); restoreSelectValue(stageSel, _prev_stageSel); filterAdminBranchesByStage(); }
-        function filterAdminBranchesByStage() { const stage = document.getElementById('filter-branch-stage').value; const gradeSel = document.getElementById('filter-branch-grade'); const _prev_gradeSel = gradeSel.value; gradeSel.innerHTML = '<option value="">الكل</option>'; if (stage && stagesData[stage]) stagesData[stage].forEach(grade => { if(gradeStatus[`${stage}_${grade}`] !== false) addSelectOption(gradeSel, grade); }); restoreSelectValue(gradeSel, _prev_gradeSel); renderAdminBranchesList(); }
+        function filterAdminBranchesByStage() { const stage = document.getElementById('filter-branch-stage').value; const gradeSel = document.getElementById('filter-branch-grade'); gradeSel.innerHTML = '<option value="">الكل</option>'; if (stage && stagesData[stage]) stagesData[stage].forEach(grade => { if(gradeStatus[`${stage}_${grade}`] !== false) addSelectOption(gradeSel, grade); }); syncChainDisabled(['filter-branch-stage', 'filter-branch-grade']); renderAdminBranchesList(); }
         
         function renderAdminBranchesList() {
             const container = document.getElementById('admin-branches-list'); if (!container) return; 
@@ -9644,16 +9915,17 @@ async function confirmAndSaveAdminSection(sectionType) {
             if (!name) { showPlatformToast("أدخل اسم الفرع"); return; }
             let targetGrades = []; document.querySelectorAll('.branch-grade-cb:checked').forEach(cb => { let pts = cb.value.split('___'); targetGrades.push({ stage: pts[0], grade: pts[1] }); });
             if (idx === -1) branchesData.push({ branch: name, active, targetGrades }); else { branchesData[idx].branch = name; branchesData[idx].active = active; branchesData[idx].targetGrades = targetGrades; }
-            saveState(); renderAdminBranchesList(); document.getElementById('modal-branch-edit').classList.add('hidden'); document.getElementById('modal-branch-edit').classList.remove('flex');
+            saveState(); renderAdminBranchesList(); if (typeof renderTaxonomyTree === 'function') renderTaxonomyTree(); document.getElementById('modal-branch-edit').classList.add('hidden'); document.getElementById('modal-branch-edit').classList.remove('flex');
         }
 
         // --- TOPICS ---
         function populateTopicAdminFilters() { const stageSel = document.getElementById('filter-topic-stage'); const _prev_stageSel = stageSel.value; stageSel.innerHTML = '<option value="">الكل</option>'; Object.keys(stagesData).forEach(stage => { if(gradeStatus[`stage_active_${stage}`] !== false) addSelectOption(stageSel, stage); }); restoreSelectValue(stageSel, _prev_stageSel); filterAdminTopicsByStage(); }
-        function filterAdminTopicsByStage() { const stage = document.getElementById('filter-topic-stage').value; const gradeSel = document.getElementById('filter-topic-grade'); const _prev_gradeSel = gradeSel.value; gradeSel.innerHTML = '<option value="">الكل</option>'; if (stage && stagesData[stage]) stagesData[stage].forEach(grade => { if(gradeStatus[`${stage}_${grade}`] !== false) addSelectOption(gradeSel, grade); }); restoreSelectValue(gradeSel, _prev_gradeSel); filterAdminTopicsByGrade(); }
+        function filterAdminTopicsByStage() { const stage = document.getElementById('filter-topic-stage').value; const gradeSel = document.getElementById('filter-topic-grade'); gradeSel.innerHTML = '<option value="">الكل</option>'; if (stage && stagesData[stage]) stagesData[stage].forEach(grade => { if(gradeStatus[`${stage}_${grade}`] !== false) addSelectOption(gradeSel, grade); }); filterAdminTopicsByGrade(); }
         function filterAdminTopicsByGrade() {
-            const stage = document.getElementById('filter-topic-stage').value; const grade = document.getElementById('filter-topic-grade').value; const branchSel = document.getElementById('filter-topic-branch'); const _prev_branchSel = branchSel.value; branchSel.innerHTML = '<option value="">الكل</option>';
-            let pool = branchesData.filter(b => b.active !== false); if (stage || grade) pool = pool.filter(b => b.targetGrades && b.targetGrades.some(tg => (!stage || tg.stage === stage) && (!grade || tg.grade === grade)));
-            pool.forEach(b => addSelectOption(branchSel, b.branch)); restoreSelectValue(branchSel, _prev_branchSel); renderAdminTopicsList();
+            const stage = document.getElementById('filter-topic-stage').value; const grade = document.getElementById('filter-topic-grade').value; const branchSel = document.getElementById('filter-topic-branch'); branchSel.innerHTML = '<option value="">الكل</option>';
+            let pool = [];
+            if (grade) pool = branchesData.filter(b => b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === stage && tg.grade === grade));
+            pool.forEach(b => addSelectOption(branchSel, b.branch)); syncChainDisabled(['filter-topic-stage', 'filter-topic-grade', 'filter-topic-branch']); renderAdminTopicsList();
         }
         function renderAdminTopicsList() {
             const container = document.getElementById('admin-topics-list'); if (!container) return; 
@@ -9717,13 +9989,21 @@ async function confirmAndSaveAdminSection(sectionType) {
                     container.innerHTML += `<label class="flex items-center gap-2 p-1 text-xs font-bold border-b"><input type="checkbox" value="${escapeHTML(tg.stage)}___${escapeHTML(tg.grade)}___${escapeHTML(b.branch)}" class="topic-branch-cb w-4 h-4 text-emerald-600" ${isChecked ? 'checked' : ''}><span>${escapeHTML(tg.stage)} ➔ ${escapeHTML(tg.grade)} ➔ ${escapeHTML(b.branch)}</span></label>`;
                 });
             });
+            // ارتباطات مباشرة بالصف دون فرع (تظهر في مجموعة «موضوعات مرتبطة بالصف مباشرة»)
+            Object.keys(stagesData).forEach(stage => {
+                (stagesData[stage] || []).forEach(grade => {
+                    let isChecked = selected.some(sel => sel.stage === stage && sel.grade === grade && !sel.branch);
+                    container.innerHTML += `<label class="flex items-center gap-2 p-1 text-xs font-bold border-b bg-amber-50"><input type="checkbox" value="${escapeHTML(stage)}___${escapeHTML(grade)}___" class="topic-branch-cb w-4 h-4 text-amber-600" ${isChecked ? 'checked' : ''}><span>${escapeHTML(stage)} ➔ ${escapeHTML(grade)} ➔ <span class="text-amber-800">مرتبط بالصف مباشرة (دون فرع)</span></span></label>`;
+                });
+            });
         }
         function saveTopicFromModal() {
             const idx = parseInt(document.getElementById('edit-topic-index').value); const name = document.getElementById('edit-topic-name').value.trim(); const active = document.getElementById('edit-topic-active').checked;
             if (!name) { showPlatformToast("أدخل اسم الموضوع"); return; }
-            let targetBranches = []; document.querySelectorAll('.topic-branch-cb:checked').forEach(cb => { let pts = cb.value.split('___'); targetBranches.push({ stage: pts[0], grade: pts[1], branch: pts[2] }); });
+            const prevLinks = idx >= 0 ? (topicsData[idx].targetBranches || []) : [];
+            let targetBranches = []; document.querySelectorAll('.topic-branch-cb:checked').forEach(cb => { let pts = cb.value.split('___'); const link = { stage: pts[0], grade: pts[1], branch: pts[2] || '' }; const prev = prevLinks.find(p => p.stage === link.stage && p.grade === link.grade && (p.branch || '') === link.branch); link.active = prev ? prev.active !== false : true; targetBranches.push(link); });
             if (idx === -1) topicsData.push({ topic: name, active, targetBranches }); else { topicsData[idx].topic = name; topicsData[idx].active = active; topicsData[idx].targetBranches = targetBranches; }
-            saveState(); renderAdminTopicsList(); document.getElementById('modal-topic-edit').classList.add('hidden'); document.getElementById('modal-topic-edit').classList.remove('flex');
+            saveState(); renderAdminTopicsList(); if (typeof renderTaxonomyTree === 'function') renderTaxonomyTree(); document.getElementById('modal-topic-edit').classList.add('hidden'); document.getElementById('modal-topic-edit').classList.remove('flex');
         }
 
         // --- QUESTIONS ---
@@ -9736,27 +10016,28 @@ async function confirmAndSaveAdminSection(sectionType) {
         function filterQuestionsByStage() {
             const stage = document.getElementById('filter-q-stage').value;
             const gradeSel = document.getElementById('filter-q-grade'); if (!gradeSel) return;
-            const _prev_gradeSel = gradeSel.value; gradeSel.innerHTML = '<option value="">الكل</option>';
+            gradeSel.innerHTML = '<option value="">الكل</option>';
             if (stage && stagesData[stage]) stagesData[stage].forEach(g => { if(gradeStatus[`${stage}_${g}`] !== false) addSelectOption(gradeSel, g); });
-            restoreSelectValue(gradeSel, _prev_gradeSel); filterQuestionsByGrade();
+            filterQuestionsByGrade();
         }
         function filterQuestionsByGrade() {
             const stage = document.getElementById('filter-q-stage').value; const grade = document.getElementById('filter-q-grade').value;
             const branchSel = document.getElementById('filter-q-branch'); if (!branchSel) return;
-            const _prev_branchSel = branchSel.value; branchSel.innerHTML = '<option value="">الكل</option>';
-            let pool = branchesData.filter(b => b.active !== false);
-            if (stage || grade) pool = pool.filter(b => b.targetGrades && b.targetGrades.some(tg => (!stage || tg.stage === stage) && (!grade || tg.grade === grade)));
+            branchSel.innerHTML = '<option value="">الكل</option>';
+            let pool = [];
+            if (grade) pool = branchesData.filter(b => b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === stage && tg.grade === grade));
             pool.forEach(b => addSelectOption(branchSel, b.branch));
-            restoreSelectValue(branchSel, _prev_branchSel); filterQuestionsByBranch();
+            filterQuestionsByBranch();
         }
         function filterQuestionsByBranch() {
             const stage = document.getElementById('filter-q-stage').value; const grade = document.getElementById('filter-q-grade').value; const branch = document.getElementById('filter-q-branch').value;
             const topicSel = document.getElementById('filter-q-topic'); if (!topicSel) return;
-            const _prev_topicSel = topicSel.value; topicSel.innerHTML = '<option value="">الكل</option>';
-            let pool = topicsData.filter(t => t.active !== false);
-            if (stage || grade || branch) pool = pool.filter(t => t.targetBranches && t.targetBranches.some(tb => (!stage || tb.stage === stage) && (!grade || tb.grade === grade) && (!branch || tb.branch === branch)));
+            topicSel.innerHTML = '<option value="">الكل</option>';
+            let pool = [];
+            if (branch) pool = chainTopicPool(stage, grade, branch);
+            else if (grade && !gradeHasActiveBranches(stage, grade)) pool = chainTopicPool(stage, grade, '');
             pool.forEach(t => addSelectOption(topicSel, t.topic));
-            restoreSelectValue(topicSel, _prev_topicSel); renderAdminQuestionsList();
+            syncChainDisabled(['filter-q-stage', 'filter-q-grade', 'filter-q-branch', 'filter-q-topic']); renderAdminQuestionsList();
         }
 
        // دالة الترقيم العامة
@@ -11076,27 +11357,28 @@ async function saveAdminQuestionsDirectly() {
         function filterAdminQiByStage() {
             const stage = document.getElementById('filter-qi-stage').value;
             const gradeSel = document.getElementById('filter-qi-grade'); if (!gradeSel) return;
-            const _prev_gradeSel = gradeSel.value; gradeSel.innerHTML = '<option value="">الكل</option>';
+            gradeSel.innerHTML = '<option value="">الكل</option>';
             if (stage && stagesData[stage]) stagesData[stage].forEach(g => { if(gradeStatus[`${stage}_${g}`] !== false) addSelectOption(gradeSel, g); });
-            restoreSelectValue(gradeSel, _prev_gradeSel); filterAdminQiByGrade();
+            filterAdminQiByGrade();
         }
         function filterAdminQiByGrade() {
             const stage = document.getElementById('filter-qi-stage').value; const grade = document.getElementById('filter-qi-grade').value;
             const branchSel = document.getElementById('filter-qi-branch'); if (!branchSel) return;
-            const _prev_branchSel = branchSel.value; branchSel.innerHTML = '<option value="">الكل</option>';
-            let pool = branchesData.filter(b => b.active !== false);
-            if (stage || grade) pool = pool.filter(b => b.targetGrades && b.targetGrades.some(tg => (!stage || tg.stage === stage) && (!grade || tg.grade === grade)));
+            branchSel.innerHTML = '<option value="">الكل</option>';
+            let pool = [];
+            if (grade) pool = branchesData.filter(b => b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === stage && tg.grade === grade));
             pool.forEach(b => addSelectOption(branchSel, b.branch));
-            restoreSelectValue(branchSel, _prev_branchSel); filterAdminQiByBranch();
+            filterAdminQiByBranch();
         }
         function filterAdminQiByBranch() {
             const stage = document.getElementById('filter-qi-stage').value; const grade = document.getElementById('filter-qi-grade').value; const branch = document.getElementById('filter-qi-branch').value;
             const topicSel = document.getElementById('filter-qi-topic'); if (!topicSel) return;
-            const _prev_topicSel = topicSel.value; topicSel.innerHTML = '<option value="">الكل</option>';
-            let pool = topicsData.filter(t => t.active !== false);
-            if (stage || grade || branch) pool = pool.filter(t => t.targetBranches && t.targetBranches.some(tb => (!stage || tb.stage === stage) && (!grade || tb.grade === grade) && (!branch || tb.branch === branch)));
+            topicSel.innerHTML = '<option value="">الكل</option>';
+            let pool = [];
+            if (branch) pool = chainTopicPool(stage, grade, branch);
+            else if (grade && !gradeHasActiveBranches(stage, grade)) pool = chainTopicPool(stage, grade, '');
             pool.forEach(t => addSelectOption(topicSel, t.topic));
-            restoreSelectValue(topicSel, _prev_topicSel); renderAdminQuickInfoList();
+            syncChainDisabled(['filter-qi-stage', 'filter-qi-grade', 'filter-qi-branch', 'filter-qi-topic']); renderAdminQuickInfoList();
         }
        let currentAdminQiPage = 1;
 
@@ -11259,10 +11541,10 @@ async function saveAdminQuestionsDirectly() {
     openAdminSectionPage('view-admin-preview-card');
 } 
 
-        function populateQiModalStages() { const sel = document.getElementById('modal-qi-stage'); if(!sel) return; sel.innerHTML = '<option value="">اختر</option>'; Object.keys(stagesData).forEach(s => { if(gradeStatus[`stage_active_${s}`] !== false) addSelectOption(sel, s); }); }
-        function populateQiModalGrades() { const st = document.getElementById('modal-qi-stage')?.value; const sel = document.getElementById('modal-qi-grade'); if(!sel) return; sel.innerHTML = '<option value="">اختر</option>'; if (st && stagesData[st]) stagesData[st].forEach(g => { if(gradeStatus[`${st}_${g}`] !== false) addSelectOption(sel, g); }); }
-        function populateQiModalBranches() { const st = document.getElementById('modal-qi-stage')?.value; const gr = document.getElementById('modal-qi-grade')?.value; const sel = document.getElementById('modal-qi-branch'); if(!sel) return; sel.innerHTML = '<option value="">اختر</option>'; if (st && gr) branchesData.filter(b => b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage===st && tg.grade===gr)).forEach(b => addSelectOption(sel, b.branch)); }
-        function populateQiModalTopics() { const st = document.getElementById('modal-qi-stage')?.value; const gr = document.getElementById('modal-qi-grade')?.value; const br = document.getElementById('modal-qi-branch')?.value; const sel = document.getElementById('modal-qi-topic-select'); if(!sel) return; sel.innerHTML = '<option value="">اختر</option>'; if (st && gr && br) topicsData.filter(t => t.active !== false && t.targetBranches && t.targetBranches.some(tb => tb.stage===st && tb.grade===gr && tb.branch===br)).forEach(t => addSelectOption(sel, t.topic)); }
+        function populateQiModalStages() { const sel = document.getElementById('modal-qi-stage'); if(!sel) return; sel.innerHTML = '<option value="">اختر</option>'; Object.keys(stagesData).forEach(s => { if(gradeStatus[`stage_active_${s}`] !== false) addSelectOption(sel, s); }); syncChainDisabled(['modal-qi-stage', 'modal-qi-grade', 'modal-qi-branch', 'modal-qi-topic-select']); }
+        function populateQiModalGrades() { const st = document.getElementById('modal-qi-stage')?.value; const sel = document.getElementById('modal-qi-grade'); if(!sel) return; sel.innerHTML = '<option value="">اختر</option>'; if (st && stagesData[st]) stagesData[st].forEach(g => { if(gradeStatus[`${st}_${g}`] !== false) addSelectOption(sel, g); }); populateQiModalBranches(); }
+        function populateQiModalBranches() { const st = document.getElementById('modal-qi-stage')?.value; const gr = document.getElementById('modal-qi-grade')?.value; const sel = document.getElementById('modal-qi-branch'); if(!sel) return; sel.innerHTML = '<option value="">اختر</option>'; if (st && gr) branchesData.filter(b => b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage===st && tg.grade===gr)).forEach(b => addSelectOption(sel, b.branch)); populateQiModalTopics(); }
+        function populateQiModalTopics() { const st = document.getElementById('modal-qi-stage')?.value; const gr = document.getElementById('modal-qi-grade')?.value; const br = document.getElementById('modal-qi-branch')?.value; const sel = document.getElementById('modal-qi-topic-select'); if(!sel) return; sel.innerHTML = '<option value="">اختر</option>'; if (st && gr && br) topicsData.filter(t => t.active !== false && t.targetBranches && t.targetBranches.some(tb => tb.stage===st && tb.grade===gr && tb.branch===br)).forEach(t => addSelectOption(sel, t.topic)); else if (st && gr && !gradeHasActiveBranches(st, gr)) chainTopicPool(st, gr, '').forEach(t => addSelectOption(sel, t.topic)); syncChainDisabled(['modal-qi-stage', 'modal-qi-grade', 'modal-qi-branch', 'modal-qi-topic-select']); }
         
         function openQuickInfoModalForAdd() { 
             populateQiModalStages(); 
@@ -11913,11 +12195,19 @@ async function importSingleQuickInfoJson(event) {
             const sel = document.getElementById('modal-student-grade');
             if(!sel) return;
             sel.innerHTML = '<option value="">-- يرجى اختيار الصف التابع له --</option>';
+            // المفعّل فقط: مراحل وصفوف غير المفعّلة لا تظهر في القائمة
+            const seenGrades = new Set();
             Object.keys(stagesData).forEach(stage => {
+                if (gradeStatus[`stage_active_${stage}`] === false) return;
                 stagesData[stage].forEach(grade => {
+                    if (gradeStatus[`${stage}_${grade}`] === false || seenGrades.has(grade)) return;
+                    seenGrades.add(grade);
                     addSelectOption(sel, grade, undefined, selectedGrade === grade);
                 });
             });
+            // عند تعديل طالب قائم يبقى صفه الحالي ظاهراً ومختاراً حتى لو
+            // أُوقف تفعيله لاحقاً، فلا يضيع من حسابه عند الحفظ
+            if (selectedGrade && !seenGrades.has(selectedGrade)) addSelectOption(sel, selectedGrade, undefined, true);
         }
 
         let currentAdminStudentsPage = 1;
@@ -11929,8 +12219,13 @@ async function importSingleQuickInfoJson(event) {
             
             const gradeFilterSelect = document.getElementById('student-grade-filter');
             if (gradeFilterSelect && gradeFilterSelect.options.length <= 1) {
+                // المفعّل فقط: لا تظهر الصفوف غير المفعّلة ولا مراحلها الموقوفة
+                const seenFilterGrades = new Set();
                 Object.keys(stagesData).forEach(stage => {
+                    if (gradeStatus[`stage_active_${stage}`] === false) return;
                     stagesData[stage].forEach(grade => {
+                        if (gradeStatus[`${stage}_${grade}`] === false || seenFilterGrades.has(grade)) return;
+                        seenFilterGrades.add(grade);
                         addSelectOption(gradeFilterSelect, grade);
                     });
                 });
@@ -12179,7 +12474,7 @@ async function importSingleQuickInfoJson(event) {
 }
 
         // --- RECORDS ---
-        function populateRecAdminFilters() { const sel = document.getElementById('admin-rec-stage-filter'); const _prev_sel = sel.value; sel.innerHTML = '<option value="">الكل</option>'; Object.keys(stagesData).forEach(s => addSelectOption(sel, s)); restoreSelectValue(sel, _prev_sel); onAdminRecStageChange(); }
+        function populateRecAdminFilters() { const sel = document.getElementById('admin-rec-stage-filter'); if (!sel) return; const _prev_sel = sel.value; sel.innerHTML = '<option value="">الكل</option>'; Object.keys(stagesData).forEach(s => { if (gradeStatus[`stage_active_${s}`] !== false) addSelectOption(sel, s); }); restoreSelectValue(sel, _prev_sel); onAdminRecStageChange(); }
        // 💡 دالة تعبئة تبويب الاختبارات بالأساس (المرحلة) وتفعيل التتابع
 function populateAdminRecAdminFilters() {
     const stageSel = document.getElementById('admin-rec-stage-filter');
@@ -12200,7 +12495,7 @@ function onAdminRecStageChange() {
     const st = document.getElementById('admin-rec-stage-filter')?.value || ''; 
     const sel = document.getElementById('admin-rec-grade-filter'); 
     if (!sel) return;
-    const _prev_sel = sel.value; sel.innerHTML = '<option value="">الكل</option>'; 
+    sel.innerHTML = '<option value="">الكل</option>'; 
     if(st && typeof stagesData !== 'undefined' && stagesData[st]) {
         stagesData[st].forEach(g => {
             if (typeof gradeStatus === 'undefined' || gradeStatus[`${st}_${g}`] !== false) {
@@ -12208,7 +12503,7 @@ function onAdminRecStageChange() {
             }
         });
     }
-    restoreSelectValue(sel, _prev_sel); onAdminRecGradeChange(); 
+    onAdminRecGradeChange(); 
 }
 
 function onAdminRecGradeChange() { 
@@ -12216,13 +12511,13 @@ function onAdminRecGradeChange() {
     const gr = document.getElementById('admin-rec-grade-filter')?.value || ''; 
     const sel = document.getElementById('admin-rec-branch-filter'); 
     if (!sel) return;
-    const _prev_sel = sel.value; sel.innerHTML = '<option value="">الكل</option>'; 
+    sel.innerHTML = '<option value="">الكل</option>'; 
     if(st && gr && typeof branchesData !== 'undefined') {
         branchesData.filter(b => b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === st && tg.grade === gr)).forEach(b => {
             addSelectOption(sel, b.branch);
         });
     }
-    restoreSelectValue(sel, _prev_sel); onAdminRecBranchChange(); 
+    onAdminRecBranchChange(); 
 }
 
 function onAdminRecBranchChange() { 
@@ -12231,13 +12526,16 @@ function onAdminRecBranchChange() {
     const br = document.getElementById('admin-rec-branch-filter')?.value || ''; 
     const sel = document.getElementById('admin-rec-topic-filter'); 
     if (!sel) return;
-    const _prev_sel = sel.value; sel.innerHTML = '<option value="">الكل</option>'; 
+    sel.innerHTML = '<option value="">الكل</option>'; 
     if(st && gr && br && typeof topicsData !== 'undefined') {
         topicsData.filter(t => t.active !== false && t.targetBranches && t.targetBranches.some(tb => tb.stage === st && tb.grade === gr && tb.branch === br)).forEach(t => {
             addSelectOption(sel, t.topic);
         });
+    } else if (st && gr && !gradeHasActiveBranches(st, gr)) {
+        // لا فروع مفعّلة لهذا الصف: تُتخطّى خانة الفرع وتظهر موضوعات الصف المباشرة
+        chainTopicPool(st, gr, '').forEach(t => addSelectOption(sel, t.topic));
     }
-    restoreSelectValue(sel, _prev_sel); renderAdminRecordsTable(); 
+    syncChainDisabled(['admin-rec-stage-filter', 'admin-rec-grade-filter', 'admin-rec-branch-filter', 'admin-rec-topic-filter']); renderAdminRecordsTable(); 
 }
 
 let currentAdminRecordsTab = 'quizzes'; // 'quizzes' أو 'exams'
@@ -12294,7 +12592,7 @@ function onAdminRecExamStageChange() {
     const stage = document.getElementById('admin-recexam-stage-filter')?.value || '';
     const gradeSel = document.getElementById('admin-recexam-grade-filter');
     if (!gradeSel) return;
-    const _prev_gradeSel = gradeSel.value; gradeSel.innerHTML = '<option value="">الكل</option>';
+    gradeSel.innerHTML = '<option value="">الكل</option>';
     if (stage && typeof stagesData !== 'undefined' && stagesData[stage]) {
         stagesData[stage].forEach(grade => {
             if (typeof gradeStatus === 'undefined' || gradeStatus[`${stage}_${grade}`] !== false) {
@@ -12302,7 +12600,7 @@ function onAdminRecExamStageChange() {
             }
         });
     }
-    restoreSelectValue(gradeSel, _prev_gradeSel); renderAdminRecordsTable();
+    syncChainDisabled(['admin-recexam-stage-filter', 'admin-recexam-grade-filter']); renderAdminRecordsTable();
 }
 
 function getSafeRecordScoreAndPct(rec) {
@@ -14159,7 +14457,7 @@ function filterAdminMonthlyExamsByStage() {
     const stage = document.getElementById('filter-mexam-stage').value;
     const gradeSel = document.getElementById('filter-mexam-grade');
     if (!gradeSel) return;
-    const _prev_gradeSel = gradeSel.value; gradeSel.innerHTML = '<option value="">كل الصفوف</option>';
+    gradeSel.innerHTML = '<option value="">كل الصفوف</option>';
     if (stage && stagesData[stage]) {
         stagesData[stage].forEach(g => {
             if (gradeStatus[`${stage}_${g}`] !== false) {
@@ -14167,7 +14465,7 @@ function filterAdminMonthlyExamsByStage() {
             }
         });
     }
-    restoreSelectValue(gradeSel, _prev_gradeSel); renderAdminMonthlyExamsList();
+    syncChainDisabled(['filter-mexam-stage', 'filter-mexam-grade']); renderAdminMonthlyExamsList();
 }
 
 // متغيرات الترقيم لقائمة الامتحانات الشهرية
@@ -14410,8 +14708,11 @@ function populateMonthlyExamStages() {
                     if (gradeStatus[`${st}_${g}`] !== false) addSelectOption(gradeSel, g);
                 });
             }
+            syncChainDisabled(['mexam-stage-input', 'mexam-grade-input']);
         };
     }
+    syncChainDisabled(['filter-mexam-stage', 'filter-mexam-grade']);
+    syncChainDisabled(['mexam-stage-input', 'mexam-grade-input']);
 }
 
 // متغير لتتبع القسم النشط حالياً في نموذج إدارة الامتحان الشهري
@@ -16014,7 +16315,9 @@ function populateMonthlyExamFormDropdowns() {
                 }
             });
         }
+        syncChainDisabled(['mexam-stage-input', 'mexam-grade-input']);
     };
+    syncChainDisabled(['mexam-stage-input', 'mexam-grade-input']);
 }
 
 // 2. جسر ربط لضمان عمل زر "إضافة قسم جديد للامتحان" مع النظام الحديث
@@ -16932,6 +17235,72 @@ async function phase4RunSelfChecks() {
         });
         return 'البوابة بأربعة أقسام (شرح/تدريب على موضوع محدد بزر تدريب واحد بخصائص الاختبار كاملة ودرجته تُحفظ/شهرية/سجل) وكل قسم صفحة مستقلة بزر عودة لبوابة الطالب وأشرطة تقدم بشكل يختاره المعلم، وقسم الفقرات النصية ونوع العنصر العام محذوفان من الواجهة مع بقاء البيانات متوافقة، ورسائل المساعد مصنفة بخمسة تصنيفات مع أولوية وأرشفة وقوالب وتفعيل حساب بضغطة، وعبارة الترويسة واحدة بجوار زر الوضع المظلم وبنفس خط ولون وحجم عبارة اسم الأستاذ';
     });
+    run('صفحة «الفروع والموضوعات» الموحدة: شجرة وموضوع مشترك بين مرحلتين وإخفاء في صف دون الآخر ونقل بلا كسر', () => {
+        if (!document.getElementById('view-admin-taxonomy')) throw new Error('صفحة «الفروع والموضوعات» الموحدة مفقودة');
+        if (!document.querySelector('[onclick*="view-admin-taxonomy"]')) throw new Error('زر الصفحة الموحدة مفقود من لوحة الإدارة');
+        if (document.querySelectorAll('#view-admin-dashboard [onclick*="view-admin-branches"]').length || document.querySelectorAll('#view-admin-dashboard [onclick*="view-admin-topics"]').length) throw new Error('زرا الفروع والموضوعات المنفصلان ما زالا في لوحة الإدارة');
+        ['initTaxonomyPage', 'renderTaxonomyTree', 'renderTaxonomyPreview', 'taxApplyTopicMove', 'toggleTopicLinkVisibility', 'taxonomyVisibleTopics', 'taxonomyCollectWarnings', 'taxFilterGradeChange', 'taxFilterBranchChange', 'taxFillBranchSelect', 'taxFillTopicSelect', 'taxActiveStages', 'taxActiveGrades'].forEach(fn => { if (typeof window[fn] !== 'function') throw new Error('دالة الشجرة الموحدة غير موجودة: ' + fn); });
+        if (!document.getElementById('tax-search') || !document.getElementById('tax-filter-stage') || !document.getElementById('tax-filter-grade') || !document.getElementById('tax-filter-branch') || !document.getElementById('tax-filter-topic') || !document.getElementById('tax-filter-status') || !document.getElementById('taxonomy-preview')) throw new Error('بحث الشجرة أو فلاترها المتسلسلة أو معاينتها مفقودة');
+        // سلسلة فلاتر الشجرة: تبدأ معطّلة بعد المرحلة، وتنشط خانة بعد
+        // سابقتها فقط، وقوائمها لا تعرض إلا المفعّل — ثم تُعاد للكل.
+        populateTaxonomyFilters();
+        const txSt = document.getElementById('tax-filter-stage'), txGr = document.getElementById('tax-filter-grade'), txBr = document.getElementById('tax-filter-branch'), txTo = document.getElementById('tax-filter-topic');
+        // populateTaxonomyFilters تحفظ اختيار تصفية الشجرة الحالي للمستخدم،
+        // فيُصفَّر هنا صراحةً حتى يبدأ الفحص من الحالة الابتدائية دائماً ولا
+        // يفشل زوراً إن كان المعلم قد صفّى الشجرة قبل تشغيل الفحص الذاتي.
+        txSt.value = ''; taxFilterStageChange();
+        if (!txGr.disabled || !txBr.disabled || !txTo.disabled) throw new Error('سلسلة فلاتر الشجرة: الصف والفرع والموضوع يجب أن تبدأ معطّلة قبل اختيار المرحلة');
+        if (Array.from(txSt.options).some(o => o.value && taxActiveStages().indexOf(o.value) === -1)) throw new Error('قائمة مراحل تصفية الشجرة تعرض مرحلة مخفية');
+        txSt.value = 'ثانوية'; taxFilterStageChange();
+        if (txGr.disabled) throw new Error('سلسلة فلاتر الشجرة: الصف لم ينشط بعد اختيار المرحلة');
+        if (!txBr.disabled || !txTo.disabled) throw new Error('سلسلة فلاتر الشجرة: الفرع أو الموضوع نشط قبل اختيار الصف');
+        if (Array.from(txGr.options).some(o => o.value && taxActiveGrades('ثانوية').indexOf(o.value) === -1)) throw new Error('قائمة صفوف تصفية الشجرة تعرض صفاً مخفياً');
+        const txGVal = txGr.options.length > 1 ? txGr.options[1].value : '';
+        if (txGVal) {
+            txGr.value = txGVal; taxFilterGradeChange();
+            if (txBr.disabled) throw new Error('سلسلة فلاتر الشجرة: الفرع لم ينشط بعد اختيار الصف');
+            if (Array.from(txBr.options).some(o => o.value && !branchesData.some(b => b.branch === o.value && b.active !== false))) throw new Error('قائمة فروع تصفية الشجرة تعرض فرعاً مخفياً');
+            if (!gradeHasActiveBranches('ثانوية', txGVal)) {
+                if (txTo.disabled) throw new Error('سلسلة فلاتر الشجرة: الموضوع لم ينشط بعد الصف رغم غياب فروع مفعّلة (تخطّي الفرع)');
+                if (Array.from(txTo.options).some(o => o.value && chainTopicPool('ثانوية', txGVal, '').every(t => t.topic !== o.value))) throw new Error('قائمة موضوعات تصفية الشجرة (تخطّي الفرع) تعرض موضوعاً غير مرتبط بالصف مباشرة أو مخفياً');
+            }
+        }
+        txSt.value = ''; taxFilterStageChange();
+        if (!txGr.disabled || txGr.value || txBr.value || txTo.value) throw new Error('سلسلة فلاتر الشجرة: إعادة المرحلة إلى «الكل» لم تصفّر ما بعدها أو لم تعطّله');
+        // موضوع مشترك مؤقت: عنصر واحد مرتبط بصفين في مرحلتين مختلفتين،
+        // مخفي في أحدهما فقط — يُبنى ويُفحص ثم يُزال دون لمس البيانات.
+        const gA = (stagesData['ثانوية'] || [])[0]; const gB = (stagesData['إعدادية'] || [])[0];
+        if (!gA || !gB) throw new Error('لا توجد صفوف في مرحلتين مختلفتين لبناء فحص الموضوع المشترك');
+        const tempTopic = { topic: '__موضوع فحص مشترك__', active: true, targetBranches: [
+            { stage: 'ثانوية', grade: gA, branch: 'النحو', active: true },
+            { stage: 'إعدادية', grade: gB, branch: '', active: false }
+        ] };
+        const tempQ = { stage: 'ثانوية', grade: gA, branch: 'النحو', topic: '__موضوع فحص مشترك__', q: 'سؤال فحص النقل؟', opts: ['أ', 'ب'], ans: 'أ', active: true };
+        topicsData.push(tempTopic); questionBank.push(tempQ);
+        try {
+            if (!taxonomyIsShared(tempTopic) || taxonomySharedGrades(tempTopic).length !== 2) throw new Error('الموضوع المرتبط بصفين في مرحلتين لم يُكتشف كمشترك');
+            if (!topicLinkVisible(tempTopic, tempTopic.targetBranches[0])) throw new Error('رابط الصف الأول يجب أن يكون ظاهراً');
+            if (topicLinkVisible(tempTopic, tempTopic.targetBranches[1])) throw new Error('رابط الصف الثاني المخفي ظهر رغم إخفائه في صفه فقط');
+            if (taxonomyVisibleTopics('ثانوية', gA, 'النحو').indexOf(tempTopic) === -1) throw new Error('الموضوع المشترك لا يظهر في صفه الأول');
+            if (taxonomyVisibleTopics('إعدادية', gB, '').indexOf(tempTopic) !== -1) throw new Error('الموضوع المخفي في الصف الثاني ظهر لطالبه');
+            if (chainTopicPool('ثانوية', gA, 'النحو').indexOf(tempTopic) === -1) throw new Error('سلسلة قوائم الطالب لا تعرض الموضوع المشترك في صفه الظاهر');
+            if (chainTopicPool('إعدادية', gB, '').indexOf(tempTopic) !== -1) throw new Error('سلسلة قوائم الطالب تعرض موضوعاً مخفياً في هذا الصف');
+            const cA = taxonomyCounts('ثانوية', gA, 'النحو', '__موضوع فحص مشترك__');
+            const cB = taxonomyCounts('إعدادية', gB, '', '__موضوع فحص مشترك__');
+            if (cA.qs !== 1 || cB.qs !== 0) throw new Error('أسئلة الموضوع المشترك غير مرتبطة بالصف: صف أول ' + cA.qs + ' وصف ثانٍ ' + cB.qs);
+            // النقل من فرع إلى الصف مباشرة ينقل السؤال معه ولا يكسره
+            const tIdx = topicsData.indexOf(tempTopic);
+            const res = taxApplyTopicMove(tIdx, 0, { stage: 'ثانوية', grade: gA, branch: '' });
+            if (!res || res.questions !== 1) throw new Error('نقل الموضوع لم ينقل سؤاله معه');
+            if (tempQ.branch !== '' || tempTopic.targetBranches[0].branch !== '') throw new Error('رابط الموضوع أو سؤاله لم ينتقل إلى الصف مباشرة');
+            if (taxonomyVisibleTopics('ثانوية', gA, '').indexOf(tempTopic) === -1) throw new Error('الموضوع المنقول للصف مباشرة لا يظهر في مجموعة الصف المباشرة');
+        } finally {
+            const qi = questionBank.indexOf(tempQ); if (qi !== -1) questionBank.splice(qi, 1);
+            const ti = topicsData.indexOf(tempTopic); if (ti !== -1) topicsData.splice(ti, 1);
+        }
+        if (topicsData.some(t => t.topic === '__موضوع فحص مشترك__') || questionBank.some(q => q.topic === '__موضوع فحص مشترك__')) throw new Error('بقيت آثار لعناصر الفحص المؤقتة في البيانات');
+        return 'الصفحة الموحدة وزرها الواحد موجودان والصفحتان القديمتان تعملان من داخلها، وفلاترها متسلسلة (مرحلة ← صف ← فرع ← موضوع) تبدأ من «الكل» ولا تنشط خانة إلا بعد سابقتها وتُصفّر ما بعدها عند التغيير ولا تعرض إلا المفعّل، وتتخطى الفرع إلى موضوعات الصف المباشرة عند غياب فروع مفعّلة، وموضوع واحد ارتبط بصفين في مرحلتين مختلفتين وظهر مشتركاً، وأُخفي في صف فبقي ظاهراً في الآخر بأسئلته الخاصة بكل صف، ونُقل رابطه للصف مباشرة فانتقل سؤاله معه، ونُظّفت عناصر الفحص كلها';
+    });
     const passed = results.filter(r => r.ok).length;
     safeLocalSet(P4_CHECK_KEY, JSON.stringify({ at: new Date().toISOString(), passed, total: results.length, results }));
     p4Audit('فحص ذاتي شامل', 'ناجح ' + passed + ' من ' + results.length);
@@ -17189,6 +17558,7 @@ function populateRegStages() {
         const opt = document.createElement('option'); opt.value = stage; opt.textContent = stage; stageSel.appendChild(opt);
     });
     if (prev) { stageSel.value = prev; onRegStageChange(); }
+    syncChainDisabled(['reg-stage-select', 'reg-grade-select']);
 }
 function onRegStageChange() {
     const stage = document.getElementById('reg-stage-select').value;
@@ -17207,6 +17577,7 @@ function onRegStageChange() {
     } else {
         gradeSel.classList.add('hidden');
     }
+    syncChainDisabled(['reg-stage-select', 'reg-grade-select']);
 }
 function onRegGradeChange() {
     const grade = document.getElementById('reg-grade-select').value;
@@ -18061,6 +18432,318 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(refreshAssistantFabVisibility, 2000);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && _assistantPanelOpen) toggleAssistantPanel(false); });
 });
+</script>
+<script>
+/* ===== صفحة «الفروع والموضوعات» الموحدة (الإصدار 20) =====
+   شجرة واحدة: مرحلة ← صف ← فرع ← موضوعاته، وموضوعات الصف المباشرة في
+   مجموعة مستقلة. الموضوع المشترك: عنصر واحد في topicsData له روابط
+   (targetBranches) في أكثر من صف/مرحلة، ولكل رابط حالة تفعيل مستقلة
+   (tb.active) فإخفاؤه في صف لا يؤثر في صفوفه الأخرى. الأسئلة والبطاقات
+   والفقرات مفتاحها (المرحلة، الصف، الفرع، الموضوع) فتبقى لكل صف أسئلته. */
+function topicLinkVisible(t, tb) { return !!t && t.active !== false && !!tb && tb.active !== false; }
+function taxonomySharedGrades(t) { const seen = {}; ((t && t.targetBranches) || []).forEach(tb => { seen[tb.stage + '|' + tb.grade] = true; }); return Object.keys(seen); }
+function taxonomyIsShared(t) { return taxonomySharedGrades(t).length > 1; }
+function taxonomyVisibleTopics(stage, grade, branch) {
+    const out = [];
+    (typeof topicsData !== 'undefined' ? topicsData : []).forEach(t => { ((t && t.targetBranches) || []).forEach(tb => { if (tb.stage === stage && tb.grade === grade && (tb.branch || '') === (branch || '') && topicLinkVisible(t, tb)) out.push(t); }); });
+    return out;
+}
+let _taxonomyMigrated = false;
+function ensureTaxonomyMigration() {
+    if (_taxonomyMigrated) return; _taxonomyMigrated = true;
+    try {
+        if (localStorage.getItem('platform_taxonomy_links_v1')) return;
+        // نسخة احتياطية محلية قبل أي تحويل بنية، ثم تطبيع غير مدمّر:
+        // فرع غير معرّف في رابط قديم يعني ارتباطاً مباشراً بالصف.
+        if (typeof phase4SnapshotLocal === 'function') phase4SnapshotLocal('قبل ترحيل روابط الفروع والموضوعات الموحدة');
+        (typeof topicsData !== 'undefined' ? topicsData : []).forEach(t => { ((t && t.targetBranches) || []).forEach(tb => { if (tb.branch === undefined || tb.branch === null) tb.branch = ''; }); });
+        localStorage.setItem('platform_taxonomy_links_v1', new Date().toISOString());
+        if (typeof p4Audit === 'function') p4Audit('ترحيل روابط الموضوعات الموحدة', 'طُبّعت روابط الموضوعات (فرع فارغ = ارتباط مباشر بالصف) دون حذف أو تكرار، بعد نسخة احتياطية محلية.');
+    } catch (e) { console.warn('ensureTaxonomyMigration', e); }
+}
+function taxonomyCounts(stage, grade, branch, topic) {
+    const qs = (typeof questionBank !== 'undefined' ? questionBank : []).filter(q => q && q.stage === stage && q.grade === grade && (q.branch || '') === (branch || '') && q.topic === topic).length;
+    const cards = (typeof quickInfoList !== 'undefined' ? quickInfoList : []).filter(qi => qi && qi.stage === stage && qi.grade === grade && (qi.branch || '') === (branch || '') && qi.topic === topic).length;
+    return { qs, cards };
+}
+function taxonomyCollectWarnings() {
+    const warnings = [];
+    const linkKeys = {};
+    (typeof topicsData !== 'undefined' ? topicsData : []).forEach(t => { ((t && t.targetBranches) || []).forEach(tb => { const k = [tb.stage, tb.grade, tb.branch || '', t.topic].join('|'); linkKeys[k] = (linkKeys[k] || 0) + 1; }); });
+    Object.keys(linkKeys).forEach(k => { if (linkKeys[k] > 1) { const p = k.split('|'); warnings.push('اسم موضوع مكرر في الصف نفسه: «' + p[3] + '» (' + p[0] + ' ➔ ' + p[1] + (p[2] ? ' ➔ ' + p[2] : ' ➔ مرتبط بالصف مباشرة') + ') ظهر ' + linkKeys[k] + ' مرات — وحّده في موضوع واحد واربطه بالصفوف من نافذة تعديله.'); } });
+    (typeof topicsData !== 'undefined' ? topicsData : []).forEach(t => { ((t && t.targetBranches) || []).forEach(tb => { const c = taxonomyCounts(tb.stage, tb.grade, tb.branch || '', t.topic); const where = '«' + t.topic + '» في ' + tb.grade + (tb.branch ? ' (' + tb.branch + ')' : ' (مرتبط بالصف مباشرة)'); if (!c.qs) warnings.push('موضوع بلا أسئلة: ' + where + '.'); if (!c.cards) warnings.push('موضوع بلا بطاقات شرح: ' + where + '.'); }); });
+    return warnings;
+}
+/* فلاتر الشجرة المتسلسلة (كما في بقية الأقسام): تبدأ من «الكل» في
+   المرحلة، ولا تنشط خانة إلا بعد تحديد ما قبلها، وتغيير أي خانة
+   يصفّر ما بعدها، ولا يظهر في قوائم التصفية إلا المفعّل فقط
+   (مرحلة وصفاً وفرعاً وموضوعاً). وإن لم توجد فروع مفعّلة للصف
+   تُتخطّى خانة الفرع فتنشط خانة الموضوع بعد الصف مباشرة وتعرض
+   الموضوعات المفعّلة المرتبطة بالصف مباشرة دون فرع فقط. */
+function taxActiveStages() { return Object.keys(stagesData).filter(s => typeof gradeStatus === 'undefined' || gradeStatus['stage_active_' + s] !== false); }
+function taxActiveGrades(stage) { return ((stage && stagesData[stage]) || []).filter(g => typeof gradeStatus === 'undefined' || gradeStatus[stage + '_' + g] !== false); }
+function taxFillGradeSelect(id, stage, prev, keepFirst) {
+    const sel = document.getElementById(id); if (!sel) return;
+    const isFilter = id === 'tax-filter-grade';
+    sel.innerHTML = '<option value="">' + (isFilter ? 'الكل' : 'اختر الصف') + '</option>';
+    if (stage) taxActiveGrades(stage).forEach(g => addSelectOption(sel, g));
+    if (prev && taxActiveGrades(stage).indexOf(prev) !== -1) sel.value = prev;
+    else if (keepFirst && stage) { const gs = taxActiveGrades(stage); if (gs.length) sel.value = gs[0]; }
+}
+function taxFillBranchSelect() {
+    const stage = (document.getElementById('tax-filter-stage') || {}).value || '';
+    const grade = (document.getElementById('tax-filter-grade') || {}).value || '';
+    const sel = document.getElementById('tax-filter-branch'); if (!sel) return;
+    sel.innerHTML = '<option value="">الكل</option>';
+    if (stage && grade && typeof branchesData !== 'undefined') branchesData.filter(b => b && b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === stage && tg.grade === grade)).forEach(b => addSelectOption(sel, b.branch));
+    taxFillTopicSelect();
+}
+function taxFillTopicSelect() {
+    const stage = (document.getElementById('tax-filter-stage') || {}).value || '';
+    const grade = (document.getElementById('tax-filter-grade') || {}).value || '';
+    const branch = (document.getElementById('tax-filter-branch') || {}).value || '';
+    const sel = document.getElementById('tax-filter-topic'); if (!sel) return;
+    sel.innerHTML = '<option value="">الكل</option>';
+    let pool = [];
+    if (stage && grade && branch) pool = chainTopicPool(stage, grade, branch);
+    else if (stage && grade && !gradeHasActiveBranches(stage, grade)) pool = chainTopicPool(stage, grade, '');
+    pool.forEach(t => addSelectOption(sel, t.topic));
+    if (typeof syncChainDisabled === 'function') syncChainDisabled(['tax-filter-stage', 'tax-filter-grade', 'tax-filter-branch', 'tax-filter-topic']);
+}
+function populateTaxonomyFilters() {
+    const stageSel = document.getElementById('tax-filter-stage'); if (!stageSel) return;
+    const prevS = stageSel.value; const prevG = (document.getElementById('tax-filter-grade') || {}).value || '';
+    stageSel.innerHTML = '<option value="">الكل</option>';
+    taxActiveStages().forEach(s => addSelectOption(stageSel, s));
+    stageSel.value = (prevS && taxActiveStages().indexOf(prevS) !== -1) ? prevS : '';
+    taxFillGradeSelect('tax-filter-grade', stageSel.value, prevG, false);
+    taxFillBranchSelect();
+    const pStage = document.getElementById('tax-preview-stage'); if (!pStage) return;
+    const prevPS = pStage.value;
+    pStage.innerHTML = '<option value="">اختر المرحلة</option>';
+    taxActiveStages().forEach(s => addSelectOption(pStage, s));
+    if (prevPS && taxActiveStages().indexOf(prevPS) !== -1) pStage.value = prevPS; else { const first = taxActiveStages()[0]; if (first) pStage.value = first; }
+    taxFillGradeSelect('tax-preview-grade', pStage.value, '', true);
+    if (typeof syncChainDisabled === 'function') syncChainDisabled(['tax-preview-stage', 'tax-preview-grade']);
+}
+function taxFilterStageChange() { taxFillGradeSelect('tax-filter-grade', document.getElementById('tax-filter-stage').value, '', false); taxFillBranchSelect(); renderTaxonomyTree(); }
+function taxFilterGradeChange() { taxFillBranchSelect(); renderTaxonomyTree(); }
+function taxFilterBranchChange() { taxFillTopicSelect(); renderTaxonomyTree(); }
+function taxPreviewStageChange() { taxFillGradeSelect('tax-preview-grade', document.getElementById('tax-preview-stage').value, '', true); if (typeof syncChainDisabled === 'function') syncChainDisabled(['tax-preview-stage', 'tax-preview-grade']); renderTaxonomyPreview(); }
+function initTaxonomyPage() { ensureTaxonomyMigration(); populateTaxonomyFilters(); renderTaxonomyTree(); renderTaxonomyPreview(); }
+function renderTaxonomyTreeSoon() { setTimeout(() => { try { renderTaxonomyTree(); } catch (e) {} }, 400); }
+function taxBtn(cls, icon, label, onclick, title) {
+    return '<button type="button" onclick="' + onclick + '" class="' + cls + ' px-2 py-1 rounded text-xs font-bold" title="' + escapeHTML(title || label) + '"><i class="fa-solid ' + icon + '"></i> ' + escapeHTML(label) + '</button>';
+}
+function renderTaxonomyTree() {
+    const container = document.getElementById('taxonomy-tree'); if (!container) return;
+    const warnBox = document.getElementById('taxonomy-warnings');
+    const warnings = taxonomyCollectWarnings();
+    if (warnBox) warnBox.innerHTML = warnings.length ? warnings.map(w => '<div class="flex items-start gap-2 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 text-xs font-bold text-amber-900"><i class="fa-solid fa-triangle-exclamation mt-0.5"></i><span>' + escapeHTML(w) + '</span></div>').join('') : '<div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 text-xs font-bold text-emerald-900"><i class="fa-solid fa-circle-check"></i><span>لا تنبيهات: لا أسماء مكررة في صف واحد، ولكل موضوع أسئلة وبطاقات شرح في صفوفه المرتبطة.</span></div>';
+    const q = ((document.getElementById('tax-search') || {}).value || '').trim();
+    const fStage = (document.getElementById('tax-filter-stage') || {}).value || '';
+    const fGrade = (document.getElementById('tax-filter-grade') || {}).value || '';
+    const fBranch = (document.getElementById('tax-filter-branch') || {}).value || '';
+    const fTopic = (document.getElementById('tax-filter-topic') || {}).value || '';
+    const fStatus = (document.getElementById('tax-filter-status') || {}).value || '';
+    const restrictive = !!(q || fStatus || fGrade || fBranch || fTopic);
+    const matchQ = name => !q || String(name || '').indexOf(q) !== -1;
+    const statusOk = active => !fStatus || (fStatus === 'active' ? active : !active);
+    let html = '';
+    Object.keys(stagesData).forEach(stage => {
+        if (fStage && stage !== fStage) return;
+        let stageHtml = '';
+        (stagesData[stage] || []).forEach(grade => {
+            if (fGrade && grade !== fGrade) return;
+            // فروع هذا الصف
+            let branchesHtml = '';
+            branchesData.forEach((b, bIdx) => {
+                if (!b.targetGrades || !b.targetGrades.some(tg => tg.stage === stage && tg.grade === grade)) return;
+                if (fBranch && b.branch !== fBranch) return;
+                const bActive = b.active !== false;
+                // موضوعات هذا الفرع في هذا الصف
+                let topicsHtml = '';
+                topicsData.forEach((t, tIdx) => {
+                    (t.targetBranches || []).forEach((tb, lIdx) => {
+                        if (!(tb.stage === stage && tb.grade === grade && (tb.branch || '') === b.branch)) return;
+                        if (fTopic && t.topic !== fTopic) return;
+                        const linkActive = topicLinkVisible(t, tb);
+                        if (!statusOk(linkActive)) return;
+                        if (q && !matchQ(t.topic) && !matchQ(b.branch)) return;
+                        topicsHtml += taxonomyTopicNodeHtml(t, tIdx, tb, lIdx, stage, grade);
+                    });
+                });
+                if (!statusOk(bActive) && !topicsHtml) return;
+                if (q && !matchQ(b.branch) && !topicsHtml) return;
+                if (fTopic && !topicsHtml) return;
+                const bTopicsCount = topicsData.filter(t => (t.targetBranches || []).some(tb => tb.stage === stage && tb.grade === grade && (tb.branch || '') === b.branch)).length;
+                branchesHtml += '<div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3 space-y-2">' +
+                    '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                    '<div class="flex items-center gap-2 flex-wrap"><button type="button" onclick="taxToggleBranch(' + bIdx + ')" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ' + (bActive ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200 text-slate-500') + '">' + (bActive ? '<i class="fa-solid fa-eye"></i> مفعل' : '<i class="fa-solid fa-eye-slash"></i> مخفي') + '</button>' +
+                    '<span class="font-black text-indigo-950 text-sm"><i class="fa-solid fa-code-branch text-indigo-500"></i> ' + escapeHTML(b.branch) + '</span>' +
+                    '<span class="bg-white border border-indigo-200 text-indigo-900 px-2 py-0.5 rounded-md font-bold text-[10px]">' + bTopicsCount + ' موضوع</span></div>' +
+                    '<div class="flex gap-1 flex-wrap">' +
+                    taxBtn('bg-emerald-600 text-white', 'fa-plus', 'إضافة موضوع', 'openTaxonomyTopicAdd(' + jsStringArg(stage) + ',' + jsStringArg(grade) + ',' + jsStringArg(b.branch) + ')', 'إضافة موضوع داخل هذا الفرع لهذا الصف') +
+                    taxBtn('bg-slate-200 hover:bg-slate-300 text-slate-700', 'fa-arrow-up', 'رفع', 'taxMoveBranch(' + bIdx + ',-1)', 'رفع الفرع في الترتيب') +
+                    taxBtn('bg-slate-200 hover:bg-slate-300 text-slate-700', 'fa-arrow-down', 'خفض', 'taxMoveBranch(' + bIdx + ',1)', 'خفض الفرع في الترتيب') +
+                    taxBtn('bg-indigo-500 text-white', 'fa-copy', 'تكرار', 'taxDuplicateBranch(' + bIdx + ')', 'تكرار الفرع') +
+                    taxBtn('bg-amber-500 text-white', 'fa-pen', 'تعديل', 'openEditBranchModal(' + bIdx + ')', 'تعديل الفرع وصفوفه') +
+                    taxBtn('bg-rose-500 text-white', 'fa-trash', 'حذف', 'taxDeleteBranch(' + bIdx + ')', 'حذف الفرع') +
+                    '</div></div>' +
+                    (topicsHtml || '<p class="text-slate-400 text-xs">لا توجد موضوعات في هذا الفرع لهذا الصف بعد.</p>') +
+                    '</div>';
+            });
+            // موضوعات مرتبطة بالصف مباشرة
+            let directHtml = '';
+            topicsData.forEach((t, tIdx) => {
+                (t.targetBranches || []).forEach((tb, lIdx) => {
+                    if (!(tb.stage === stage && tb.grade === grade && !(tb.branch || ''))) return;
+                    if (fBranch) return;
+                    if (fTopic && t.topic !== fTopic) return;
+                    const linkActive = topicLinkVisible(t, tb);
+                    if (!statusOk(linkActive)) return;
+                    if (q && !matchQ(t.topic)) return;
+                    directHtml += taxonomyTopicNodeHtml(t, tIdx, tb, lIdx, stage, grade);
+                });
+            });
+            const directBlock = (directHtml || (!fBranch && !fTopic)) ? '<div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 space-y-2"><div class="flex items-center gap-2"><span class="font-black text-amber-950 text-sm"><i class="fa-solid fa-link text-amber-600"></i> موضوعات مرتبطة بالصف مباشرة (دون فرع)</span></div>' + (directHtml || '<p class="text-slate-400 text-xs">لا توجد موضوعات مرتبطة بهذا الصف مباشرة.</p>') + '</div>' : '';
+            if (restrictive && !branchesHtml && !directHtml) return;
+            stageHtml += '<div class="bg-white border-2 border-slate-200 rounded-2xl p-4 space-y-3">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2"><span class="font-black text-slate-900">' + escapeHTML(stage) + ' ➔ ' + escapeHTML(grade) + '</span>' +
+                '<div class="flex gap-1 flex-wrap">' +
+                taxBtn('bg-indigo-600 text-white', 'fa-code-branch', 'إضافة فرع لهذا الصف', 'openTaxonomyBranchAdd(' + jsStringArg(stage) + ',' + jsStringArg(grade) + ')', 'إضافة فرع مرتبط بهذا الصف') +
+                taxBtn('bg-emerald-600 text-white', 'fa-book', 'إضافة موضوع لهذا الصف', 'openTaxonomyTopicAdd(' + jsStringArg(stage) + ',' + jsStringArg(grade) + ',' + jsStringArg('') + ')', 'إضافة موضوع مرتبط بهذا الصف (بفرع أو مباشرة من نافذة الموضوع)') +
+                '</div></div>' +
+                (branchesHtml || (fBranch || fTopic ? '' : '<p class="text-slate-400 text-xs">لا توجد فروع مرتبطة بهذا الصف.</p>')) + directBlock + '</div>';
+        });
+        if (stageHtml) html += stageHtml;
+    });
+    container.innerHTML = html || '<p class="text-slate-400 text-xs text-center py-4">لا توجد عناصر مطابقة للبحث أو التصفية الحالية.</p>';
+}
+function taxonomyTopicNodeHtml(t, tIdx, tb, lIdx, stage, grade) {
+    const c = taxonomyCounts(stage, grade, tb.branch || '', t.topic);
+    const shared = taxonomyIsShared(t);
+    const linkActive = topicLinkVisible(t, tb);
+    const statusBadge = t.active === false
+        ? '<span class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-slate-200 text-slate-500"><i class="fa-solid fa-eye-slash"></i> مخفي (الموضوع كله)</span>'
+        : (tb.active === false
+            ? '<span class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-rose-100 text-rose-800"><i class="fa-solid fa-eye-slash"></i> مخفي في هذا الصف فقط</span>'
+            : '<span class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-eye"></i> مفعّل في هذا الصف</span>');
+    const sharedBadge = shared ? '<span class="bg-purple-100 text-purple-900 border border-purple-300 px-2 py-0.5 rounded-md font-black text-[10px]" title="يظهر أيضاً في: ' + escapeHTML(taxonomySharedGrades(t).map(k => k.split('|').join(' ➔ ')).join('، ')) + '"><i class="fa-solid fa-share-nodes"></i> موضوع مشترك</span>' : '';
+    const warn = (!c.qs || !c.cards) ? '<span class="bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-md font-bold text-[10px]"><i class="fa-solid fa-triangle-exclamation"></i> ' + (!c.qs ? 'بلا أسئلة' : '') + (!c.qs && !c.cards ? ' و' : '') + (!c.cards ? 'بلا شرح' : '') + '</span>' : '';
+    return '<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-white p-3 rounded-xl border text-xs shadow-sm gap-2">' +
+        '<div class="flex flex-col gap-1.5 flex-grow"><div class="flex items-center gap-2 flex-wrap">' + statusBadge + '<span class="font-black text-emerald-950 text-sm">' + escapeHTML(t.topic) + '</span>' + sharedBadge + warn + '</div>' +
+        '<div class="flex flex-wrap gap-1"><span class="bg-sky-50 text-sky-900 px-2 py-0.5 rounded-md font-bold text-[10px] border border-sky-200"><i class="fa-solid fa-clipboard-question"></i> أسئلة هذا الصف: ' + c.qs + '</span><span class="bg-purple-50 text-purple-900 px-2 py-0.5 rounded-md font-bold text-[10px] border border-purple-200"><i class="fa-solid fa-lightbulb"></i> بطاقات شرح هذا الصف: ' + c.cards + '</span></div></div>' +
+        '<div class="flex gap-1 items-center shrink-0 self-end sm:self-center flex-wrap">' +
+        taxBtn('bg-slate-200 hover:bg-slate-300 text-slate-700', 'fa-arrow-up', 'رفع', 'taxMoveTopic(' + tIdx + ',-1)', 'رفع الموضوع في الترتيب') +
+        taxBtn('bg-slate-200 hover:bg-slate-300 text-slate-700', 'fa-arrow-down', 'خفض', 'taxMoveTopic(' + tIdx + ',1)', 'خفض الموضوع في الترتيب') +
+        taxBtn('bg-sky-600 text-white', 'fa-right-left', 'نقل', 'openTopicMoveModal(' + tIdx + ',' + lIdx + ')', 'نقل هذا الرابط إلى فرع آخر أو إلى الصف مباشرة') +
+        taxBtn(tb.active === false ? 'bg-emerald-500 text-white' : 'bg-slate-500 text-white', tb.active === false ? 'fa-eye' : 'fa-eye-slash', tb.active === false ? 'إظهار هنا' : 'إخفاء هنا', 'toggleTopicLinkVisibility(' + tIdx + ',' + lIdx + ')', 'تفعيل أو إخفاء الموضوع في هذا الصف فقط دون بقية صفوفه') +
+        taxBtn('bg-indigo-500 text-white', 'fa-copy', 'تكرار', 'taxDuplicateTopic(' + tIdx + ')', 'تكرار الموضوع') +
+        taxBtn('bg-amber-500 text-white', 'fa-pen', 'تعديل', 'openEditTopicModal(' + tIdx + ')', 'تعديل الموضوع وارتباطاته كلها') +
+        taxBtn('bg-rose-500 text-white', 'fa-trash', 'حذف', 'taxDeleteTopic(' + tIdx + ')', 'حذف الموضوع من كل صفوفه') +
+        '</div></div>';
+}
+function taxToggleBranch(idx) { toggleBranchVisibility(idx); renderTaxonomyTree(); }
+async function taxDeleteBranch(idx) { await deleteBranch(idx); renderTaxonomyTree(); }
+function taxDuplicateBranch(idx) { duplicateBranch(idx); renderTaxonomyTree(); }
+function taxMoveBranch(idx, dir) { const j = idx + dir; if (j < 0 || j >= branchesData.length) return; const tmp = branchesData[idx]; branchesData[idx] = branchesData[j]; branchesData[j] = tmp; saveState(); renderTaxonomyTree(); }
+function taxMoveTopic(idx, dir) { const j = idx + dir; if (j < 0 || j >= topicsData.length) return; const tmp = topicsData[idx]; topicsData[idx] = topicsData[j]; topicsData[j] = tmp; saveState(); renderTaxonomyTree(); }
+function taxDuplicateTopic(idx) { duplicateTopic(idx); renderTaxonomyTree(); }
+async function taxDeleteTopic(idx) { await deleteTopic(idx); renderTaxonomyTree(); }
+function toggleTopicLinkVisibility(tIdx, lIdx) {
+    const t = topicsData[tIdx]; if (!t || !t.targetBranches || !t.targetBranches[lIdx]) return;
+    const tb = t.targetBranches[lIdx];
+    tb.active = tb.active === false ? true : false;
+    saveState(); renderTaxonomyTree();
+    try { renderAdminTopicsList(); } catch (e) {}
+    showPlatformToast(tb.active ? 'أصبح الموضوع ظاهراً في هذا الصف فقط، ولم يتغير شيء في صفوفه الأخرى.' : 'أصبح الموضوع مخفياً في هذا الصف فقط، وبقي ظاهراً في صفوفه الأخرى.');
+}
+function openTaxonomyBranchAdd(stage, grade) {
+    openBranchModalForAdd();
+    document.querySelectorAll('.branch-grade-cb').forEach(cb => { if (cb.value === stage + '___' + grade) cb.checked = true; });
+}
+function openTaxonomyTopicAdd(stage, grade, branch) {
+    openTopicModalForAdd();
+    const want = stage + '___' + grade + '___' + (branch || '');
+    document.querySelectorAll('.topic-branch-cb').forEach(cb => { if (cb.value === want) cb.checked = true; });
+}
+/* نقل رابط موضوع: ينتقل الرابط وتنتقل معه أسئلته وبطاقاته وفقراته
+   المرتبطة بالموضع القديم نفسه، فلا ينكسر أي ربط. */
+function taxApplyTopicMove(tIdx, lIdx, target) {
+    const t = topicsData[tIdx]; if (!t || !t.targetBranches || !t.targetBranches[lIdx]) return null;
+    const old = Object.assign({}, t.targetBranches[lIdx]);
+    const oldBranch = old.branch || '';
+    const moved = { stage: target.stage, grade: target.grade, branch: target.branch || '', active: old.active !== false };
+    const dupIdx = t.targetBranches.findIndex((tb, i) => i !== lIdx && tb.stage === moved.stage && tb.grade === moved.grade && (tb.branch || '') === moved.branch);
+    if (dupIdx >= 0) t.targetBranches.splice(lIdx, 1); else t.targetBranches[lIdx] = moved;
+    const res = { questions: 0, cards: 0, passages: 0 };
+    const match = it => it && it.stage === old.stage && it.grade === old.grade && (it.branch || '') === oldBranch && it.topic === t.topic;
+    (typeof questionBank !== 'undefined' ? questionBank : []).forEach(q => { if (match(q)) { q.stage = moved.stage; q.grade = moved.grade; q.branch = moved.branch; res.questions++; } });
+    (typeof quickInfoList !== 'undefined' ? quickInfoList : []).forEach(qi => { if (match(qi)) { qi.stage = moved.stage; qi.grade = moved.grade; qi.branch = moved.branch; res.cards++; } });
+    (typeof passagesBank !== 'undefined' ? passagesBank : []).forEach(p => { if (match(p)) { p.stage = moved.stage; p.grade = moved.grade; p.branch = moved.branch; res.passages++; } });
+    return res;
+}
+function openTopicMoveModal(tIdx, lIdx) {
+    const t = topicsData[tIdx]; if (!t || !t.targetBranches || !t.targetBranches[lIdx]) return;
+    const tb = t.targetBranches[lIdx];
+    document.getElementById('move-topic-index').value = tIdx;
+    document.getElementById('move-topic-link-index').value = lIdx;
+    document.getElementById('move-topic-summary').textContent = 'الموضوع: «' + t.topic + '» — موضعه الحالي: ' + tb.stage + ' ➔ ' + tb.grade + ' ➔ ' + (tb.branch || 'مرتبط بالصف مباشرة (دون فرع)');
+    const stageSel = document.getElementById('move-topic-stage'); stageSel.innerHTML = '';
+    Object.keys(stagesData).forEach(s => addSelectOption(stageSel, s));
+    stageSel.value = tb.stage;
+    taxMoveFillGrades(tb.grade);
+    taxMoveFillBranches(tb.branch || '');
+    const modal = document.getElementById('modal-topic-move'); modal.classList.remove('hidden'); modal.classList.add('flex');
+}
+function taxMoveFillGrades(gradeVal) {
+    const st = document.getElementById('move-topic-stage').value;
+    const sel = document.getElementById('move-topic-grade'); sel.innerHTML = '';
+    if (st && stagesData[st]) stagesData[st].forEach(g => addSelectOption(sel, g));
+    if (gradeVal && ((stagesData[st] || []).indexOf(gradeVal) !== -1)) sel.value = gradeVal;
+    taxMoveFillBranches('');
+}
+function taxMoveFillBranches(branchVal) {
+    const st = document.getElementById('move-topic-stage').value;
+    const gr = document.getElementById('move-topic-grade').value;
+    const sel = document.getElementById('move-topic-branch'); sel.innerHTML = '';
+    addSelectOption(sel, '', 'مرتبط بالصف مباشرة (دون فرع)');
+    branchesData.filter(b => b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === st && tg.grade === gr)).forEach(b => addSelectOption(sel, b.branch));
+    if (branchVal !== undefined && Array.from(sel.options).some(o => o.value === branchVal)) sel.value = branchVal;
+}
+function taxMoveStageChange() { taxMoveFillGrades(''); }
+function taxMoveGradeChange() { taxMoveFillBranches(''); }
+function saveTopicMoveFromModal() {
+    const tIdx = parseInt(document.getElementById('move-topic-index').value);
+    const lIdx = parseInt(document.getElementById('move-topic-link-index').value);
+    const target = { stage: document.getElementById('move-topic-stage').value, grade: document.getElementById('move-topic-grade').value, branch: document.getElementById('move-topic-branch').value };
+    if (!target.stage || !target.grade) { showPlatformToast('اختر المرحلة والصف الجديدين أولاً.'); return; }
+    const res = taxApplyTopicMove(tIdx, lIdx, target);
+    if (!res) { showPlatformToast('تعذر العثور على رابط الموضوع المطلوب نقله.'); return; }
+    const modal = document.getElementById('modal-topic-move'); modal.classList.add('hidden'); modal.classList.remove('flex');
+    saveState(); renderTaxonomyTree();
+    showPlatformToast('تم نقل الموضوع، وانتقل معه ' + res.questions + ' سؤالاً و' + res.cards + ' بطاقة شرح و' + res.passages + ' فقرة/مقالي دون كسر أي ربط.');
+}
+function renderTaxonomyPreview() {
+    const box = document.getElementById('taxonomy-preview'); if (!box) return;
+    const stage = (document.getElementById('tax-preview-stage') || {}).value || '';
+    const grade = (document.getElementById('tax-preview-grade') || {}).value || '';
+    if (!stage || !grade) { box.innerHTML = '<p class="text-slate-400 text-xs">اختر المرحلة والصف لعرض ما يراه طالب هذا الصف بالضبط.</p>'; return; }
+    if (gradeStatus['stage_active_' + stage] === false || gradeStatus[stage + '_' + grade] === false) { box.innerHTML = '<div class="bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-xs font-bold text-rose-900">هذا الصف مخفي حالياً من صفحة «الصفوف والمراحل»، فلن يرى طلابه أي فرع أو موضوع حتى يُفعّل.</div>'; return; }
+    const branches = branchesData.filter(b => b.active !== false && b.targetGrades && b.targetGrades.some(tg => tg.stage === stage && tg.grade === grade));
+    let html = '<p class="text-xs font-black text-slate-700">طالب «' + escapeHTML(grade) + '» (' + escapeHTML(stage) + ') يرى:</p>';
+    if (branches.length) {
+        html += branches.map(b => {
+            const tops = taxonomyVisibleTopics(stage, grade, b.branch);
+            return '<div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3"><p class="font-black text-indigo-950 text-sm mb-2"><i class="fa-solid fa-code-branch text-indigo-500"></i> فرع: ' + escapeHTML(b.branch) + '</p>' + (tops.length ? '<div class="flex flex-wrap gap-1.5">' + tops.map(t => '<span class="bg-white border border-emerald-300 text-emerald-900 px-2.5 py-1 rounded-lg font-bold text-xs">' + escapeHTML(t.topic) + (taxonomyIsShared(t) ? ' <span class="text-purple-700 font-black">(مشترك)</span>' : '') + '</span>').join('') + '</div>' : '<p class="text-slate-400 text-xs">لا موضوعات ظاهرة في هذا الفرع لهذا الصف.</p>') + '</div>';
+        }).join('');
+    } else {
+        const direct = taxonomyVisibleTopics(stage, grade, '');
+        html += '<div class="bg-amber-50 border border-amber-200 rounded-2xl p-3"><p class="font-black text-amber-950 text-sm mb-2"><i class="fa-solid fa-link text-amber-600"></i> لا فروع لهذا الصف — الموضوعات المرتبطة بالصف مباشرة:</p>' + (direct.length ? '<div class="flex flex-wrap gap-1.5">' + direct.map(t => '<span class="bg-white border border-emerald-300 text-emerald-900 px-2.5 py-1 rounded-lg font-bold text-xs">' + escapeHTML(t.topic) + (taxonomyIsShared(t) ? ' <span class="text-purple-700 font-black">(مشترك)</span>' : '') + '</span>').join('') + '</div>' : '<p class="text-slate-400 text-xs">لا موضوعات ظاهرة لهذا الصف بعد.</p>') + '</div>';
+    }
+    box.innerHTML = html;
+}
 </script>
 </body>
 </html>
