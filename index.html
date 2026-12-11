@@ -767,6 +767,39 @@ select, select option {
         background-color: #1d4ed8 !important; border-color: #93c5fd !important;
     }
 </style>
+<!-- بنود المتابعة ٢–٥ (ختم الإصدار 20 كما هو):
+     ٢) إكمال الوضع المظلم في بطاقة البداية المركزية: كانت البطاقة تبقى
+     عاجية فاتحة في الوضع المظلم بنصوص مفروضة جزئياً، فصارت الآن سطحاً
+     داكناً كاملاً (تدرّج زمردي/ليلي) بكل عناصرها: العنوان والترحيب
+     والقوائم والحقول ولوحة التسجيل ورمز المتابعة، بنصوص فاتحة مقروءة
+     وتباين مضمون، بينما يبقى الوضع الفاتح عاجياً كما هو تماماً. -->
+<style id="v20-followup-2-5-css">
+    body.dark-mode #view-start{background:linear-gradient(180deg,#07271F 0%,#0B2436 55%,#0F172A 100%) !important;border-color:#34D399 !important;color:#F8FAFC !important;box-shadow:0 18px 40px -18px rgba(0,0,0,.75) !important;}
+    body.dark-mode #view-start #start-exam-title{color:#A7F3D0 !important;}
+    body.dark-mode #view-start #start-exam-subtitle{color:#FDE68A !important;}
+    body.dark-mode #view-start h2, body.dark-mode #view-start h3, body.dark-mode #view-start h4, body.dark-mode #view-start h5{color:#A7F3D0 !important;}
+    body.dark-mode #view-start p, body.dark-mode #view-start span, body.dark-mode #view-start label{color:#E2E8F0 !important;}
+    body.dark-mode #view-start #start-mode-hint{color:#6EE7B7 !important;}
+    body.dark-mode #view-start #name-error-msg{color:#FDA4AF !important;}
+    body.dark-mode #view-start input[type="text"], body.dark-mode #view-start input[type="password"], body.dark-mode #view-start input[type="tel"]{background-color:#020617 !important;color:#FFFFFF !important;border-color:#475569 !important;}
+    body.dark-mode #view-start ::placeholder{color:#94A3B8 !important;opacity:1;}
+    body.dark-mode #view-start #start-stage-select, body.dark-mode #view-start #reg-stage-select{background:#064E3B !important;border-color:#34D399 !important;color:#ECFDF5 !important;}
+    body.dark-mode #view-start #start-grade-select, body.dark-mode #view-start #reg-grade-select{background:#451A03 !important;border-color:#F59E0B !important;color:#FFFBEB !important;}
+    body.dark-mode #view-start select option{background-color:#0F172A !important;color:#FFFFFF !important;}
+    body.dark-mode #view-start .ei-mode-btn{background:#0F172A !important;color:#A7F3D0 !important;border-color:#34D399 !important;}
+    body.dark-mode #view-start .ei-mode-btn.active{background:linear-gradient(135deg,#047857,#065F46) !important;color:#FFFBEB !important;border-color:#A7F3D0 !important;}
+    body.dark-mode #view-start .ei-reg-input{background:#020617 !important;color:#FFFFFF !important;border-color:#475569 !important;}
+    body.dark-mode #view-start #start-register-pane > div{background:#0F172A !important;border-color:#34D399 !important;box-shadow:0 10px 24px -14px rgba(0,0,0,.7) !important;}
+    body.dark-mode #view-start #reg-success{background:#052E22 !important;border-color:#34D399 !important;}
+    body.dark-mode #view-start #reg-success div{color:#A7F3D0 !important;}
+    body.dark-mode #view-start #reg-track-code{color:#FDE68A !important;}
+    body.dark-mode #view-start .border-slate-100{border-color:#334155 !important;}
+    /* أزرار صغيرة بلا أيقونة أصلية: الأيقونة المضافة تلقائياً بمسافة ثابتة */
+    button.btn-auto-icon i:first-child{margin-left:6px;}
+    /* بطاقات لوحة مؤشرات المعلم والنسخ السحابي وطبقة التخزين في المظلم */
+    body.dark-mode .p5-panel{background-color:#0F172A !important;color:#F8FAFC !important;border-color:#475569 !important;}
+    body.dark-mode .p5-panel .p5-muted{color:#CBD5E1 !important;}
+</style>
 <!-- VIEW 1: START SCREEN (الشاشة الرئيسية للبداية الأصلية والمنضبطة) -->
 <div id="view-start" class="bg-white rounded-3xl p-6 sm:p-12 shadow-xl border border-slate-200 text-center space-y-8 relative overflow-hidden">
     
@@ -1429,6 +1462,7 @@ select, select option {
             <button onclick="openAdminSectionPage('view-admin-taxonomy')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-sitemap text-sky-600 ml-2"></i> الفروع والموضوعات</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-plan')" class="p-6 bg-emerald-50 rounded-2xl shadow border-2 border-emerald-200 hover:border-emerald-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-map text-emerald-600 ml-2"></i> خطة المنهج السنوية</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-activity')" class="admin-activity-btn p-6 bg-violet-600 hover:bg-violet-700 rounded-2xl shadow-lg border-2 border-violet-800 text-right font-black text-lg text-white transition flex items-center justify-between cursor-pointer" title="نشاط الطلاب وتقدمهم: مؤشرات كل طالب وتفاصيله الكاملة ورسوم جديته وفاعليته وتحسنه"><span><i class="fa-solid fa-chart-line text-white ml-2"></i> نشاط الطلاب وتقدمهم</span><i class="fa-solid fa-chevron-left text-violet-200"></i></button>
+            <button onclick="openAdminSectionPage('view-admin-insights')" class="p-6 bg-teal-600 hover:bg-teal-700 rounded-2xl shadow-lg border-2 border-teal-800 text-right font-black text-lg text-white transition flex items-center justify-between cursor-pointer" title="لوحة مؤشرات المعلم: طلاب لم ينشطوا منذ فترة، موضوعات ضعيفة جماعياً، وطلبات تسجيل معلّقة بانتظار التفعيل"><span><i class="fa-solid fa-chart-pie text-white ml-2"></i> مؤشرات المعلم <span id="admin-insights-badge" style="display:none;background:#dc2626;color:#fff;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:900;vertical-align:middle;">0</span></span><i class="fa-solid fa-chevron-left text-teal-200"></i></button>
             <button onclick="openAdminSectionPage('view-admin-questions')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-sky-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-clipboard-question text-sky-600 ml-2"></i> بنك الأسئلة</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-passages')" class="p-6 bg-white rounded-2xl shadow border-2 border-slate-200 hover:border-indigo-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-book-open-reader text-indigo-600 ml-2"></i> إدارة الفقرات والمقالي</span><i class="fa-solid fa-chevron-left text-slate-400"></i></button>
             <button onclick="openAdminSectionPage('view-admin-monthly-exams')" class="p-6 bg-purple-50 rounded-2xl shadow border-2 border-purple-200 hover:border-purple-500 text-right font-bold text-lg transition flex items-center justify-between cursor-pointer">
@@ -1794,6 +1828,40 @@ service firebase.storage {
                             <div id="p4-audit-list" class="space-y-1"></div>
                             <button type="button" onclick="phase4RefreshCard()" class="bg-white hover:bg-emerald-100 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition border border-emerald-300"><i class="fa-solid fa-rotate ml-1" aria-hidden="true"></i> تحديث بيانات البطاقة</button>
                         </div>
+                    </div>
+
+                    <!-- بند ٣: نسخة احتياطية سحابية مجدولة قابلة للاستعادة من الواجهة -->
+                    <div class="sm:col-span-2 bg-sky-50 p-5 rounded-2xl border-2 border-sky-300 space-y-4 mt-2">
+                        <h4 class="font-black text-sky-950 border-b border-sky-200 pb-2"><i class="fa-solid fa-cloud-arrow-up text-sky-700 ml-2" aria-hidden="true"></i> النسخ الاحتياطي السحابي والاستعادة الآمنة (مجموعة platformCloudBackups)</h4>
+                        <p class="text-xs font-bold text-slate-700 leading-relaxed">نسخة شاملة من كل أقسام المنصة تُحفظ داخل Firestore نفسه (مجزّأة في مستندات صغيرة مع فهرس)، فتستطيع استعادتها من هنا دون ملفات خارجية. الاستعادة التجريبية آمنة تماماً: تقرأ النسخة وتقارن أعداد أقسامها ببياناتك الحالية وتُظهر تقريراً فقط — لا تكتب ولا تستبدل شيئاً أبداً. أما الاستعادة الفعلية فلا تبدأ إلا بعد تأكيدين متتاليين، وتُنزَّل قبلها تلقائياً نسخة احتياطية شاملة من بياناتك الحالية وتُحفظ نسخة محلية قبل التغيير، فتبقى العودة ممكنة دائماً. الجدولة السحابية تعمل عند فتح المنصة بعد أن يحين موعدها، وبعد فتحك الإعدادات مرة واحدة على الأقل (حتى لا تفاجئ الطلاب ولا تستهلك الحصة عبثاً).</p>
+                        <div class="flex flex-wrap gap-2 items-center">
+                            <label for="cb-schedule-interval" class="text-xs font-black text-slate-700">الجدولة السحابية:</label>
+                            <select id="cb-schedule-interval" class="p-2 rounded-xl border border-sky-300 bg-white text-xs font-black">
+                                <option value="0">إيقاف الجدولة السحابية</option>
+                                <option value="1">يومياً</option>
+                                <option value="7">أسبوعياً</option>
+                                <option value="30">شهرياً</option>
+                            </select>
+                            <button type="button" onclick="cloudBackupSaveSchedule()" class="bg-white hover:bg-sky-100 text-sky-950 font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition border border-sky-300"><i class="fa-solid fa-floppy-disk ml-1" aria-hidden="true"></i> حفظ الجدولة السحابية</button>
+                            <button type="button" onclick="cloudBackupCreateNow()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition"><i class="fa-solid fa-cloud-arrow-up ml-1" aria-hidden="true"></i> إنشاء نسخة سحابية الآن</button>
+                            <button type="button" onclick="renderCloudBackupList()" class="bg-white hover:bg-sky-100 text-sky-950 font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition border border-sky-300"><i class="fa-solid fa-rotate ml-1" aria-hidden="true"></i> تحديث قائمة النسخ السحابية</button>
+                        </div>
+                        <p id="cb-status" class="text-xs font-black text-slate-700 leading-relaxed">حالة النسخ السحابي: تُفحص عند فتح الإعدادات.</p>
+                        <div id="cb-list" class="space-y-1.5"></div>
+                        <div id="cb-restore-report" class="space-y-1.5"></div>
+                    </div>
+
+                    <!-- بند ٥: طبقة تخزين قابلة للتبديل وتصدير شامل متوافق وخطة ترحيل -->
+                    <div class="sm:col-span-2 bg-indigo-50 p-5 rounded-2xl border-2 border-indigo-300 space-y-4 mt-2">
+                        <h4 class="font-black text-indigo-950 border-b border-indigo-200 pb-2"><i class="fa-solid fa-database text-indigo-700 ml-2" aria-hidden="true"></i> طبقة التخزين القابلة للتبديل وخطة الترحيل لخدمة أوسع</h4>
+                        <p class="text-xs font-bold text-slate-700 leading-relaxed">كل حفظ وتحميل للأقسام يمر الآن عبر طبقة موحّدة (<span dir="ltr">PlatformStorage</span>) مزوّدها الحالي هو Firebase Firestore كما هو — لم يتغيّر شيء في طريقة الحفظ ولا في بياناتك. إن ضاقت الحصة مستقبلاً يمكن تبديل المزوّد من مكان واحد دون لمس بقية المنصة. وكل نسخة احتياطية شاملة تحمل الآن «بيان توافق التخزين» (<span dir="ltr">storageManifest</span>) يوثّق الصيغة والمخطط والمجموعات، فتصلح للاستيراد في أي نسخة متوافقة. زر «فحص جاهزية الترحيل» تجربة جافة: يحصر الأقسام وأعدادها ويتحقق من البيان دون أي كتابة أو قطع للخدمة الحالية.</p>
+                        <p id="storage-provider-status" class="text-xs font-black text-indigo-950 leading-relaxed">مزوّد التخزين الحالي: تُفحص عند فتح الإعدادات.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="storageMigrationDryRun(true)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition"><i class="fa-solid fa-circle-check ml-1" aria-hidden="true"></i> فحص جاهزية الترحيل (تجربة جافة)</button>
+                            <button type="button" onclick="downloadMigrationPlan()" class="bg-white hover:bg-indigo-100 text-indigo-950 font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition border border-indigo-300"><i class="fa-solid fa-file-lines ml-1" aria-hidden="true"></i> تنزيل خطة الترحيل وبيان التوافق (JSON)</button>
+                            <button type="button" onclick="exportFullSystemJson()" class="bg-white hover:bg-indigo-100 text-indigo-950 font-extrabold px-4 py-2.5 rounded-xl text-xs cursor-pointer shadow transition border border-indigo-300"><i class="fa-solid fa-download ml-1" aria-hidden="true"></i> تصدير شامل متوافق الآن</button>
+                        </div>
+                        <div id="storage-plan-status" class="space-y-1.5"></div>
                     </div>
 
                     <!-- أمان Firebase: تحذير وخطوات Auth وقواعد مقترحة -->
@@ -2180,6 +2248,27 @@ service firebase.storage {
                     <div class="flex-1" style="min-width:180px;"><label class="block text-xs font-black text-slate-500 mb-1">بحث باسم الطالب:</label><input type="text" id="admin-activity-search" oninput="renderAdminActivity()" class="w-full p-2.5 rounded-xl border border-violet-300 bg-white text-sm font-bold" placeholder="اكتب جزءاً من الاسم…"></div>
                 </div>
                 <div id="admin-activity-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة مؤشرات المعلم (بند ٤): طلاب لم ينشطوا، موضوعات ضعيفة
+         جماعياً، طلبات تسجيل معلّقة — تُحسب من السجلات والحسابات
+         والرسائل الحالية دون أي حفظ إضافي. -->
+    <div id="view-admin-insights" class="admin-section-view hidden flex-col min-h-screen bg-slate-50 p-4 sm:p-8 w-full fixed inset-0 z-50 overflow-y-auto">
+        <div class="max-w-6xl mx-auto w-full space-y-6">
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-teal-200 flex justify-between items-center flex-wrap gap-3">
+                <h2 class="text-2xl font-black text-teal-950 flex items-center gap-3">
+                    <i class="fa-solid fa-chart-pie text-teal-600"></i> مُؤَشِّرَاتُ الْمُعَلِّمِ
+                </h2>
+                <div class="flex gap-2 flex-wrap">
+                    <button type="button" onclick="renderAdminInsights()" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl font-black text-sm transition shadow cursor-pointer flex items-center gap-2"><i class="fa-solid fa-rotate"></i> تحديث المؤشرات</button>
+                    <button type="button" onclick="showAdminDashboardPage()" class="bg-sky-800 hover:bg-sky-700 text-white px-4 py-2 rounded-xl font-black text-sm transition shadow cursor-pointer flex items-center gap-2"><i class="fa-solid fa-gauge"></i> لَوْحَةُ الْإِدَارَةِ</button>
+                    <button type="button" onclick="restartHome()" class="bg-white hover:bg-slate-100 text-slate-700 px-4 py-2 rounded-xl font-black text-sm transition shadow border-2 border-slate-200 cursor-pointer flex items-center gap-2"><i class="fa-solid fa-house"></i> الرَّئِيسِيَّةُ</button>
+                </div>
+            </div>
+            <div id="admin-insights-body" class="space-y-4">
+                <p class="text-center font-black text-slate-500 py-8">جارٍ حساب المؤشرات…</p>
             </div>
         </div>
     </div>
@@ -10146,6 +10235,7 @@ async function openAdminSectionPage(sectionId) {
         'view-admin-records': 'سجل النتائج', 'view-quick-grading': 'التصحيح السريع',
         'view-admin-plan': 'خطة المنهج السنوية',
         'view-admin-activity': 'نشاط الطلاب وتقدمهم',
+        'view-admin-insights': 'مؤشرات المعلم',
         'view-admin-student-detail': 'تفاصيل نشاط الطالب',
         'view-admin-messages': 'رسائل المساعد'
     };
@@ -10172,6 +10262,8 @@ async function openAdminSectionPage(sectionId) {
             if (typeof refreshStorageMigrationInfo === 'function') refreshStorageMigrationInfo();
             if (typeof attachImageUploadHelpers === 'function') attachImageUploadHelpers();
             if (typeof phase4RefreshCard === 'function') phase4RefreshCard();
+            if (typeof refreshCloudBackupCard === 'function') refreshCloudBackupCard();
+            if (typeof refreshStorageCard === 'function') refreshStorageCard();
             if (document.getElementById('admin-enable-essay-correction')) document.getElementById('admin-enable-essay-correction').checked = appSettings.enableEssayLinguisticCorrection !== false;
             if (document.getElementById('admin-enable-monthly-correction')) document.getElementById('admin-enable-monthly-correction').checked = appSettings.enableMonthlyLinguisticCorrection !== false;
         }
@@ -10198,6 +10290,10 @@ async function openAdminSectionPage(sectionId) {
         else if (sectionId === 'view-admin-activity') {
             setPlatformProgress('جارٍ تحميل نشاط الطلاب وتقدمهم…', 65);
             if (typeof renderAdminActivity === 'function') await renderAdminActivity();
+        }
+        else if (sectionId === 'view-admin-insights') {
+            setPlatformProgress('جارٍ حساب مؤشرات المعلم…', 65);
+            if (typeof renderAdminInsights === 'function') await renderAdminInsights();
         }
         else if (sectionId === 'view-admin-student-detail') {
             setPlatformProgress('جارٍ تحميل تفاصيل نشاط الطالب…', 65);
@@ -13703,6 +13799,9 @@ async function deleteSelectedRecords() {
         siteImages: typeof siteImages !== 'undefined' ? siteImages : {},
         // المرحلة الرابعة: إصدار مخطط البيانات الموحد وسجل المعرفات الثابتة وأرشيف سجلات الفصول
         schemaVersion: (typeof PHASE4_SCHEMA_VERSION !== 'undefined' ? PHASE4_SCHEMA_VERSION : 4),
+        // بند ٥: بيان توافق التخزين — يوثّق الصيغة والمزوّد والمجموعات حتى
+        // تصلح النسخة للاستيراد والترحيل لأي خدمة أوسع دون تغيير الصيغة
+        storageManifest: (typeof buildStorageManifest === 'function' ? buildStorageManifest() : null),
         schemaRegistry: (typeof phase4RegistryForBackup === 'function' ? phase4RegistryForBackup() : null),
         recordArchives: (typeof phase4ArchivesForBackup === 'function' ? phase4ArchivesForBackup() : [])
     };
@@ -18000,6 +18099,122 @@ async function phase4RunSelfChecks() {
         if (studentRecords.some(r => r.name === tName) || studyActivity.some(e => e.studentKey === (tName + '|' + tGrade)) || studentsAccounts.some(s => s.name === tName)) throw new Error('بقيت آثار لعناصر فحص النشاط المؤقتة');
         return 'قسما «studentGoals» و«studyActivity» مسجلان بمستندات مستقلة وبصمات مستقرة، وزر «نشاط الطلاب وتقدمهم» في لوحة الإدارة بنفسجي مصمت واضح النص والأيقونة بقاعدة صريحة للوضع المظلم، والضغط على اسم الطالب يفتح صفحته التفصيلية الكاملة: مؤشرات جديته وفاعليته ومدى تحسنه برسم SVG وسجل كل محاولاته زمنياً وحالاته الشخصية في خطة المنهج ومراجعاته، وحُسبت لطالب فحص مؤشرات كاملة (٤ محاولات: ٣ تدريبات وامتحان شهري، متوسط واتجاه تحسن وموضوع متقن وآخر ضعيف وسلسلة أيام متتالية) ورسم بياني SVG خفيف بخط متوسط تراكمي وشارات تحفيزية وهدف أسبوعي بتقدم مرئي، واطلاعه على الشرح (٣ مرات فتح و٦٠٠ ثانية نشطة و١٢ تفاعلاً وإكمال ١٠٠٪) دُمجت جلسته الجديدة تراكمياً دون تراجع أفضل إكمال، ولم يظهر نشاطه لطالب آخر، ورقم واتس ولي أمره طُبّع من صيغته المحلية المصرية والعُمانية وبُني رابط wa.me بتقرير نشاط نصي كامل يفتحه المعلم بضغطته فقط، وحقل الرقم إلزامي في نموذج التسجيل وموجود سراً في نافذة حساب الطالب، وكتلة توحيد ألوان الأزرار بحسب عملها موجودة وزر العودة في صفحة تفاصيل الطالب يرجع لمصدر قدومه (حسابات الطلاب أو تبويب النشاط) بنص ديناميكي، ونُظّفت عناصر الفحص كلها';
     });
+    run('بند ٢: أيقونة كل زر صغير، وبطاقات الفروع والموضوعات وخطة المنهج والمؤشرات بأيقونات، وإخفاء الصفوف غير المفعّلة من الشجرة، وإكمال الوضع المظلم في بطاقة البداية المركزية', () => {
+        const taxBtn = document.querySelector('#view-admin-dashboard [onclick*="view-admin-taxonomy"]');
+        const planBtn = document.querySelector('#view-admin-dashboard [onclick*="view-admin-plan"]');
+        const insBtn = document.querySelector('#view-admin-dashboard [onclick*="view-admin-insights"]');
+        if (!taxBtn || !taxBtn.querySelector('i')) throw new Error('بطاقة «الفروع والموضوعات» في لوحة الإدارة بلا أيقونة');
+        if (!planBtn || !planBtn.querySelector('i')) throw new Error('بطاقة «خطة المنهج السنوية» في لوحة الإدارة بلا أيقونة');
+        if (!insBtn || !insBtn.querySelector('i')) throw new Error('بطاقة «مؤشرات المعلم» في لوحة الإدارة بلا أيقونة');
+        if (typeof ensureButtonIcons !== 'function') throw new Error('دالة إكمال أيقونات الأزرار غير موجودة');
+        const probe = document.createElement('div');
+        probe.innerHTML = '<button type="button">حفظ تجريبي فحص</button><button type="button">حذف تجريبي فحص</button>';
+        document.body.appendChild(probe);
+        try {
+            ensureButtonIcons(probe);
+            if (!probe.querySelector('button i.fa-floppy-disk')) throw new Error('زر حفظ بلا أيقونة لم تُضف له أيقونة الحفظ تلقائياً');
+            if (!probe.querySelectorAll('button')[1].querySelector('i.fa-trash')) throw new Error('زر حذف بلا أيقونة لم تُضف له أيقونة الحذف تلقائياً');
+        } finally { probe.remove(); }
+        const darkCss = document.getElementById('v20-followup-2-5-css');
+        if (!darkCss || darkCss.textContent.indexOf('body.dark-mode #view-start') === -1 || darkCss.textContent.indexOf('#start-exam-title') === -1) throw new Error('قواعد إكمال الوضع المظلم لبطاقة البداية المركزية مفقودة');
+        // الشجرة: صف موقوف التفعيل لا يظهر، وبعد تفعيله يظهر (تُصفّر
+        // فلاتر الشجرة أولاً حتى لا تحجب نتيجة الفحص تصفية سابقة)
+        try {
+            const fs = document.getElementById('tax-filter-stage'); if (fs) { fs.value = ''; taxFilterStageChange(); }
+            const sr = document.getElementById('tax-search'); if (sr) sr.value = '';
+            const st2 = document.getElementById('tax-filter-status'); if (st2) st2.value = '';
+        } catch (e) {}
+        const tStage = 'مرحلة فحص بند٢', tGrade = 'صف فحص بند٢';
+        const hadStage = Object.prototype.hasOwnProperty.call(stagesData, tStage);
+        stagesData[tStage] = [tGrade];
+        const prevStageFlag = gradeStatus['stage_active_' + tStage];
+        const prevGradeFlag = gradeStatus[tStage + '_' + tGrade];
+        gradeStatus['stage_active_' + tStage] = true;
+        gradeStatus[tStage + '_' + tGrade] = false;
+        try {
+            renderTaxonomyTree();
+            const treeEl = document.getElementById('taxonomy-tree');
+            if (treeEl && treeEl.textContent.indexOf(tGrade) !== -1) throw new Error('صف موقوف التفعيل ظهر في شجرة الفروع والموضوعات');
+            gradeStatus[tStage + '_' + tGrade] = true;
+            renderTaxonomyTree();
+            if (treeEl && treeEl.textContent.indexOf(tGrade) === -1) throw new Error('صف مفعّل لم يظهر في شجرة الفروع والموضوعات');
+        } finally {
+            if (!hadStage) delete stagesData[tStage];
+            if (prevStageFlag === undefined) delete gradeStatus['stage_active_' + tStage]; else gradeStatus['stage_active_' + tStage] = prevStageFlag;
+            if (prevGradeFlag === undefined) delete gradeStatus[tStage + '_' + tGrade]; else gradeStatus[tStage + '_' + tGrade] = prevGradeFlag;
+            renderTaxonomyTree();
+        }
+        return 'بطاقات الفروع والموضوعات وخطة المنهج ومؤشرات المعلم تحمل أيقونات، وزرا فحص بلا أيقونة أُكملت أيقونتاهما بحسب عملهما (حفظ/حذف)، وقواعد الوضع المظلم الكاملة لبطاقة البداية المركزية موجودة (سطح داكن وعنوان وحقول ولوحة تسجيل)، وصف فحص موقوف التفعيل اختفى من الشجرة ثم عاد بعد تفعيله، ونُظّفت عناصر الفحص';
+    });
+    run('بند ٣: نسخة احتياطية سحابية مجزّأة سليمة الذهاب والإياب، وتحقق سلامة يرفض النسخ التالفة، واستعادة تجريبية آمنة تقارن فقط دون أي كتابة', () => {
+        if (typeof cloudBackupSplitText !== 'function' || typeof validateCloudBackupPayload !== 'function' || typeof cloudBackupDiffReport !== 'function') throw new Error('دوال النسخ الاحتياطي السحابي غير موجودة');
+        const longText = 'نص نسخة فحص سحابية '.repeat(40000);
+        const parts = cloudBackupSplitText(longText);
+        if (parts.length < 2) throw new Error('نص طويل لم يُجزّأ إلى أجزاء سحابية');
+        if (cloudBackupJoinText(parts) !== longText) throw new Error('إعادة تجميع أجزاء النسخة السحابية غير مطابقة للأصل');
+        parts.forEach(p => { if (p.length > CB_PART_CHARS) throw new Error('جزء سحابي تجاوز حد الحجم الآمن'); });
+        const good = { platformBackupVersion: PLATFORM_FORMAT_VERSION, stagesData: { 'مرحلة فحص': ['صف فحص'] }, questionBank: [{ q: 'س' }], studentsAccounts: [], studentRecords: [] };
+        if (!validateCloudBackupPayload(good).ok) throw new Error('نسخة سليمة رُفضت عند التحقق');
+        if (validateCloudBackupPayload({}).ok) throw new Error('نسخة فارغة قُبلت عند التحقق');
+        if (validateCloudBackupPayload({ platformBackupVersion: 3, stagesData: [] }).ok) throw new Error('نسخة تالفة البنية قُبلت عند التحقق');
+        const beforeQ = (typeof questionBank !== 'undefined' ? questionBank.length : 0);
+        const beforeR = (typeof studentRecords !== 'undefined' ? studentRecords.length : 0);
+        const report = cloudBackupDiffReport(good);
+        if (!report.ok || !report.rows.length) throw new Error('تقرير الاستعادة التجريبية لم يُبنَ');
+        const rowQ = report.rows.find(r => r.section === 'questionBank');
+        if (!rowQ || rowQ.backup !== 1 || rowQ.current !== beforeQ) throw new Error('مقارنة أعداد الاستعادة التجريبية غير صحيحة');
+        if ((typeof questionBank !== 'undefined' ? questionBank.length : 0) !== beforeQ || (typeof studentRecords !== 'undefined' ? studentRecords.length : 0) !== beforeR) throw new Error('الاستعادة التجريبية غيّرت بيانات حالية — يجب أن تكون قراءة ومقارنة فقط');
+        const cfg = cloudBackupCfg();
+        if (!cfg || typeof cfg.intervalDays !== 'number') throw new Error('إعداد جدولة النسخ السحابي غير سليم');
+        if (!document.getElementById('cb-list') || !document.getElementById('cb-schedule-interval')) throw new Error('واجهة النسخ السحابي والاستعادة مفقودة من الإعدادات');
+        return 'تجزئة النسخة السحابية وإعادة تجميعها مطابقة، وكل جزء ضمن الحد الآمن، والتحقق قبل الاستعادة يرفض الفارغ والتالف، والاستعادة التجريبية قارنت أعداد النسخة بالحالية (أسئلة النسخة ١ مقابل الحالية ' + beforeQ + ') دون أن تكتب أو تستبدل شيئاً، وواجهة الجدولة والقائمة موجودة في الإعدادات';
+    });
+    run('بند ٤: لوحة مؤشرات المعلم — خاملون وموضوعات ضعيفة جماعياً وطلبات تسجيل معلّقة تُحسب من البيانات الحقيقية', () => {
+        if (typeof computeTeacherInsights !== 'function') throw new Error('دالة حساب مؤشرات المعلم غير موجودة');
+        if (!document.getElementById('view-admin-insights')) throw new Error('صفحة مؤشرات المعلم مفقودة');
+        const tName = 'طالب فحص المؤشرات', tGrade = 'صف فحص المؤشرات';
+        const oldTs = Date.now() - 20 * 86400000;
+        const mkR = (pct, topic) => ({ id: 'insp_' + Math.random().toString(36).slice(2, 8), name: tName, grade: tGrade, stage: 'مرحلة فحص', branch: 'فرع فحص', topic, pct, score: pct, total: 100, updatedAt: oldTs, date: new Date(oldTs).toISOString() });
+        const tempRecs = [mkR(40, 'موضوع ضعيف فحص مؤشرات'), mkR(50, 'موضوع ضعيف فحص مؤشرات'), mkR(30, 'موضوع ضعيف فحص مؤشرات')];
+        const tempAccount = { name: tName, grade: tGrade, active: true };
+        const tempMsg = normalizeAssistantMessage({ kind: 'guest', studentName: tName, grade: tGrade, contact: '01000000000', text: 'طلب تسجيل فحص مؤشرات', category: 'طلب تسجيل وتفعيل حساب' });
+        studentsAccounts.push(tempAccount);
+        studentRecords.push.apply(studentRecords, tempRecs);
+        assistantMessages.push(tempMsg);
+        try {
+            const ins = computeTeacherInsights();
+            if (!ins.inactive.some(s => s.name === tName)) throw new Error('طالب آخر نشاط له قبل ٢٠ يوماً لم يظهر في الخاملين');
+            const weak = ins.weakTopics.find(m => m.topic === 'موضوع ضعيف فحص مؤشرات');
+            if (!weak || weak.attempts !== 3 || weak.avg !== 40) throw new Error('موضوع ضعيف جماعياً (٣ محاولات بمتوسط ٤٠٪) لم يُكتشف أو حُسب خطأ');
+            if (!ins.pendingRegistrations.some(p => p.name === tName)) throw new Error('طلب تسجيل معلّق جديد لم يظهر في المؤشرات');
+            if (ins.totals.students < 1 || ins.totals.pending < 1) throw new Error('إجماليات المؤشرات غير صحيحة');
+        } finally {
+            studentsAccounts = studentsAccounts.filter(s => s !== tempAccount);
+            studentRecords = studentRecords.filter(r => tempRecs.indexOf(r) === -1);
+            assistantMessages = assistantMessages.filter(m => m !== tempMsg);
+        }
+        if (studentsAccounts.some(s => s.name === tName) || studentRecords.some(r => r.name === tName)) throw new Error('بقيت آثار لعناصر فحص المؤشرات المؤقتة');
+        return 'حُسبت المؤشرات من البيانات نفسها: طالب خامل منذ ٢٠ يوماً ظهر في قائمة الخاملين، وموضوع بثلاث محاولات ومتوسط ٤٠٪ ظهر ضعيفاً جماعياً بعدد محاولاته وطلابه، وطلب تسجيل جديد ظهر معلّقاً بانتظار التفعيل، وصفحة المؤشرات وبطاقتها وشارتها موجودة في لوحة الإدارة، ونُظّفت عناصر الفحص';
+    });
+    run('بند ٥: طبقة تخزين قابلة للتبديل بمزوّد Firebase الحالي دون قطع، وبيان توافق داخل النسخة الشاملة، وتجربة ترحيل جافة بلا كتابة', () => {
+        if (!window.PlatformStorage || typeof window.PlatformStorage.saveSection !== 'function' || typeof window.PlatformStorage.loadSection !== 'function') throw new Error('طبقة التخزين القابلة للتبديل غير موجودة أو ناقصة');
+        if (window.PlatformStorage.provider !== 'firebase') throw new Error('المزوّد الحالي يجب أن يبقى firebase دون تغيير');
+        const desc = window.PlatformStorage.describe();
+        if (!desc || desc.provider !== 'firebase' || !desc.collections || !desc.collections.questions) throw new Error('وصف طبقة التخزين غير سليم');
+        const manifest = buildStorageManifest();
+        if (!manifest || manifest.formatVersion !== PLATFORM_FORMAT_VERSION) throw new Error('بيان توافق التخزين لا يطابق صيغة المنصة');
+        if (Object.keys(manifest.collections).length !== Object.keys(ITEM_COLLECTIONS).length) throw new Error('بيان التوافق لا يغطي كل مجموعات العناصر');
+        if (manifest.sections.length !== Object.keys(SECTION_LABELS_AR).length) throw new Error('بيان التوافق لا يغطي كل الأقسام');
+        const beforeQ = (typeof questionBank !== 'undefined' ? questionBank.length : 0);
+        const dry = storageMigrationDryRun(false);
+        if (!dry || !dry.manifestOk) throw new Error('التجربة الجافة للترحيل لم تجتز فحص البيان');
+        if (dry.provider !== 'firebase') throw new Error('التجربة الجافة غيّرت المزوّد الحالي');
+        if (typeof dry.totalItems !== 'number' || dry.totalItems < 0) throw new Error('حصر عناصر التجربة الجافة غير سليم');
+        if (!Array.isArray(dry.steps) || dry.steps.length < 5) throw new Error('خطوات خطة الترحيل ناقصة');
+        if ((typeof questionBank !== 'undefined' ? questionBank.length : 0) !== beforeQ) throw new Error('التجربة الجافة غيّرت بيانات — يجب أن تكون حصرًا وقراءة فقط');
+        if (!document.getElementById('storage-plan-status') || !document.getElementById('storage-provider-status')) throw new Error('واجهة طبقة التخزين وخطة الترحيل مفقودة من الإعدادات');
+        return 'طبقة PlatformStorage تعمل بمزوّد firebase الحالي كما هو (حفظ وتحميل يمرّان عبرها)، وبيان التوافق يغطي ' + manifest.sections.length + ' قسماً و' + Object.keys(manifest.collections).length + ' مجموعة ويدخل في النسخة الاحتياطية الشاملة، والتجربة الجافة حصرت ' + dry.totalItems + ' عنصراً وخطوات الترحيل الست دون أي كتابة أو تبديل للمزوّد';
+    });
     const passed = results.filter(r => r.ok).length;
     safeLocalSet(P4_CHECK_KEY, JSON.stringify({ at: new Date().toISOString(), passed, total: results.length, results }));
     p4Audit('فحص ذاتي شامل', 'ناجح ' + passed + ' من ' + results.length);
@@ -19307,9 +19522,14 @@ function renderTaxonomyTree() {
     let html = '';
     Object.keys(stagesData).forEach(stage => {
         if (fStage && stage !== fStage) return;
+        // بند ٢: المرحلة الموقوف تفعيلها لا تظهر في الشجرة إطلاقاً
+        if (typeof gradeStatus !== 'undefined' && gradeStatus['stage_active_' + stage] === false) return;
         let stageHtml = '';
         (stagesData[stage] || []).forEach(grade => {
             if (fGrade && grade !== fGrade) return;
+            // بند ٢: الصف الموقوف تفعيله لا يظهر في الشجرة إطلاقاً (كانت
+            // عناوين الصفوف الفارغة غير المفعّلة تظهر من قبل)
+            if (typeof gradeStatus !== 'undefined' && gradeStatus[stage + '_' + grade] === false) return;
             // فروع هذا الصف
             let branchesHtml = '';
             branchesData.forEach((b, bIdx) => {
@@ -21055,6 +21275,527 @@ function whatsappAdminActivityReport() {
 }
 
 </script>
+
+<script>
+/* ============================================================
+   بنود المتابعة ٢–٥ (ختم الإصدار 20 كما هو):
+   ٢) أيقونة تلقائية لكل زر صغير بلا أيقونة بحسب عمله.
+   ٣) نسخة احتياطية سحابية مجدولة قابلة للاستعادة من الواجهة مع
+      استعادة تجريبية آمنة (قراءة ومقارنة فقط) واستعادة فعلية
+      بتأكيدين ونسخة أمان قبلها.
+   ٤) لوحة مؤشرات المعلم: خاملون، موضوعات ضعيفة جماعياً، طلبات
+      تسجيل معلّقة.
+   ٥) طبقة تخزين قابلة للتبديل (PlatformStorage) وبيان توافق
+      وخطة ترحيل بتجربة جافة — دون قطع Firebase الحالي أو تغييره.
+   ============================================================ */
+
+// ---------- بند ٢: أيقونة كل زر بحسب عمله ----------
+const BTN_ICON_RULES = [
+    [/حفظ/, 'fa-floppy-disk'], [/استيراد/, 'fa-file-import'], [/تصدير|تنزيل/, 'fa-download'],
+    [/طباعة/, 'fa-print'], [/حذف/, 'fa-trash'], [/تعديل/, 'fa-pen'],
+    [/إضافة|جديد/, 'fa-plus'], [/عودة|رجوع/, 'fa-arrow-right'],
+    [/لوحة الإدارة/, 'fa-gauge'], [/الرئيسية|خروج/, 'fa-house'],
+    [/بحث/, 'fa-magnifying-glass'], [/معاينة/, 'fa-eye'], [/عرض/, 'fa-eye'],
+    [/رفع/, 'fa-arrow-up'], [/خفض/, 'fa-arrow-down'], [/تكرار|نسخ/, 'fa-copy'],
+    [/نقل/, 'fa-right-left'], [/إرسال/, 'fa-arrow-up-right-from-square'],
+    [/إلغاء|إغلاق/, 'fa-xmark'], [/تحديث/, 'fa-rotate'], [/استعادة/, 'fa-arrow-rotate-left'],
+    [/أرشفة/, 'fa-folder-open'], [/فحص/, 'fa-circle-check'], [/دخول/, 'fa-door-open'],
+    [/نشاط/, 'fa-chart-line'], [/خطة/, 'fa-map'], [/تقرير/, 'fa-file-lines']
+];
+let _btnIconBusy = false;
+function ensureButtonIcons(root) {
+    if (_btnIconBusy) return;
+    _btnIconBusy = true;
+    try {
+        ((root || document).querySelectorAll ? (root || document) : document).querySelectorAll('button').forEach(btn => {
+            if (!btn || btn.dataset.iconChecked) return;
+            btn.dataset.iconChecked = '1';
+            if (btn.querySelector('i, svg, img')) return;
+            const text = (btn.textContent || '').trim();
+            if (!text) return;
+            for (const rule of BTN_ICON_RULES) {
+                if (rule[0].test(text)) {
+                    const i = document.createElement('i');
+                    i.className = 'fa-solid ' + rule[1];
+                    i.setAttribute('aria-hidden', 'true');
+                    btn.classList.add('btn-auto-icon');
+                    btn.insertBefore(i, btn.firstChild);
+                    break;
+                }
+            }
+        });
+    } catch (e) { console.warn('ensureButtonIcons', e); }
+    _btnIconBusy = false;
+}
+(function initButtonIcons() {
+    const start = () => {
+        ensureButtonIcons(document);
+        let t = null;
+        const obs = new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => ensureButtonIcons(document), 350); });
+        if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+})();
+
+// ---------- بند ٤: لوحة مؤشرات المعلم ----------
+function computeTeacherInsights() {
+    const now = Date.now();
+    const INACTIVE_MS = 14 * 86400000;
+    const students = (typeof studentsAccounts !== 'undefined' && Array.isArray(studentsAccounts) ? studentsAccounts : []).filter(s => s && s.name);
+    const inactive = [];
+    students.forEach(s => {
+        let last = 0;
+        try { last = computeStudentActivity(s.name, s.grade, {}).lastActivityTs || 0; } catch (e) {}
+        if (!last || now - last >= INACTIVE_MS) {
+            inactive.push({ name: s.name, grade: s.grade, lastActivityTs: last, days: last ? Math.floor((now - last) / 86400000) : null });
+        }
+    });
+    inactive.sort((a, b) => (a.lastActivityTs || 0) - (b.lastActivityTs || 0));
+    const tmap = {};
+    (typeof studentRecords !== 'undefined' && Array.isArray(studentRecords) ? studentRecords : []).forEach(r => {
+        if (!r) return;
+        let isExam = false;
+        try { isExam = activityIsExam(r); } catch (e) {}
+        if (isExam) return;
+        const topic = String(r.topic || '').trim();
+        if (!topic) return;
+        const key = [r.stage || '', r.grade || '', r.branch || '', topic].join('|');
+        if (!tmap[key]) tmap[key] = { stage: String(r.stage || ''), grade: String(r.grade || ''), branch: String(r.branch || ''), topic, attempts: 0, sum: 0, students: {} };
+        const m = tmap[key];
+        m.attempts++;
+        m.sum += parseFloat(r.pct) || 0;
+        if (r.name) m.students[r.name + '|' + r.grade] = true;
+    });
+    const weakTopics = Object.keys(tmap).map(k => {
+        const m = tmap[k];
+        m.avg = m.attempts ? Math.round(m.sum / m.attempts) : 0;
+        m.studentCount = Object.keys(m.students).length;
+        return m;
+    }).filter(m => m.attempts >= 3 && m.avg < 60).sort((a, b) => a.avg - b.avg);
+    const pendingRegistrations = (typeof assistantMessages !== 'undefined' && Array.isArray(assistantMessages) ? assistantMessages : [])
+        .filter(m => {
+            if (!m || m.archived || m.status !== 'new') return false;
+            try { return assistantCategoryKey(m) === 'registration'; } catch (e) { return m.cat === 'registration'; }
+        })
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
+        .map(m => ({ name: m.studentName || '', stage: m.stage || '', grade: m.grade || '', contact: m.contact || '', at: m.createdAt || 0 }));
+    return {
+        inactive, weakTopics, pendingRegistrations,
+        totals: { students: students.length, inactive: inactive.length, weakTopics: weakTopics.length, pending: pendingRegistrations.length }
+    };
+}
+function updateInsightsBadge() {
+    try {
+        const badge = document.getElementById('admin-insights-badge');
+        if (!badge) return;
+        const ins = computeTeacherInsights();
+        const n = ins.totals.pending + ins.totals.inactive;
+        badge.textContent = String(n);
+        badge.style.display = n ? 'inline-block' : 'none';
+        badge.title = 'طلبات تسجيل معلّقة: ' + ins.totals.pending + ' — طلاب لم ينشطوا منذ ١٤ يوماً: ' + ins.totals.inactive;
+    } catch (e) { console.warn('updateInsightsBadge', e); }
+}
+async function renderAdminInsights() {
+    const body = document.getElementById('admin-insights-body');
+    if (!body) return;
+    try { await ensureStudentsLoaded(); } catch (e) {}
+    try { if (typeof loadAdminRecordsFromCloud === 'function') await loadAdminRecordsFromCloud(); } catch (e) {}
+    try { if (typeof ensureAssistantMessagesLoaded === 'function') await ensureAssistantMessagesLoaded(); } catch (e) {}
+    try { if (typeof ensureStudyActivityLoaded === 'function') await ensureStudyActivityLoaded(); } catch (e) {}
+    const ins = computeTeacherInsights();
+    updateInsightsBadge();
+    const fmtDay = ts => ts ? new Date(ts).toLocaleDateString('ar') : 'لا نشاط مسجل بعد';
+    const chip = (icon, color, label, value) =>
+        '<div class="p5-panel rounded-2xl p-4 text-center" style="background:#fff;border:2px solid ' + color + ';">' +
+        '<div class="text-3xl font-black" style="color:' + color + ';"><i class="fa-solid ' + icon + '"></i> ' + value + '</div>' +
+        '<div class="p5-muted text-xs font-black text-slate-600 mt-1">' + label + '</div></div>';
+    let html = '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
+        chip('fa-users', '#0F766E', 'إجمالي الطلاب المسجلين', ins.totals.students) +
+        chip('fa-clock', '#D97706', 'لم ينشطوا منذ ١٤ يوماً فأكثر', ins.totals.inactive) +
+        chip('fa-chart-line', '#7C3AED', 'موضوعات ضعيفة جماعياً (متوسط أقل من ٦٠٪ في ٣ محاولات فأكثر)', ins.totals.weakTopics) +
+        chip('fa-user-plus', '#DC2626', 'طلبات تسجيل معلّقة بانتظار التفعيل', ins.totals.pending) +
+        '</div>';
+    // ١) الطلاب الخاملون
+    html += '<div class="p5-panel bg-white p-5 rounded-3xl shadow-md border-2 border-amber-300">' +
+        '<h3 class="font-black text-slate-900 text-base mb-3"><i class="fa-solid fa-clock text-amber-600 ml-1"></i> طلاب لم ينشطوا منذ ١٤ يوماً فأكثر (' + ins.inactive.length + ')</h3>' +
+        (ins.inactive.length ? '<div class="space-y-1.5">' + ins.inactive.map(s =>
+            '<div class="flex flex-wrap items-center gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">' +
+            '<button type="button" onclick="openAdminStudentReport(' + jsStringArg(s.name) + ', ' + jsStringArg(s.grade) + ', \'view-admin-activity\')" class="font-black text-amber-900 underline decoration-amber-300 decoration-2 underline-offset-4 hover:text-amber-700 cursor-pointer text-right" title="فتح الصفحة التفصيلية الكاملة لنشاط هذا الطالب">' + escapeHTML(s.name) + '</button>' +
+            '<span class="p5-muted text-xs font-bold text-slate-600">' + escapeHTML(s.grade) + ' — آخر نشاط: ' + fmtDay(s.lastActivityTs) + (s.days !== null ? ' (قبل ' + s.days + ' يوماً)' : '') + '</span>' +
+            '<span class="flex-1"></span>' +
+            '<button type="button" onclick="openAdminStudentReport(' + jsStringArg(s.name) + ', ' + jsStringArg(s.grade) + ', \'view-admin-activity\')" class="bg-violet-600 hover:bg-violet-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-black cursor-pointer"><i class="fa-solid fa-chart-line"></i> عرض نشاط الطالب</button>' +
+            '</div>').join('') + '</div>'
+        : '<p class="text-xs font-bold text-slate-500">كل الطلاب المسجلين نشطوا خلال آخر ١٤ يوماً.</p>') + '</div>';
+    // ٢) الموضوعات الضعيفة جماعياً
+    html += '<div class="p5-panel bg-white p-5 rounded-3xl shadow-md border-2 border-violet-300">' +
+        '<h3 class="font-black text-slate-900 text-base mb-3"><i class="fa-solid fa-chart-line text-violet-600 ml-1"></i> موضوعات ضعيفة جماعياً — تحتاج شرحاً إضافياً أو أسئلة تدريبية (' + ins.weakTopics.length + ')</h3>' +
+        (ins.weakTopics.length ? '<div class="space-y-1.5">' + ins.weakTopics.map(m =>
+            '<div class="flex flex-wrap items-center gap-2 bg-violet-50 border border-violet-200 rounded-xl px-3 py-2">' +
+            '<span class="font-black text-violet-950 text-sm">' + escapeHTML(m.topic) + '</span>' +
+            '<span class="p5-muted text-xs font-bold text-slate-600">' + escapeHTML(m.grade) + (m.branch ? ' — ' + escapeHTML(m.branch) : '') + ' — متوسط جماعي ' + m.avg + '٪ في ' + m.attempts + ' محاولة من ' + m.studentCount + ' طالب</span>' +
+            '<span class="flex-1"></span>' +
+            '<button type="button" onclick="openAdminSectionPage(\'view-admin-questions\')" class="bg-sky-600 hover:bg-sky-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-black cursor-pointer"><i class="fa-solid fa-clipboard-question"></i> فتح بنك الأسئلة</button>' +
+            '</div>').join('') + '</div>'
+        : '<p class="text-xs font-bold text-slate-500">لا موضوعات ضعيفة جماعياً بعد (يلزم ٣ محاولات على الأقل في الموضوع ليُحتسب).</p>') + '</div>';
+    // ٣) طلبات التسجيل المعلّقة
+    html += '<div class="p5-panel bg-white p-5 rounded-3xl shadow-md border-2 border-teal-300">' +
+        '<h3 class="font-black text-slate-900 text-base mb-3"><i class="fa-solid fa-user-plus text-teal-600 ml-1"></i> طلبات تسجيل معلّقة بانتظار التفعيل (' + ins.pendingRegistrations.length + ')</h3>' +
+        (ins.pendingRegistrations.length ? '<div class="space-y-1.5">' + ins.pendingRegistrations.map(p =>
+            '<div class="flex flex-wrap items-center gap-2 bg-teal-50 border border-teal-200 rounded-xl px-3 py-2">' +
+            '<span class="font-black text-teal-950 text-sm">' + escapeHTML(p.name || 'طالب جديد') + '</span>' +
+            '<span class="p5-muted text-xs font-bold text-slate-600">' + escapeHTML(p.grade) + (p.contact ? ' — ' + escapeHTML(p.contact) : '') + ' — وصل: ' + fmtDay(p.at) + '</span>' +
+            '<span class="flex-1"></span>' +
+            '<button type="button" onclick="openAdminSectionPage(\'view-admin-messages\')" class="bg-teal-600 hover:bg-teal-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-black cursor-pointer"><i class="fa-solid fa-user-gear"></i> فتح الطلبات في رسائل المساعد</button>' +
+            '</div>').join('') + '</div>'
+        : '<p class="text-xs font-bold text-slate-500">لا طلبات تسجيل معلّقة الآن.</p>') + '</div>';
+    body.innerHTML = html;
+    ensureButtonIcons(body);
+}
+
+// ---------- بند ٣: النسخ الاحتياطي السحابي والاستعادة الآمنة ----------
+const CB_COLLECTION = 'platformCloudBackups';
+const CB_PART_CHARS = 300000;
+const CB_CFG_KEY = 'platform_v5_cloud_backup_cfg';
+const CB_MAX_KEEP = 10;
+function cloudBackupSplitText(text) {
+    const s = String(text == null ? '' : text);
+    const parts = [];
+    for (let i = 0; i < s.length; i += CB_PART_CHARS) parts.push(s.slice(i, i + CB_PART_CHARS));
+    return parts.length ? parts : [''];
+}
+function cloudBackupJoinText(parts) { return (parts || []).join(''); }
+function cloudBackupCounts(p) {
+    const c = {};
+    if (!p || typeof p !== 'object') return c;
+    Object.keys(p).forEach(k => { if (Array.isArray(p[k])) c[k] = p[k].length; });
+    if (p.stagesData && typeof p.stagesData === 'object' && !Array.isArray(p.stagesData)) c.stages = Object.keys(p.stagesData).length;
+    return c;
+}
+function cloudBackupCurrentCounts() {
+    const g = (v) => { try { return v; } catch (e) { return undefined; } };
+    return cloudBackupCounts({
+        stagesData: g(stagesData), questionBank: g(questionBank), paragraphs: g(paragraphs),
+        passagesBank: g(passagesBank), monthlyExamsBank: g(monthlyExamsBank), quickInfoList: g(quickInfoList),
+        studentsAccounts: g(studentsAccounts), studentRecords: g(studentRecords),
+        assistantMessages: g(assistantMessages), curriculumPlan: g(curriculumPlan),
+        planProgress: g(planProgress), studentGoals: g(studentGoals), studyActivity: g(studyActivity)
+    });
+}
+function validateCloudBackupPayload(p) {
+    const errors = [];
+    if (!p || typeof p !== 'object' || Array.isArray(p)) errors.push('محتوى النسخة ليس كائن بيانات صالحاً');
+    else {
+        if (p.platformBackupVersion === undefined && !p.stagesData && !p.questionBank) errors.push('النسخة لا تحمل بصمة صيغة المنصة');
+        ['stagesData', 'questionBank', 'studentsAccounts', 'studentRecords'].forEach(k => { if (p[k] === undefined) errors.push('قسم مفقود من النسخة: ' + k); });
+        if (p.stagesData !== undefined && (typeof p.stagesData !== 'object' || Array.isArray(p.stagesData))) errors.push('قسم المراحل والصفوف تالف');
+        ['questionBank', 'studentsAccounts', 'studentRecords'].forEach(k => { if (p[k] !== undefined && !Array.isArray(p[k])) errors.push('قسم غير صالح (ليس قائمة): ' + k); });
+    }
+    return { ok: !errors.length, errors };
+}
+/* مقارنة آمنة فقط: أعداد أقسام النسخة مقابل الحالية — لا كتابة إطلاقاً */
+function cloudBackupDiffReport(payload) {
+    const v = validateCloudBackupPayload(payload);
+    const theirs = cloudBackupCounts(payload);
+    const ours = cloudBackupCurrentCounts();
+    const keys = Array.from(new Set(Object.keys(theirs).concat(Object.keys(ours))));
+    const rows = keys.map(k => ({ section: k, backup: theirs[k] || 0, current: ours[k] || 0 }));
+    return { ok: v.ok, errors: v.errors, rows };
+}
+async function collectCloudBackupPayload() {
+    try { await ensureStudentsLoaded(); } catch (e) {}
+    try { if (typeof loadAdminRecordsFromCloud === 'function') await loadAdminRecordsFromCloud(); } catch (e) {}
+    try { if (typeof ensureAssistantMessagesLoaded === 'function') await ensureAssistantMessagesLoaded(); } catch (e) {}
+    try { if (typeof ensureCurriculumPlanLoaded === 'function') await ensureCurriculumPlanLoaded(); } catch (e) {}
+    return {
+        platformBackupVersion: PLATFORM_FORMAT_VERSION,
+        exportedAt: new Date().toISOString(),
+        buildStamp: PLATFORM_BUILD_STAMP,
+        stagesData, gradeStatus, branchesData, topicsData,
+        studentsAccounts, appSettings: sanitizedAppSettings(appSettings),
+        questionBank: (questionBank || []).map(q => hydrateItemFromVault('questions', cloneJson(q))),
+        paragraphs,
+        passagesBank: (passagesBank || []).map(p => hydrateItemFromVault('passages', cloneJson(p))),
+        monthlyExamsBank: (monthlyExamsBank || []).map(ex => hydrateItemFromVault('monthlyExams', cloneJson(ex))),
+        qiList: normalizeQuickInfoList(quickInfoList || []),
+        quickInfoList: normalizeQuickInfoList(quickInfoList || []),
+        studentRecords: normalizeStudentRecords(studentRecords || []),
+        assistantMessages: (typeof assistantMessages !== 'undefined' && Array.isArray(assistantMessages)) ? assistantMessages.map(m => cloneJson(m)) : [],
+        curriculumPlan: (typeof curriculumPlan !== 'undefined' && Array.isArray(curriculumPlan)) ? curriculumPlan.map(e => cloneJson(e)) : [],
+        planProgress: (typeof planProgress !== 'undefined' && Array.isArray(planProgress)) ? planProgress.map(e => cloneJson(e)) : [],
+        studentGoals: (typeof studentGoals !== 'undefined' && Array.isArray(studentGoals)) ? studentGoals.map(e => cloneJson(e)) : [],
+        studyActivity: (typeof studyActivity !== 'undefined' && Array.isArray(studyActivity)) ? studyActivity.map(e => cloneJson(e)) : [],
+        siteImages: typeof siteImages !== 'undefined' ? siteImages : {},
+        schemaVersion: (typeof PHASE4_SCHEMA_VERSION !== 'undefined' ? PHASE4_SCHEMA_VERSION : 4),
+        storageManifest: buildStorageManifest(),
+        schemaRegistry: (typeof phase4RegistryForBackup === 'function' ? phase4RegistryForBackup() : null),
+        recordArchives: (typeof phase4ArchivesForBackup === 'function' ? phase4ArchivesForBackup() : [])
+    };
+}
+async function cloudBackupReadIndex() {
+    try {
+        const snap = await window.firebaseGetDoc(window.firebaseDoc(window.firebaseDb, CB_COLLECTION, 'index'));
+        if (snap.exists()) {
+            const d = snap.data() || {};
+            return { entries: Array.isArray(d.entries) ? d.entries : [] };
+        }
+    } catch (e) { console.warn('cloud backup index read', e); }
+    return { entries: [] };
+}
+async function cloudBackupWriteIndex(entries) {
+    await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, CB_COLLECTION, 'index'), { entries: entries, updatedAt: Date.now() });
+}
+async function cloudBackupCreate(origin) {
+    if (!cloudAvailable()) { showPlatformToast('السحابة غير متاحة حالياً؛ لم تُنشأ أي نسخة سحابية. تحقق من الاتصال أو حصة Firestore ثم أعد المحاولة.', 'error'); return null; }
+    setPlatformProgress('جارٍ تجهيز النسخة الاحتياطية السحابية…', 20);
+    const payload = await collectCloudBackupPayload();
+    const text = JSON.stringify(payload);
+    const parts = cloudBackupSplitText(text);
+    const id = 'bk_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const meta = { id, at: new Date().toISOString(), origin: origin || 'يدوية', buildStamp: PLATFORM_BUILD_STAMP, format: PLATFORM_FORMAT_VERSION, parts: parts.length, sizeBytes: byteLength(text), counts: cloudBackupCounts(payload) };
+    for (let i = 0; i < parts.length; i++) {
+        setPlatformProgress('جارٍ رفع النسخة السحابية… جزء ' + (i + 1) + ' من ' + parts.length, 25 + Math.round((i + 1) / parts.length * 60));
+        await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, CB_COLLECTION, id + '_part_' + i), { chunk: parts[i] });
+    }
+    await window.firebaseSetDoc(window.firebaseDoc(window.firebaseDb, CB_COLLECTION, id), meta);
+    const idx = await cloudBackupReadIndex();
+    await cloudBackupWriteIndex([meta].concat(idx.entries || []).slice(0, CB_MAX_KEEP));
+    const cfg = cloudBackupCfg();
+    cfg.lastRun = meta.at;
+    safeLocalSet(CB_CFG_KEY, JSON.stringify(cfg));
+    if (typeof p4Audit === 'function') p4Audit('نسخة احتياطية سحابية', (origin || 'يدوية') + ' — ' + formatBytes(meta.sizeBytes) + ' في ' + parts.length + ' أجزاء');
+    finishPlatformProgress('اكتملت النسخة الاحتياطية السحابية');
+    showPlatformToast('أُنشئت نسخة احتياطية سحابية شاملة (' + formatBytes(meta.sizeBytes) + ') ويمكن استعادتها من هذه البطاقة.');
+    renderCloudBackupList();
+    return meta;
+}
+function cloudBackupCreateNow() { return cloudBackupCreate('يدوية'); }
+async function cloudBackupFetch(id) {
+    const idx = await cloudBackupReadIndex();
+    const meta = (idx.entries || []).find(e => e.id === id);
+    if (!meta) throw new Error('لم يُعثر على النسخة السحابية المطلوبة في الفهرس.');
+    const parts = [];
+    for (let i = 0; i < (meta.parts || 0); i++) {
+        const snap = await window.firebaseGetDoc(window.firebaseDoc(window.firebaseDb, CB_COLLECTION, id + '_part_' + i));
+        if (!snap.exists()) throw new Error('جزء مفقود من النسخة السحابية (' + (i + 1) + ' من ' + meta.parts + ')؛ أُوقفت الاستعادة ولم يتغيّر شيء.');
+        parts.push(String((snap.data() || {}).chunk || ''));
+    }
+    return { meta, payload: JSON.parse(cloudBackupJoinText(parts)) };
+}
+async function cloudBackupDryRunRestore(id) {
+    if (!cloudAvailable()) { showPlatformToast('السحابة غير متاحة حالياً؛ لا يمكن قراءة النسخة للتجربة.', 'error'); return null; }
+    setPlatformProgress('جارٍ قراءة النسخة السحابية للاستعادة التجريبية (لا كتابة)…', 40);
+    try {
+        const fetched = await cloudBackupFetch(id);
+        const report = cloudBackupDiffReport(fetched.payload);
+        const box = document.getElementById('cb-restore-report');
+        if (box) {
+            box.innerHTML = '<div class="bg-white rounded-xl border-2 ' + (report.ok ? 'border-sky-300' : 'border-rose-300') + ' px-3 py-2 space-y-1">' +
+                '<p class="text-xs font-black text-slate-800"><i class="fa-solid fa-circle-check"></i> تقرير الاستعادة التجريبية الآمنة لنسخة ' + escapeHTML(new Date(fetched.meta.at).toLocaleString('ar')) + ' — قُرئت وقُورنت فقط، ولم يُكتب أو يُستبدل أي شيء:</p>' +
+                (report.ok ? '' : '<p class="text-xs font-black text-rose-700">أخطاء سلامة: ' + escapeHTML(report.errors.join('؛ ')) + '</p>') +
+                report.rows.map(r => '<p class="text-[11px] font-bold text-slate-600">' + escapeHTML(SECTION_LABELS_AR[r.section] || r.section) + ': في النسخة ' + r.backup + ' — حالياً ' + r.current + '</p>').join('') +
+                '</div>';
+            ensureButtonIcons(box);
+        }
+        finishPlatformProgress('اكتملت الاستعادة التجريبية الآمنة');
+        if (typeof p4Audit === 'function') p4Audit('استعادة سحابية تجريبية آمنة', 'قُرئت نسخة ' + id + ' وقُورنت أعدادها دون أي كتابة');
+        return report;
+    } catch (e) {
+        hidePlatformStatus();
+        showPlatformToast(e.message || 'تعذّرت الاستعادة التجريبية.', 'error');
+        return null;
+    }
+}
+async function cloudBackupRestore(id) {
+    if (!cloudAvailable()) { showPlatformToast('السحابة غير متاحة حالياً؛ لا يمكن الاستعادة.', 'error'); return; }
+    let fetched = null;
+    try { fetched = await cloudBackupFetch(id); } catch (e) { showPlatformToast(e.message || 'تعذّر جلب النسخة.', 'error'); return; }
+    const v = validateCloudBackupPayload(fetched.payload);
+    if (!v.ok) { showPlatformToast('أُوقفت الاستعادة: النسخة غير سليمة (' + v.errors.join('؛ ') + '). لم يتغيّر شيء.', 'error'); return; }
+    if (!(await platformConfirm('استعادة فعلية من نسخة سحابية بتاريخ ' + new Date(fetched.meta.at).toLocaleString('ar') + ':\n\nستُستبدل بيانات الأقسام الموجودة في النسخة ببياناتها. قبل البدء ستُنزَّل نسخة احتياطية شاملة من بياناتك الحالية وتُحفظ نسخة محلية قبل التغيير، فتبقى العودة ممكنة.\n\nهذا هو التأكيد الأول — هل تريد المتابعة؟'))) return;
+    if (!(await platformConfirm('التأكيد الثاني والأخير: أنت على وشك استبدال بيانات المنصة الحالية ببيانات النسخة السحابية المختارة. متابعة الاستعادة؟'))) return;
+    try { if (typeof phase4SnapshotLocal === 'function') phase4SnapshotLocal('قبل استعادة سحابية — ' + id); } catch (e) {}
+    try { await exportFullSystemJson(); } catch (e) { console.warn('pre-restore export', e); }
+    if (typeof p4Audit === 'function') p4Audit('استعادة سحابية فعلية', 'بدأت من نسخة ' + id + ' بعد تأكيدين ونسخة أمان من البيانات الحالية');
+    const file = new File([JSON.stringify(fetched.payload)], 'cloud_backup_restore.json', { type: 'application/json' });
+    await importFullSystemJsonFile({ target: { files: [file], value: '' } });
+    renderCloudBackupList();
+}
+async function cloudBackupDelete(id) {
+    if (!cloudAvailable()) { showPlatformToast('السحابة غير متاحة حالياً.', 'error'); return; }
+    if (!(await platformConfirm('حذف هذه النسخة الاحتياطية السحابية نهائياً من Firestore؟ بيانات المنصة الحالية لن تتأثر.'))) return;
+    const idx = await cloudBackupReadIndex();
+    const meta = (idx.entries || []).find(e => e.id === id);
+    const ids = [id];
+    if (meta) for (let i = 0; i < (meta.parts || 0); i++) ids.push(id + '_part_' + i);
+    for (const docId of ids) { try { await window.firebaseDeleteDoc(window.firebaseDoc(window.firebaseDb, CB_COLLECTION, docId)); } catch (e) { console.warn('cloud backup delete', docId, e); } }
+    await cloudBackupWriteIndex((idx.entries || []).filter(e => e.id !== id));
+    if (typeof p4Audit === 'function') p4Audit('حذف نسخة سحابية', id);
+    showPlatformToast('حُذفت النسخة الاحتياطية السحابية المختارة.');
+    renderCloudBackupList();
+}
+function cloudBackupCfg() { return Object.assign({ enabled: false, intervalDays: 7, lastRun: null }, safeLocalGetJSON(CB_CFG_KEY, {}) || {}); }
+function cloudBackupSaveSchedule() {
+    const sel = document.getElementById('cb-schedule-interval');
+    const cfg = cloudBackupCfg();
+    cfg.intervalDays = sel ? (parseInt(sel.value) || 0) : 7;
+    cfg.enabled = cfg.intervalDays > 0;
+    safeLocalSet(CB_CFG_KEY, JSON.stringify(cfg));
+    if (typeof p4Audit === 'function') p4Audit('جدولة النسخ السحابي', cfg.enabled ? ('كل ' + cfg.intervalDays + ' أيام') : 'موقوفة');
+    refreshCloudBackupCard();
+    showPlatformToast('حُفظت جدولة النسخ الاحتياطي السحابي.');
+}
+async function renderCloudBackupList() {
+    const box = document.getElementById('cb-list');
+    if (!box) return;
+    if (!cloudAvailable()) { box.innerHTML = '<p class="text-xs font-bold text-slate-500">السحابة غير متاحة في هذه اللحظة، فلا يمكن سرد النسخ السحابية؛ بياناتك الحالية لم تتأثر.</p>'; return; }
+    const idx = await cloudBackupReadIndex();
+    const entries = idx.entries || [];
+    box.innerHTML = entries.length ? entries.map(m =>
+        '<div class="flex flex-wrap items-center gap-2 bg-white rounded-xl border border-sky-200 px-3 py-2">' +
+        '<span class="text-xs font-bold text-slate-700 flex-1">نسخة سحابية — ' + escapeHTML(new Date(m.at).toLocaleString('ar')) + ' — ' + escapeHTML(m.origin || 'يدوية') + ' — ' + escapeHTML(formatBytes(m.sizeBytes || 0)) + ' — ' + (m.parts || 0) + ' أجزاء — ختمها: ' + escapeHTML(m.buildStamp || '') + '</span>' +
+        '<button type="button" onclick="cloudBackupDryRunRestore(' + jsStringArg(m.id) + ')" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-3 py-1.5 rounded-lg text-[11px] cursor-pointer"><i class="fa-solid fa-eye"></i> استعادة تجريبية آمنة</button>' +
+        '<button type="button" onclick="cloudBackupRestore(' + jsStringArg(m.id) + ')" class="bg-amber-600 hover:bg-amber-700 text-white font-extrabold px-3 py-1.5 rounded-lg text-[11px] cursor-pointer"><i class="fa-solid fa-arrow-rotate-left"></i> استعادة فعلية</button>' +
+        '<button type="button" onclick="cloudBackupDelete(' + jsStringArg(m.id) + ')" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-3 py-1.5 rounded-lg text-[11px] cursor-pointer"><i class="fa-solid fa-trash"></i> حذف النسخة</button></div>'
+    ).join('') : '<p class="text-xs font-bold text-slate-500">لا توجد نسخ سحابية بعد؛ أنشئ أول نسخة من الزر أعلاه.</p>';
+    ensureButtonIcons(box);
+}
+function refreshCloudBackupCard() {
+    const cfg = cloudBackupCfg();
+    const sel = document.getElementById('cb-schedule-interval');
+    if (sel) sel.value = String(cfg.intervalDays || 0);
+    const st = document.getElementById('cb-status');
+    if (st) st.textContent = 'حالة النسخ السحابي: ' + (cloudAvailable() ? 'السحابة متاحة.' : 'السحابة غير متاحة حالياً (اتصال أو حصة) — لن تُنشأ نسخ حتى تعود.') + ' الجدولة: ' + (cfg.enabled ? ('مفعّلة كل ' + cfg.intervalDays + ' أيام عند فتح المنصة') : 'موقوفة') + '. آخر نسخة سحابية: ' + (cfg.lastRun ? new Date(cfg.lastRun).toLocaleString('ar') : 'لا توجد بعد') + '.';
+    renderCloudBackupList();
+}
+async function p5MaybeScheduledCloudBackup() {
+    try {
+        const cfg = cloudBackupCfg();
+        if (!cfg.enabled || !cfg.intervalDays) return;
+        if (!safeLocalGetJSON('platform_v4_adminSeen', null)) return;
+        if (!cloudAvailable()) return;
+        const last = cfg.lastRun ? Date.parse(cfg.lastRun) : 0;
+        if (Date.now() - last < cfg.intervalDays * 86400000) return;
+        if (typeof p4Audit === 'function') p4Audit('نسخة سحابية مجدولة', 'حان موعدها عند فتح المنصة فبدأ إنشاؤها');
+        await cloudBackupCreate('مجدولة');
+    } catch (e) { console.warn('scheduled cloud backup', e); }
+}
+
+// ---------- بند ٥: طبقة التخزين القابلة للتبديل وخطة الترحيل ----------
+const STORAGE_MANIFEST_VERSION = 1;
+const MIGRATION_STEPS = [
+    '١) الحصر والبيان: توليد بيان توافق التخزين (storageManifest) وحصر أعداد كل قسم وبصماته من التجربة الجافة.',
+    '٢) نسخة أمان كاملة: نسخة احتياطية شاملة JSON + نسخة سحابية قبل أي خطوة، مع تجربة استعادة آمنة موثّقة.',
+    '٣) كتابة مزدوجة: يُبدَّل مزوّد PlatformStorage إلى الخدمة الأوسع مع بقاء Firebase للقراءة الاحتياطية، وتُكتب الأقسام في المزوّدين معاً فترة انتقالية.',
+    '٤) تحقق مطابق: مقارنة أعداد العناصر وبصمات المحتوى بين المزوّدين قسماً قسماً (نفس أدوات تحقق المستندات المستقلة)، ولا يُعتمد الجديد إلا بمطابقة كاملة.',
+    '٥) تبديل القراءة: تُوجَّه القراءة إلى المزوّد الجديد وحدَه مع بقاء Firebase مرجعاً احتياطياً للقراءة فقط أسبوعاً على الأقل.',
+    '٦) التراجع الفوري: عند أي اختلاف يُعاد توجيه الطبقة إلى firebase بسطر واحد، فلا تُفقد بيانات ولا يتغيّر أي سلوك في الواجهة.'
+];
+window.PlatformStorage = {
+    version: 1,
+    provider: 'firebase',
+    providers: {
+        firebase: { label: 'Firebase Firestore (المزوّد الحالي)', detail: 'platformData + platformItems_* + platformAnswers + platformCloudBackups' },
+        localSnapshot: { label: 'لقطات محلية على هذا الجهاز (احتياطي قائم)', detail: 'localStorage — لا يصلح مزوّداً أساسياً متعدد الأجهزة' }
+    },
+    async saveSection(name, items) {
+        if (this.provider === 'firebase') return cloudSaveCollection(name, items);
+        throw new Error('مزوّد التخزين «' + this.provider + '» غير مفعّل بعد؛ المفعّل حالياً هو firebase فقط.');
+    },
+    async loadSection(name) {
+        if (this.provider === 'firebase') return cloudLoadCollection(name);
+        throw new Error('مزوّد التخزين «' + this.provider + '» غير مفعّل بعد؛ المفعّل حالياً هو firebase فقط.');
+    },
+    describe() {
+        return { version: this.version, provider: this.provider, label: this.providers[this.provider].label, detail: this.providers[this.provider].detail, collections: ITEM_COLLECTIONS };
+    }
+};
+function buildStorageManifest() {
+    return {
+        manifestVersion: STORAGE_MANIFEST_VERSION,
+        exportedAt: new Date().toISOString(),
+        buildStamp: PLATFORM_BUILD_STAMP,
+        formatVersion: PLATFORM_FORMAT_VERSION,
+        schemaVersion: (typeof PHASE4_SCHEMA_VERSION !== 'undefined' ? PHASE4_SCHEMA_VERSION : 4),
+        provider: window.PlatformStorage.provider,
+        sections: Object.keys(SECTION_LABELS_AR),
+        sectionLabels: SECTION_LABELS_AR,
+        collections: ITEM_COLLECTIONS,
+        answersCollection: ANSWERS_COLLECTION,
+        cloudBackupsCollection: CB_COLLECTION,
+        compat: 'تُقرأ النسخ بصيغة platformBackupVersion الحالية وما قبلها؛ الحقول غير المعروفة تُتجاهل عند الاستيراد، وبيان التوافق نفسه اختياري عند الاستيراد فلا تكسر غيابُه أي نسخة قديمة.'
+    };
+}
+function storageMigrationDryRun(render) {
+    const manifest = buildStorageManifest();
+    let counts = {};
+    let totalItems = 0;
+    try {
+        const sources = itemMigrationSources();
+        Object.keys(sources).forEach(n => { try { counts[n] = (sources[n]() || []).length; totalItems += counts[n]; } catch (e) { counts[n] = 0; } });
+    } catch (e) { console.warn('storage dry run counts', e); }
+    const report = {
+        at: new Date().toISOString(),
+        provider: window.PlatformStorage.provider,
+        cloudAvailable: cloudAvailable(),
+        manifestOk: !!manifest && manifest.formatVersion === PLATFORM_FORMAT_VERSION && Object.keys(manifest.collections).length === Object.keys(ITEM_COLLECTIONS).length && manifest.sections.length === Object.keys(SECTION_LABELS_AR).length,
+        counts, totalItems,
+        steps: MIGRATION_STEPS
+    };
+    window._lastMigrationDryRun = report;
+    if (render) {
+        const box = document.getElementById('storage-plan-status');
+        if (box) {
+            box.innerHTML = '<div class="bg-white rounded-xl border-2 ' + (report.manifestOk ? 'border-indigo-300' : 'border-rose-300') + ' px-3 py-2 space-y-1">' +
+                '<p class="text-xs font-black text-slate-800"><i class="fa-solid fa-circle-check"></i> نتيجة التجربة الجافة (' + escapeHTML(new Date(report.at).toLocaleString('ar')) + ') — لم يُكتب أو يُقطع أي شيء:</p>' +
+                '<p class="text-[11px] font-bold text-slate-600">المزوّد الحالي: ' + escapeHTML(report.provider) + ' — السحابة: ' + (report.cloudAvailable ? 'متاحة' : 'غير متاحة حالياً (لا يمنع التخطيط)') + ' — بيان التوافق: ' + (report.manifestOk ? 'سليم ومطابق لصيغة المنصة ومجموعاتها' : 'يحتاج مراجعة') + ' — إجمالي العناصر المحصورة: ' + report.totalItems + '</p>' +
+                Object.keys(counts).map(k => '<p class="text-[11px] font-bold text-slate-600">' + escapeHTML(SECTION_LABELS_AR[k] || k) + ': ' + counts[k] + ' عنصراً</p>').join('') +
+                MIGRATION_STEPS.map(s => '<p class="text-[11px] font-bold text-slate-600">' + escapeHTML(s) + '</p>').join('') +
+                '</div>';
+            ensureButtonIcons(box);
+        }
+        showPlatformToast('اكتمل فحص جاهزية الترحيل (تجربة جافة): بيان التوافق ' + (report.manifestOk ? 'سليم' : 'يحتاج مراجعة') + '، وإجمالي العناصر ' + report.totalItems + '. لم يتغيّر أي شيء في التخزين الحالي.');
+    }
+    return report;
+}
+function downloadMigrationPlan() {
+    const dry = window._lastMigrationDryRun || storageMigrationDryRun(false);
+    downloadJsonFile('platform_migration_plan.json', {
+        planVersion: 1,
+        generatedAt: new Date().toISOString(),
+        buildStamp: PLATFORM_BUILD_STAMP,
+        manifest: buildStorageManifest(),
+        dryRun: dry,
+        steps: MIGRATION_STEPS,
+        rollback: 'يبقى Firebase مرجع قراءة احتياطياً طوال الانتقال، والتراجع هو إعادة توجيه PlatformStorage.provider إلى firebase فقط.'
+    });
+    if (typeof p4Audit === 'function') p4Audit('تنزيل خطة الترحيل', 'بيان توافق + تجربة جافة + خطوات ترحيل تدريجية دون قطع الخدمة الحالية');
+    showPlatformToast('نُزّلت خطة الترحيل وبيان التوافق.');
+}
+function refreshStorageCard() {
+    const el = document.getElementById('storage-provider-status');
+    if (!el) return;
+    const d = window.PlatformStorage.describe();
+    el.textContent = 'مزوّد التخزين الحالي: ' + d.label + ' — مجموعاته: ' + d.detail + ' — السحابة الآن: ' + (cloudAvailable() ? 'متاحة' : 'غير متاحة (اتصال أو حصة)') + '. Firebase الحالي يعمل كما هو دون أي تغيير.';
+}
+
+// تحديث شارة المؤشرات عند فتح لوحة الإدارة، وفحص جدولة النسخ السحابي عند فتح المنصة
+(function p5Hooks() {
+    const start = () => {
+        try {
+            if (typeof openAdminDashboard === 'function') {
+                const orig = openAdminDashboard;
+                openAdminDashboard = async function () { const r = await orig.apply(this, arguments); try { updateInsightsBadge(); } catch (e) {} return r; };
+            }
+        } catch (e) { console.warn('insights badge hook', e); }
+        setTimeout(() => { try { p5MaybeScheduledCloudBackup(); } catch (e) {} }, 4000);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+})();
+</script>
+
+</body>
 
 </body>
 </html>
